@@ -91,8 +91,10 @@ module.exports = {
 <tr><td>Bronchiectasis</td><td>Bronchus</td><td>Dilation and scarring</td></tr>
 <tr><td>Asthma</td><td>Bronchus</td><td>Thick smooth muscle, mucus, inflammation</td></tr>
 <tr><td>Emphysema</td><td>Acinus</td><td>Large air spaces, destroyed walls</td></tr>
-<tr><td>Bronchiolitis</td><td>Bronchiole</td><td>Scarring, narrow lumen</td></tr>
-</tbody></table></div>`
+<tr><td>Small airway disease (bronchiolitis)</td><td>Bronchiole</td><td>Scarring, narrow lumen</td></tr>
+</tbody></table></div>
+<p>Small airway disease can come with <b>any</b> obstructive lung disease, or alone.</p>
+<p><b>Slide note:</b> The footnote on slide 47 is cut in half at the edge. It is still readable and says what the line above says.</p>`
     },
     {
       h: "Emphysema", s: "49 to 58", b: `
@@ -306,7 +308,7 @@ module.exports = {
 <tbody>
 <tr><td>Histoplasma</td><td>Tiny yeast, 2 to 5 µm, inside phagocytes</td><td>Bat and bird droppings</td></tr>
 <tr><td>Coccidioides</td><td>Spherules 20 to 60 µm with endospores</td><td>No budding</td></tr>
-<tr><td>Blastomyces</td><td>Yeast 5 to 25 µm</td><td><b>Broad-based budding</b></td></tr>
+<tr><td>Blastomyces dermatitidis</td><td>Yeast 5 to 25 µm</td><td><b>Broad-based budding</b></td></tr>
 <tr><td>Candida</td><td>Yeast, pseudohyphae, hyphae</td><td>Nodules on both sides</td></tr>
 <tr><td>Cryptococcus</td><td>Yeast with a thick <b>capsule</b></td><td>Lung and brain</td></tr>
 <tr><td>Mucor</td><td><b>No septa, right angles</b></td><td>Invades vessels, infarcts</td></tr>
@@ -314,7 +316,7 @@ module.exports = {
 <tr><td>Pneumocystis jiroveci</td><td>Cup-shaped cysts, <b>silver stain</b></td><td><b>AIDS</b>. Foamy pink exudate</td></tr>
 <tr><td>Cytomegalovirus</td><td>Huge cell with <b>owl's eye</b> nucleus</td><td>AIDS, transplant, newborns</td></tr>
 </tbody></table></div>
-<p>Slide 169 writes "Blastomyces immitis". The right name is <b>Blastomyces dermatitidis</b>, as on slide 168.</p>`
+<p><b>Slide note:</b> Slide 169 writes "Blastomyces immitis". Learn <b>Blastomyces dermatitidis</b>, as on slide 168. The name "immitis" belongs to Coccidioides.</p>`
     },
     {
       h: "Lung cancer: types", s: "176 to 194", b: `

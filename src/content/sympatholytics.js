@@ -1,5 +1,6 @@
 // Pharmacology 2: Sympatholytics. Everything here comes from the 25 lecture slides.
-// The slides stop before the effects, uses and toxicity of beta blockers, so those are not covered here.
+// The file stops before the effects, uses and toxicity of beta blockers. Those two sections come from
+// Pharmacology 4, 11 and 12, and each line names its lecture and slide.
 module.exports = {
   id: "sympatholytics",
   notes: [
@@ -140,7 +141,45 @@ module.exports = {
 <li><b>Esmolol</b>: a short-acting ester, given only parenterally.</li>
 <li><b>Nadolol</b>: the longest acting.</li>
 <li><b>Acebutolol, atenolol and nadolol</b> are less lipid soluble, so they probably enter the brain less.</li>
-</ul>`
+</ul>
+<p><b>Slide note:</b> This file ends here, at slide 25. The slides on what beta blockers do, what they treat and their side effects are missing. The next two sections fill the gap from Pharmacology 4, 11 and 12. No lecture explains how timolol lowers eye pressure.</p>`
+    },
+    {
+      h: "Beta blockers: effects and uses (from other lectures)", s: "20, 21, 23", b: `
+<h4>What they do</h4>
+<ul>
+<li><b>Heart</b>: rate, contractility and blood pressure fall. Diastole gets longer and the heart needs less oxygen (Pharmacology 12, slide 37).</li>
+<li><b>Conduction</b>: less β1 signaling and less cAMP, so the SA node fires more slowly and the AV node conducts more slowly (Pharmacology 12, slide 15).</li>
+<li><b>Kidney</b>: less renin (Pharmacology 11, slide 27).</li>
+</ul>
+<h4>What they treat</h4>
+<div class="tbl"><table>
+<thead><tr><th>Use</th><th>Details</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Hypertension</td><td>Best when there is also a heart reason. Usually <b>not the only first drug</b> in uncomplicated hypertension. <b>Labetalol</b> in pregnancy. Labetalol or esmolol IV in some acute cases</td><td>Pharmacology 11, slides 9, 28, 30, 36, 41</td></tr>
+<tr><td>Angina</td><td><b>Exertional</b> angina and selected patients after an infarction. Not alone in <b>vasospastic</b> angina</td><td>Pharmacology 12, slide 37</td></tr>
+<tr><td>Arrhythmia</td><td>Rate control, as in atrial fibrillation, and arrhythmias driven by adrenergic tone. Metoprolol, esmolol</td><td>Pharmacology 12, slides 15, 28</td></tr>
+<tr><td>Chronic heart failure</td><td><b>Bisoprolol, carvedilol, metoprolol succinate</b>. They slow the progression. No value in <b>acute</b> failure</td><td>Pharmacology 11, slide 28. Pharmacology 4, slide 22</td></tr>
+<tr><td>Glaucoma</td><td>Timolol eye drops</td><td>This lecture, slide 23</td></tr>
+</tbody></table></div>
+<p><b>Slide note:</b> For chronic heart failure, Pharmacology 4, slide 22, names carvedilol, labetalol and metoprolol. Pharmacology 11, slide 28, names bisoprolol, carvedilol and metoprolol succinate. Learn the list from Pharmacology 11.</p>`
+    },
+    {
+      h: "Beta blockers: side effects (from other lectures)", s: "20, 22", b: `
+<ul>
+<li><b>Bradycardia and hypotension</b> (Pharmacology 12, slide 15).</li>
+<li><b>Bronchospasm</b>, above all with nonselective drugs (Pharmacology 11, slide 29).</li>
+<li><b>Fatigue</b> and less tolerance for exercise (Pharmacology 11, slide 29).</li>
+<li>Take care in patients who can get <b>hypoglycemia</b>, because they may notice it less (Pharmacology 11, slide 29).</li>
+<li><b>Labetalol and carvedilol</b> also block α1, so watch for orthostatic symptoms (Pharmacology 11, slide 30).</li>
+</ul>
+<h4>When to be careful</h4>
+<ul>
+<li>Avoid them or take great care in <b>acute decompensated heart failure</b> and <b>advanced AV block</b> (Pharmacology 12, slide 16).</li>
+<li>With <b>verapamil or diltiazem</b> they can cause severe bradycardia or AV block (Pharmacology 12, slide 40).</li>
+<li><b>Sotalol</b> also blocks potassium channels: long QT and torsades, more so with poor kidney function (Pharmacology 12, slide 20).</li>
+</ul>
+<p class="key">Never stop a beta blocker suddenly (Pharmacology 11, slide 29, and Pharmacology 12, slide 37).</p>`
     }
   ],
   cards: [
@@ -176,7 +215,13 @@ module.exports = {
     ["Beta blockers with partial agonist activity", "Pindolol and acebutolol. Labetalol too, but only at β2.", "24"],
     ["Why is local anesthetic activity bad in eye drops?", "It weakens protective reflexes and raises the risk of corneal ulceration.", "23"],
     ["Shortest and longest acting beta blockers", "Esmolol (half-life 10 min, IV only) and nadolol (14 to 24 h).", "24"],
-    ["Most lipid-soluble beta blocker in the table", "Propranolol.", "24"]
+    ["Most lipid-soluble beta blocker in the table", "Propranolol.", "24"],
+    ["How do beta blockers lower blood pressure?", "β1 block lowers cardiac output and renin release (Pharmacology 11, slide 27).", "19"],
+    ["Why do beta blockers help in exertional angina?", "Lower heart rate, contractility and pressure, so the heart needs less oxygen (Pharmacology 12, slide 37).", "19"],
+    ["Three beta blockers with evidence in chronic heart failure", "Bisoprolol, carvedilol, metoprolol succinate (Pharmacology 11, slide 28).", "21"],
+    ["Beta blocker used for hypertension in pregnancy", "Labetalol (Pharmacology 11, slides 30 and 41).", "21"],
+    ["Main side effects of beta blockers", "Bradycardia, hypotension, bronchospasm, fatigue (Pharmacology 11, slide 29, and 12, slide 15).", "22"],
+    ["How should a patient come off a beta blocker?", "Never suddenly (Pharmacology 11, slide 29).", "19"]
   ],
   quiz: [
     { q: "Which alpha blocker binds covalently to its receptor?", o: ["Phenoxybenzamine", "Phentolamine", "Prazosin", "Yohimbine"], why: "It is the only irreversible adrenoceptor blocker in clinical use.", s: "3, 6" },
@@ -194,7 +239,11 @@ module.exports = {
     { q: "Which two drugs block both α and β receptors?", o: ["Labetalol and carvedilol", "Pindolol and acebutolol", "Esmolol and nadolol", "Atenolol and timolol"], why: "Their different isomers have α-blocking or β-blocking action.", s: "21" },
     { q: "Why is timolol suitable for glaucoma eye drops?", o: ["It has no local anesthetic activity", "It has strong partial agonist activity", "It is an α2 agonist", "It is an ester with a 10 minute half-life"], why: "Local anesthetic action would weaken protective reflexes and risk corneal ulceration.", s: "23" },
     { q: "Which beta blocker has a half-life of about 10 minutes?", o: ["Esmolol", "Nadolol", "Nebivolol", "Metoprolol"], why: "Esmolol is a short-acting ester used only parenterally.", s: "24, 25" },
-    { q: "Which beta blocker is most lipid soluble?", o: ["Propranolol", "Atenolol", "Nadolol", "Acebutolol"], why: "Propranolol is listed as high. The other three are low and probably enter the brain less.", s: "24, 25" }
+    { q: "Which beta blocker is most lipid soluble?", o: ["Propranolol", "Atenolol", "Nadolol", "Acebutolol"], why: "Propranolol is listed as high. The other three are low and probably enter the brain less.", s: "24, 25" },
+    { q: "Besides lowering cardiac output, how does β1 blockade reduce blood pressure?", o: ["Less renin is released", "More sodium is lost in the loop", "Calcium channels are blocked", "Bradykinin builds up"], why: "This is in Pharmacology 11, slide 27. Bradykinin builds up with ACE inhibitors.", s: "19" },
+    { q: "In which kind of angina should you generally not use a beta blocker alone?", o: ["Vasospastic angina", "Exertional angina", "Angina after an infarction", "Angina with a fast heart rate"], why: "Beta blockers fit exertional angina and selected patients after an infarction. See Pharmacology 12, slides 37 and 47.", s: "19" },
+    { q: "In which patient should you avoid a beta blocker or be very careful?", o: ["Advanced AV block", "Stable exertional angina", "Atrial fibrillation with a fast rate", "Stable chronic heart failure"], why: "Beta blockers slow AV conduction. The other three are uses. See Pharmacology 12, slides 15, 16 and 37.", s: "19" },
+    { q: "Which drug makes severe bradycardia more likely when it is added to a beta blocker?", o: ["Verapamil", "Amlodipine", "Losartan", "Hydrochlorothiazide"], why: "Verapamil and diltiazem also slow the AV node. See Pharmacology 11, slide 25, and Pharmacology 12, slide 40.", s: "19" }
   ],
   drills: [
     {
@@ -244,6 +293,10 @@ module.exports = {
     {
       q: "Beta blockers differ in four properties used to classify them. Name each one and give one drug example for each.", m: 4, s: "19 to 25",
       p: [["β1 selectivity, e.g. atenolol, metoprolol, esmolol or acebutolol", 1], ["Partial agonist activity, e.g. pindolol or acebutolol", 1], ["Local anesthetic (membrane-stabilizing) activity, e.g. propranolol", 1], ["Lipid solubility, e.g. propranolol high, or atenolol or nadolol low", 1]]
+    },
+    {
+      q: "Give three clinical uses of beta blockers, three side effects and one rule for stopping them. (The answer is in Pharmacology 11, slides 27 to 30, and Pharmacology 12, slides 15 and 37.)", m: 7, s: "19 to 23",
+      p: [["First use, e.g. exertional angina", 1], ["Second use, e.g. arrhythmia or rate control in atrial fibrillation", 1], ["Third use, e.g. stable chronic heart failure, hypertension or glaucoma", 1], ["Bradycardia, hypotension or AV block", 1], ["Bronchospasm, above all with nonselective drugs", 1], ["Fatigue or poor exercise tolerance", 1], ["Never stop them suddenly", 1]]
     }
   ]
 };

@@ -24,14 +24,15 @@ module.exports = {
 <thead><tr><th>Family</th><th>Order</th><th>Example</th><th>RNA</th><th>Segments</th></tr></thead>
 <tbody>
 <tr><td><b>Arenaviridae</b></td><td>Hareavirales</td><td>Lassa virus</td><td>Negative / ambisense</td><td><b>2</b></td></tr>
-<tr><td><b>Nairoviridae</b></td><td>Hareavirales</td><td>CCHF virus</td><td>Negative / ambisense</td><td><b>3</b></td></tr>
+<tr><td><b>Nairoviridae</b></td><td>Hareavirales</td><td>CCHF virus</td><td>Negative</td><td><b>3</b></td></tr>
 <tr><td><b>Phenuiviridae</b></td><td>Hareavirales</td><td>Rift Valley fever virus</td><td>Negative / ambisense</td><td><b>3</b></td></tr>
 <tr><td><b>Hantaviridae</b></td><td><b>Elliovirales</b></td><td>Hantaan virus</td><td>Negative / ambisense</td><td><b>3</b></td></tr>
 <tr><td><b>Filoviridae</b></td><td>Separate group</td><td>Ebola, Marburg</td><td>Negative</td><td><b>1</b></td></tr>
 <tr><td><b>Flaviviridae</b></td><td>Separate group</td><td>Dengue, yellow fever</td><td><b>Positive</b></td><td><b>1</b></td></tr>
 </tbody></table></div>
 <p class="key">All are enveloped RNA viruses. Only the flaviviruses are positive-sense.</p>
-<p>The old order Bunyavirales is now the class <b>Bunyaviricetes</b>. The title slide still says "Bunyaviridae".</p>`
+<p><b>Slide note:</b> The title slide says "Bunyaviridae" and Microbiology 4, slide 35, says "Bunyavirales". Both are old names. Learn slide 4: class <b>Bunyaviricetes</b>, with the orders Hareavirales and Elliovirales.</p>
+<p><b>Slide note:</b> Slide 5 lists CCHF virus with hantaviruses and Rift Valley fever virus as "negative / ambisense". Slide 15 calls CCHF virus <b>negative-sense</b>. Learn negative-sense with <b>three segments</b> for CCHF virus. "Negative / ambisense" is the label for the whole group.</p>`
     },
     {
       h: "Vector, reservoir, amplifying host", s: "6, 7", b: `
@@ -109,7 +110,7 @@ module.exports = {
 </ul>
 <p><b>Diagnosis</b>: molecular test early. Read serology according to the stage of illness.</p>
 <p><b>Care</b>: supportive care and close monitoring. The benefit of <b>ribavirin is uncertain</b>.</p>
-<p>The caption on slide 18 gives a fatality rate of up to 40%. The arthropods lecture gives 4.8% for Türkiye from 2017 to 2024.</p>`
+<p><b>Slide note:</b> Slide 18 says up to 40% of patients die. Microbiology 4, slide 35, says 4.8%. Learn both with their label: <b>up to 40%</b> is the general upper limit, <b>4.8%</b> is Türkiye from 2017 to 2024.</p>`
     },
     {
       h: "Rift Valley fever", s: "23, 24", b: `
@@ -245,14 +246,15 @@ module.exports = {
     },
     {
       h: "The three cases", s: "59 to 61", b: `
-<p>The slides ask the questions but give no answers. These come from the rest of the lecture.</p>
+<p>Each slide ends with two questions. The answers are here.</p>
 <div class="tbl"><table>
 <thead><tr><th>Story</th><th>Think of</th><th>Do</th></tr></thead>
 <tbody>
 <tr><td>Rural worker, fever, severe muscle pain, low platelets, <b>tick</b> one week ago</td><td><b>CCHF</b></td><td>Separate, protect from blood and body fluids, notify, early molecular test (slides 12, 13, 21)</td></tr>
 <tr><td>Fever, low platelets and <b>acute kidney injury</b> after cleaning a <b>rodent-infested shed</b></td><td><b>Hantavirus</b>, renal syndrome</td><td>Also consider leptospirosis, malaria and others by place (slide 10)</td></tr>
 <tr><td>Fever, vomiting, low blood pressure after an <b>outbreak area</b>, contact with a very sick person</td><td><b>Filovirus</b> such as Ebola</td><td>Ask about body fluids, funerals, hospitals, dates. Separate, notify, give supportive care while the test is arranged (slides 9, 13, 39, 41)</td></tr>
-</tbody></table></div>`
+</tbody></table></div>
+<p><b>Slide note:</b> Slides 59, 60 and 61 give no answers. These come from the slides named in the table.</p>`
     }
   ],
   cards: [
@@ -373,6 +375,14 @@ module.exports = {
     {
       q: "Describe Crimean-Congo hemorrhagic fever: virus classification, vector, routes of infection, laboratory findings, diagnosis and treatment.", m: 8, s: "15 to 21",
       p: [["Family Nairoviridae, order Hareavirales", 1], ["Enveloped, segmented, negative-sense RNA virus", 1], ["Vector: Hyalomma ticks", 1], ["Contact with blood or tissue of viremic livestock", 1], ["Contact with blood or body fluids of infected patients", 1], ["Thrombocytopenia and leukopenia, AST and ALT can rise", 1], ["Early molecular testing, serology according to the stage", 1], ["Supportive care and monitoring, ribavirin benefit uncertain", 1]]
+    },
+    {
+      q: "Case on slide 59: a rural worker has fever, severe myalgia and thrombocytopenia. A tick was removed one week ago in an endemic region. Which diagnosis comes first, and what are the immediate infection-control and testing steps?", m: 6, s: "12, 13, 18 to 21, 59",
+      p: [["Crimean-Congo hemorrhagic fever", 1], ["Separate the patient early", 1], ["Protect staff from blood, body fluids and sharps injuries", 1], ["Notify infection control and public health", 1], ["Early molecular test for viral RNA", 1], ["Use the designated route for collecting and sending the sample", 1]]
+    },
+    {
+      q: "Case on slide 60: a patient has fever, acute kidney injury and low platelets after cleaning a rodent-infested shed. Which virus group is likely, how did the infection happen, and which other diagnoses depend on travel and geography?", m: 5, s: "10, 26, 27, 60",
+      p: [["Hantaviruses", 1], ["Hemorrhagic fever with renal syndrome", 1], ["Inhaling particles contaminated by rodents", 1], ["Leptospirosis or malaria", 1], ["Another one, e.g. rickettsial disease, viral hepatitis, bacterial sepsis or meningococcemia", 1]]
     },
     {
       q: "Compare hemorrhagic fever with renal syndrome and hantavirus cardiopulmonary syndrome. How do people get infected?", m: 6, s: "26 to 28",

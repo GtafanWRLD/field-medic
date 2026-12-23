@@ -1,5 +1,5 @@
 // Pathology 4: Lab revision. The file is almost only photos. They were matched to the same photos in Pathology 1 to 3,
-// so the names below come from those lectures. Pictures that no lecture names are marked "no label".
+// so the names below come from those lectures. Pictures that no lecture names are marked "no label" and explained in their own section.
 module.exports = {
   id: "labrevision",
   notes: [
@@ -11,8 +11,40 @@ module.exports = {
 <li>Look at the slide and say what it is <b>before</b> you read the line here.</li>
 <li>Then do the quiz. It has all 18 cases.</li>
 </ol>
-<p>The names come from the same photos in Pathology 1, 2 and 3. Where it says <b>no label</b>, no lecture names the photo, so the diagnosis is worked out from what the lectures teach. Ask your lecturer if you're not sure.</p>
+<p>The names come from the same photos in Pathology 1, 2 and 3. Where it says <b>no label</b>, no lecture names the photo. The section "Photos without a label" shows what each answer is based on.</p>
 <p class="key">For every photo ask four things: which organ, which part of it, what is wrong, and what one word gives it away.</p>`
+    },
+    {
+      h: "Five cases with an unfinished question", s: "23 to 25, 66, 100", b: `
+<p>These slides have photos to choose from, but the question is cut short or missing. Here it is written out, with the answer.</p>
+<div class="tbl"><table>
+<thead><tr><th>Slide</th><th>Question</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td>23</td><td>Woman, 72, new headache, jaw pain when chewing, thick temporal artery. <b>Which photo shows her artery?</b></td><td><b>Giant cell arteritis</b>: granulomas, broken elastic lamina. Top left, same photo as slide 14</td></tr>
+<tr><td>24</td><td>Heavy smoker, 32, rest pain and toe ulcers. <b>Which photo shows his artery?</b></td><td><b>Buerger disease</b>: thrombus with a microabscess. Top middle, same photo as slide 22</td></tr>
+<tr><td>25</td><td>Man, 32, fever, belly pain, hypertension, small aneurysms in the renal and mesenteric arteries. <b>Which photo shows the biopsy?</b></td><td><b>Polyarteritis nodosa</b>: fibrinoid necrosis in part of the wall. Top right, same photo as slide 16</td></tr>
+<tr><td>66</td><td>Woman, 56, many untreated sore throats as a child, now severe mitral stenosis. <b>Which photo shows her valve, and what caused it?</b></td><td><b>Chronic rheumatic heart disease</b>: fishmouth mitral valve. Top right, same photo as slide 62</td></tr>
+<tr><td>100</td><td>Smoker, 62, barrel chest, low FEV<sub>1</sub>/FVC. <b>Which photo shows COPD?</b></td><td><b>Emphysema</b>: large air spaces, broken walls. Top right, same photo as slide 92</td></tr>
+</tbody></table></div>
+<p>The other two photos on slides 23 to 25 are a glomerulus with a crescent (slide 20) and a small-vessel vasculitis (slide 18).</p>
+<p><b>Slide note:</b> Slide 66 has no question at all. Slides 23, 24 and 25 stop in the middle of theirs. On slide 100 the list of answers is empty, so the photos are the answers. The questions above were completed for this site. The facts are from the lectures.</p>`
+    },
+    {
+      h: "Photos without a label", s: "9, 17, 18, 28, 29, 32, 128, 129, 134, 137", b: `
+<p>No lecture shows these photos with a name. Each answer below rests on what a lecture says about the disease.</p>
+<div class="tbl"><table>
+<thead><tr><th>Slide</th><th>Best answer</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>9</td><td>Plaque rupture with thrombosis</td><td>The surface is broken and a clot fills the lumen. Pathology 1, slides 45 and 76</td></tr>
+<tr><td>17</td><td>Kawasaki disease</td><td>Child with red eyes and red lips, inflamed artery wall. Pathology 1, slides 138 to 141</td></tr>
+<tr><td>18</td><td>Small-vessel vasculitis, as in microscopic polyangiitis</td><td>Broken neutrophils around a small vessel (leukocytoclastic), no granulomas. This pattern is not specific for one disease. Pathology 1, slide 145</td></tr>
+<tr><td>28, 29</td><td>Kaposi sarcoma, patch stage</td><td>Flat lesion, irregular vascular spaces with inflammatory cells. Pathology 1, slide 189</td></tr>
+<tr><td>32</td><td>Kaposi sarcoma, nodular stage</td><td>Raised violet nodule. The next slide shows the matching spindle cells. Pathology 1, slides 189 and 191</td></tr>
+<tr><td>128, 129</td><td>Squamous cell carcinoma</td><td>Keratin pearls. Pathology 3, slide 183, and slide 138 here</td></tr>
+<tr><td>134</td><td>Adenocarcinoma</td><td>The tumor forms glands. Pathology 3, slide 188</td></tr>
+<tr><td>137</td><td>Small cell carcinoma</td><td>Round to spindle-shaped dark cells with very little cytoplasm. Pathology 3, slide 194</td></tr>
+</tbody></table></div>
+<p><b>Slide note:</b> These ten photos have no name anywhere in the files. Slide 18 is the least certain, so ask your lecturer about that one first.</p>`
     },
     {
       h: "Vessels: hypertension and atherosclerosis", s: "2 to 9", b: `
@@ -55,7 +87,7 @@ module.exports = {
 <tr><td>27</td><td><b>Large blood lakes</b> with thin walls</td><td>Cavernous hemangioma</td></tr>
 <tr><td>28, 29</td><td>Flat pink-red area. Irregular thin vessels with lymphocytes</td><td>Kaposi sarcoma, patch stage (no label)</td></tr>
 <tr><td>30, 31</td><td>Raised violet scaly areas. Vessels with spindle cells around them</td><td>Kaposi sarcoma, plaque stage</td></tr>
-<tr><td>32, 33</td><td>Round purple nodule. <b>Sheets of spindle cells with slits</b></td><td>Kaposi sarcoma, nodular stage</td></tr>
+<tr><td>32, 33</td><td>Round purple nodule. <b>Sheets of spindle cells with slits</b></td><td>Kaposi sarcoma, nodular stage (32 no label)</td></tr>
 <tr><td>34</td><td>Dark tumor in the right ventricle, atypical vessels, brown <b>CD31</b> stain</td><td>Angiosarcoma</td></tr>
 </tbody></table></div>`
     },

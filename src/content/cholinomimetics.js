@@ -10,7 +10,8 @@ module.exports = {
 <div><h4>Direct</h4><ul><li>Acetylcholine, methacholine, carbachol, bethanechol</li><li>Pilocarpine, cevimeline</li><li>Nicotine, varenicline</li></ul></div>
 <div><h4>Indirect</h4><ul><li>Neostigmine, pyridostigmine, physostigmine, edrophonium</li><li>Donepezil, rivastigmine, galantamine</li><li>Organophosphates</li></ul></div>
 </div>
-<p class="key">For every drug ask: which receptor, does it reach the brain, and how long does it last? The file has no slides printed 46 to 48 or 50.</p>`
+<p class="key">For every drug ask: which receptor, does it reach the brain, and how long does it last?</p>
+<p><b>Slide note:</b> Slides printed 46 to 48 and 50 are missing from the file, and nothing in the other lectures replaces them. Slides 46 to 48 stood between drug interactions and the key takeaways, so they were probably cases. The key takeaways are page 46 here, printed 49.</p>`
     },
     {
       h: "Acetylcholine from start to finish", s: "3 to 5", b: `

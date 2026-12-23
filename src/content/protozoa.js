@@ -33,7 +33,7 @@ module.exports = {
 <li><b><i>P. vivax</i> and <i>P. ovale</i></b>: sleeping liver forms (<b>hypnozoites</b>), so they can <b>relapse</b>.</li>
 <li><b><i>P. knowlesi</i></b>: a zoonosis. It can also become severe, and so can <i>P. vivax</i>.</li>
 </ul>
-<p>Note: slide 8 writes "72 hrs" next to benign tertian malaria (<i>P. vivax</i>), but its fever column says 48 h. The fever curve on slide 21 also shows 48 h.</p>`
+<p><b>Slide note:</b> Slide 8 gives two numbers for <i>P. vivax</i>: "72 hrs" next to the name and 48 h in the fever column. Learn <b>48 h</b>. The fever curve on slide 21 shows 48 h too. Only <i>P. malariae</i> has 72 h.</p>`
     },
     {
       h: "Malaria: life cycle", s: "5 to 7", fig: "malaria", b: `
@@ -222,7 +222,7 @@ module.exports = {
 <h4>Other routes</h4>
 <p><b>Mother to child</b> (WHO: now the leading route of new infections), contaminated food or drink, transfusion, transplant.</p>
 <p>Numbers: 8 million infected, more than 100 million at risk, more than 10,000 deaths a year.</p>
-<p>The bug lives in the walls of <b>rural</b> huts (slide 50), but most infected people now live in <b>cities</b> (slide 51).</p>`
+<p><b>Slide note:</b> Slide 50 says rural, slide 51 says urban. Both are right. The bug lives in the walls of <b>rural</b> huts, so people catch it there. Most people who <b>have</b> the infection now live in <b>cities</b>.</p>`
     },
     {
       h: "Chagas disease: from infection to treatment", s: "49, 52 to 56", b: `
@@ -249,7 +249,7 @@ module.exports = {
 <li>The next fly takes them up. They change in the midgut, then move to the salivary gland as epimastigotes.</li>
 </ol>
 <p class="key">Antigenic variation: trypanosomes keep changing their variant surface glycoprotein (VSG). Old antibodies no longer fit, so parasitemia and fever come in waves.</p>
-<p>Note: the picture on slide 59 shows immune evasion by <i>T. cruzi</i>. The text on that slide belongs to <i>T. brucei</i>.</p>`
+<p><b>Slide note:</b> The picture on slide 59 shows <i>T. cruzi</i>, but the text is about <i>T. brucei</i>. Learn the text: changing surface glycoproteins belong to <i>T. brucei</i>.</p>`
     },
     {
       h: "Sleeping sickness: clinic to prevention", s: "60 to 65", b: `
@@ -261,6 +261,7 @@ module.exports = {
 <tr><td>Serological screening</td><td>Especially useful</td><td></td></tr>
 </tbody></table></div>
 <p>Both occur in central Africa.</p>
+<p><b>Slide note:</b> Slide 61 calls them "species" and writes <i>T. gambiense</i> and <i>T. rhodesiense</i>. Learn them as two <b>subspecies</b> of <i>T. brucei</i>, as on slides 57 and 64.</p>
 <ul>
 <li><b>Early</b>: fever, headache, swollen lymph nodes, sometimes a <b>chancre</b>.</li>
 <li><b>Late (brain)</b>: <b>sleep disturbance</b>, changed behavior, neurological deficits. Can be fatal without treatment.</li>
@@ -299,14 +300,15 @@ module.exports = {
     {
       h: "Visceral leishmaniasis (kala-azar)", s: "70 to 75", b: `
 <ul>
-<li>Cause: <b><i>L. donovani</i></b>. Reservoir: <b>dogs</b> around the Mediterranean. In some regions <b>humans</b> are central. For Türkiye, the arthropods lecture names <i>L. infantum</i>.</li>
+<li>Cause: <b><i>L. donovani</i></b>, in Türkiye <b><i>L. infantum</i></b>. Reservoir: <b>dogs</b> around the Mediterranean. In some regions <b>humans</b> are central.</li>
 <li><b>Long fever, weakness, weight loss, large spleen</b>. Low red cells, white cells and platelets. "Kala-azar" means black fever, from the darker skin.</li>
 <li>Secondary infections and bleeding make it severe.</li>
 <li><b>Diagnosis</b>: amastigotes or DNA in tissue, commonly <b>bone marrow</b>. Serology supports it. The <b>leishmanin skin test</b> is not reliable alone.</li>
 <li><b>Treatment</b>: <b>liposomal amphotericin B</b> is an important option in many places. Relapse is possible, above all with weak immunity.</li>
 <li><b>Prevention</b>: nets, protective clothing, repellents, insecticide.</li>
 </ul>
-<p>Note: the small card in the picture on slide 74 puts antimonials (sodium stibogluconate) first and amphotericin B second. The slide text names liposomal amphotericin B.</p>`
+<p><b>Slide note:</b> Slide 70 names only <i>L. donovani</i>. Microbiology 4, slide 22, names <i>L. infantum</i> for Türkiye. Learn <i>L. donovani</i> as the general answer and <i>L. infantum</i> when the question is about Türkiye.</p>
+<p><b>Slide note:</b> The picture on slide 74 puts antimonials first. Learn <b>liposomal amphotericin B</b>. The slide text and Microbiology 4, slide 22, both name it.</p>`
     },
     {
       h: "Cutaneous and mucocutaneous leishmaniasis", s: "76 to 83", b: `
@@ -399,7 +401,7 @@ module.exports = {
     ["Oral option for eligible patients with sleeping sickness", "Fexinidazole.", "64"],
     ["Promastigote", "Leishmania form with a flagellum in the sandfly. Infective for humans.", "67, 68"],
     ["Amastigote", "Leishmania form inside human macrophages. Diagnostic form.", "68"],
-    ["Cause of kala-azar", "Leishmania donovani.", "70"],
+    ["Cause of kala-azar", "Leishmania donovani. In Türkiye: Leishmania infantum (Microbiology 4, slide 22).", "70"],
     ["Common specimen in visceral leishmaniasis", "Bone marrow.", "73"],
     ["Leishmania complex with mucosal disease", "L. braziliensis complex, in the Americas.", "76"],
     ["Disease caused by Naegleria fowleri", "Primary amebic meningoencephalitis (PAM).", "84"],
@@ -413,7 +415,7 @@ module.exports = {
     { q: "A man was treated for malaria in Asia. Eight months later, without new travel, the fever returns. What is the best explanation?", o: ["Hypnozoites of P. vivax in the liver", "Gametocytes of P. falciparum in the spleen", "New merozoites of P. malariae in the skin", "Sporozoites of P. knowlesi in the brain"], why: "P. vivax and P. ovale have dormant liver forms and can relapse.", s: "4, 22" },
     { q: "Which test must be done before you give primaquine?", o: ["Quantitative G6PD test", "Duffy blood group test", "Sickle cell trait test", "Toxoplasma IgG avidity"], why: "It is required before primaquine or tafenoquine. Duffy status and sickle cell trait change the risk of malaria, not this decision.", s: "12, 27" },
     { q: "A patient with falciparum malaria has seizures and becomes unconscious. Which treatment is needed?", o: ["Intravenous artesunate", "Oral mefloquine", "Oral primaquine", "Intravenous clindamycin"], why: "Severe malaria needs urgent IV artesunate, then a full oral course. Mefloquine is named for prophylaxis, primaquine for hypnozoites.", s: "20, 27, 28" },
-    { q: "Fever comes every 72 hours. Which species fits?", o: ["Plasmodium malariae", "Plasmodium knowlesi", "Plasmodium falciparum", "Plasmodium vivax"], why: "P. knowlesi has a 24-hour cycle. The other two have a 48-hour cycle.", s: "8" },
+    { q: "Fever comes every 72 hours (quartan malaria). Which species fits?", o: ["Plasmodium malariae", "Plasmodium knowlesi", "Plasmodium falciparum", "Plasmodium ovale"], why: "P. knowlesi has a 24-hour cycle. The other two have a 48-hour cycle.", s: "8" },
     { q: "A forest worker in Southeast Asia has daily fever and high parasitemia. The parasite also infects monkeys. Which species is most likely?", o: ["Plasmodium knowlesi", "Plasmodium ovale", "Plasmodium vivax", "Plasmodium malariae"], why: "It is the zoonotic (simian) species with a 24-hour cycle. It can progress rapidly.", s: "3, 8, 22, 25" },
     { q: "In which host does Plasmodium mate?", o: ["Female Anopheles mosquito", "Male Anopheles mosquito", "Human liver", "Human red cells"], why: "Gametocytes mate in the gut of the female mosquito, so she is the definitive host. In the human the parasite grows and multiplies, but it doesn't mate.", s: "5 to 7" },
     { q: "Which stage is injected when a malaria mosquito bites?", o: ["Sporozoite", "Merozoite", "Gametocyte", "Hypnozoite"], why: "Gametocytes go the other way, from the human to the mosquito.", s: "7" },
@@ -449,7 +451,7 @@ module.exports = {
     {
       type: "sort", title: "Which Plasmodium?", how: "Choose the species that fits best.", s: "3, 8, 12, 24, 25",
       options: ["P. vivax", "P. malariae", "P. falciparum", "P. knowlesi"],
-      items: [["Fever every 72 hours", "P. malariae"], ["Fever every 24 hours", "P. knowlesi"], ["Only mature red cells", "P. malariae"], ["Reticulocytes", "P. vivax"], ["Crescent-shaped gametocytes", "P. falciparum"], ["Malignant tertian malaria", "P. falciparum"], ["Hypnozoites in the liver", "P. vivax"], ["Rarer in Duffy-negative people", "P. vivax"], ["Zoonotic (simian) malaria", "P. knowlesi"], ["Usual cause of cerebral malaria", "P. falciparum"]]
+      items: [["Fever every 72 hours (quartan)", "P. malariae"], ["Fever every 24 hours", "P. knowlesi"], ["Only mature red cells", "P. malariae"], ["Reticulocytes", "P. vivax"], ["Crescent-shaped gametocytes", "P. falciparum"], ["Malignant tertian malaria", "P. falciparum"], ["Hypnozoites in the liver", "P. vivax"], ["Rarer in Duffy-negative people", "P. vivax"], ["Zoonotic (simian) malaria", "P. knowlesi"], ["Usual cause of cerebral malaria", "P. falciparum"]]
     },
     {
       type: "order", title: "Life cycle of malaria", how: "Start with the bite. Tap the steps in the right order.", s: "5 to 7",
@@ -466,7 +468,7 @@ module.exports = {
     }
   ],
   match: [
-    ["Plasmodium falciparum", "Crescent-shaped gametocytes"], ["Plasmodium vivax", "Reticulocytes and relapses"], ["Plasmodium malariae", "Fever every 72 hours"], ["Plasmodium knowlesi", "Fever every 24 hours, zoonotic"], ["Babesia", "Maltese cross"], ["Toxoplasma gondii", "Oocysts in cat feces"],
+    ["Plasmodium falciparum", "Crescent-shaped gametocytes"], ["Plasmodium vivax", "Reticulocytes and relapses"], ["Plasmodium malariae", "Quartan fever, every 72 hours"], ["Plasmodium knowlesi", "Fever every 24 hours, zoonotic"], ["Babesia", "Maltese cross"], ["Toxoplasma gondii", "Oocysts in cat feces"],
     ["Severe malaria", "Intravenous artesunate"], ["Babesiosis", "Atovaquone plus azithromycin"], ["Chagas disease", "Benznidazole or nifurtimox"], ["Sleeping sickness", "Fexinidazole"], ["Visceral leishmaniasis", "Liposomal amphotericin B"], ["Severe toxoplasmosis", "Pyrimethamine, sulfadiazine, leucovorin"],
     ["Sporozoite", "Injected by the malaria mosquito"], ["Merozoite", "Leaves a burst red cell and enters the next"], ["Hypnozoite", "Sleeps in the liver"], ["Gametocyte", "Taken up by the mosquito to mate"], ["Promastigote", "Has a flagellum, lives in the sandfly"], ["Amastigote", "Lives inside human macrophages"],
     ["Romaña sign", "Eyelid swelling in acute Chagas disease"], ["Megacolon", "Neuronal damage in chronic Chagas disease"], ["Blackwater fever", "Hemoglobinuria in malaria"], ["Kala-azar", "Long fever, large spleen, low blood cells"], ["Naegleria fowleri", "Rapid meningoencephalitis after swimming"], ["Acanthamoeba", "Keratitis in contact lens users"]
@@ -502,7 +504,7 @@ module.exports = {
     },
     {
       q: "Describe the life cycle of Leishmania and the three clinical forms with a typical species for each.", m: 7, s: "66 to 80",
-      p: [["The female sandfly injects promastigotes", 1], ["Macrophages take them up and they become amastigotes", 1], ["Amastigotes multiply and infect other cells", 1], ["The sandfly takes up infected macrophages, and promastigotes develop in its gut", 1], ["Visceral: L. donovani, fever, splenomegaly, low blood cells", 1], ["Cutaneous: L. tropica or L. mexicana, papule or nodule that becomes an ulcer", 1], ["Mucocutaneous: L. braziliensis complex, destruction of nose and mouth, sometimes years later", 1]]
+      p: [["The female sandfly injects promastigotes", 1], ["Macrophages take them up and they become amastigotes", 1], ["Amastigotes multiply and infect other cells", 1], ["The sandfly takes up infected macrophages, and promastigotes develop in its gut", 1], ["Visceral: L. donovani (L. infantum in Türkiye), fever, splenomegaly, low blood cells", 1], ["Cutaneous: L. tropica or L. mexicana, papule or nodule that becomes an ulcer", 1], ["Mucocutaneous: L. braziliensis complex, destruction of nose and mouth, sometimes years later", 1]]
     },
     {
       q: "Compare Naegleria fowleri and Acanthamoeba: exposure, disease, course and forms in tissue. Give two preventive measures.", m: 8, s: "84 to 91",

@@ -13,7 +13,8 @@ module.exports = {
 <tr><td>Ganglion blockers</td><td>Neuronal nicotinic receptors</td><td>Mecamylamine, hexamethonium</td></tr>
 <tr><td>Neuromuscular blockers</td><td>Muscle nicotinic receptors</td><td>Rocuronium, cisatracurium, succinylcholine</td></tr>
 </tbody></table></div>
-<p class="key">Succinylcholine is the odd one out. It is an agonist that blocks by keeping the muscle depolarized. The file has no slides printed 47 to 50.</p>`
+<p class="key">Succinylcholine is the odd one out. It is an agonist that blocks by keeping the muscle depolarized.</p>
+<p><b>Slide note:</b> Slides printed 47 to 50 are missing from the file, and nothing in the other lectures replaces them. They came after sugammadex, the last drug, so they were probably cases and the key takeaways.</p>`
     },
     {
       h: "How muscarinic antagonists work", s: "9, 10", b: `

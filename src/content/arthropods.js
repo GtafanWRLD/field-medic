@@ -119,7 +119,8 @@ module.exports = {
 <tr><td>Diagnosis</td><td><b>Giemsa smear from the edge</b> of the lesion (amastigotes), culture, PCR</td><td><b>Bone marrow aspirate</b> (amastigotes), rK39 serology, PCR</td></tr>
 <tr><td>Treatment</td><td>Antimonials into the lesion, cryotherapy. Systemic treatment if complicated</td><td><b>Liposomal amphotericin B</b>. Fatal without treatment</td></tr>
 </tbody></table></div>
-<p>Cutaneous leishmaniasis is notifiable in Türkiye.</p>`
+<p>Cutaneous leishmaniasis is notifiable in Türkiye.</p>
+<p><b>Slide note:</b> Microbiology 2, slide 70, names <i>L. donovani</i> as the cause of kala-azar. Learn <i>L. infantum</i> for Türkiye and <i>L. donovani</i> as the general answer.</p>`
     },
     {
       h: "Bed bugs and triatomine bugs", s: "23 to 25", b: `
@@ -173,7 +174,7 @@ module.exports = {
 <tr><td>Gut, urinary tract</td><td>Symptoms usually pass</td></tr>
 </tbody></table></div>
 <p><b>Treatment</b>: take the larvae out <b>whole</b>, by hand or surgery, and prevent a second infection. In the nose and throat, inhaled irritants can make them come out.</p>
-<p>Note: slide 30 writes "accidental (facultative)" for the house fly, but slide 29 treats these as two types and lists <i>Musca</i> in both.</p>`
+<p><b>Slide note:</b> Slide 30 writes "accidental (facultative)" for the house fly, as if they were one type. Learn slide 29: they are <b>two types</b>, and <i>Musca</i> can cause both.</p>`
     },
     {
       h: "Ticks and how to remove them", s: "31 to 34, 38 to 40", b: `
@@ -215,8 +216,9 @@ module.exports = {
 <li><b>Treatment</b>: <b>supportive</b> (fluids, platelets, fresh frozen plasma). The benefit of ribavirin is unproven.</li>
 <li><b>Precautions</b>: standard, contact and droplet. Avoid needle-stick injuries.</li>
 </ul>
-<p>Türkiye: first recognized in <b>2002</b>. 7,776 cases from 2017 to 2024, case fatality 4.8%.</p>
-<p>Note: slide 35 gives the older order name Bunyavirales. The hemorrhagic fever lecture uses Hareavirales.</p>`
+<p>Türkiye: first recognized in <b>2002</b>. 7,776 cases from 2017 to 2024, with a case fatality of <b>4.8%</b> in those years.</p>
+<p><b>Slide note:</b> Slide 35 gives the old order name Bunyavirales. Learn <b>Hareavirales</b>, as in Microbiology 3, slides 4 and 15.</p>
+<p><b>Slide note:</b> Microbiology 3, slide 18, says up to 40% of patients die. Learn that as the general upper limit and 4.8% as the number for Türkiye.</p>`
     },
     {
       h: "Other tick-borne diseases", s: "33, 37, 46", b: `
@@ -231,7 +233,8 @@ module.exports = {
 <tr><td><b>Babesiosis</b>, <i>Babesia</i> spp.</td><td><i>Ixodes</i></td><td><b>Hemolysis</b>, severe after <b>splenectomy</b></td></tr>
 <tr><td><b>Anaplasmosis</b>, <i>Anaplasma phagocytophilum</i></td><td><i>Ixodes</i></td><td>Low white cells and platelets</td></tr>
 </tbody></table></div>
-<p class="key">Doxycycline is the drug of choice for most bacterial infections from ticks.</p>`
+<p class="key">Doxycycline is the drug of choice for most bacterial infections from ticks.</p>
+<p><b>Slide note:</b> Slide 37 puts babesiosis and anaplasmosis in one row. Learn them apart: <b>hemolysis</b> belongs to <i>Babesia</i> (Microbiology 2, slide 44, says so too), <b>low white cells and platelets</b> to <i>Anaplasma</i>. The slide lists the features in that order.</p>`
     },
     {
       h: "Scabies", s: "41 to 43, 48", b: `
@@ -255,7 +258,7 @@ module.exports = {
 <li>Treat <b>everyone in the household and close contacts at the same time</b>.</li>
 <li>Wash clothing and bedding at <b>60 °C or more</b>, or seal it in a bag for at least <b>72 hours</b>.</li>
 </ul>
-<p>Slide 48 also asks how long the itching may last after treatment. The slides don't give the answer.</p>`
+<p><b>Slide note:</b> Slide 48 also asks how long the itching may last after treatment. No lecture gives the answer, so ask your lecturer.</p>`
     },
     {
       h: "Other mites", s: "44", b: `
@@ -292,7 +295,7 @@ module.exports = {
 <thead><tr><th>Story</th><th>Answer</th></tr></thead>
 <tbody>
 <tr><td>Farmer in June, fever and muscle pain four days after pulling off a tick <b>with his fingers</b>. Low platelets and white cells, high AST and ALT</td><td><b>CCHF</b> from <i>Hyalomma marginatum</i>. Mistake: bare fingers instead of tweezers. Standard, contact and droplet precautions</td></tr>
-<tr><td>Two children and their mother itch at night. Thin gray lines in the finger webs, wrists, waist</td><td><b>Scabies</b>. Skin scraping. Treat the whole household with permethrin 5%</td></tr>
+<tr><td>Two children and their mother itch at night. Thin gray lines in the finger webs, wrists, waist</td><td><b>Scabies</b>. Confirm with microscopy of a skin scraping. Treat the whole household and close contacts at the same time with permethrin 5%, again after 7 to 14 days</td></tr>
 <tr><td>3-year-old, fever for six weeks, big liver and spleen, pancytopenia, <b>dogs</b> at home</td><td><b>Visceral leishmaniasis</b>, <i>L. infantum</i>. Sandfly, dog. Bone marrow aspirate. Liposomal amphotericin B</td></tr>
 </tbody></table></div>`
     }
