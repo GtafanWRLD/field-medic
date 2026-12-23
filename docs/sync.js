@@ -105,19 +105,24 @@ function start() {
   dlg.innerHTML = `<div class="acct-in"><button class="icon-btn acct-x" type="button" aria-label="Close">${ico("x")}</button><div id="acct-body"></div></div>`;
   document.body.append(dlg);
   $(".acct-x", dlg).onclick = () => dlg.close();
-  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  let downOn = null; // selecting text and letting go outside the window must not close it
+  dlg.addEventListener("pointerdown", e => { downOn = e.target; });
+  dlg.addEventListener("click", e => { if (e.target === dlg && downOn === dlg) dlg.close(); });
   const G = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
-  let view = "signin", lastFocus = null, outArmed = false, first = false;
+  let view = "signin", lastFocus = null, outArmed = false;
 
   function greet() { // the first visit opens this window once
     let seen = true; try { seen = localStorage.getItem(SEEN) === "1"; localStorage.setItem(SEEN, "1"); } catch (e) {}
-    if (!seen) setTimeout(() => { if (!user && !$("dialog[open]")) open("signin", true); }, 600);
+    if (!seen) setTimeout(() => { if (!user && !$("dialog[open]")) open("hello"); }, 600);
   }
-  function open(v, isFirst) {
-    first = !!isFirst; view = v || (user ? "account" : view === "account" ? "signin" : view);
+  function open(v) {
+    view = v || (user ? "account" : /account|hello/.test(view) ? "signin" : view);
     lastFocus = document.activeElement; outArmed = false; render();
     if (!dlg.open) dlg.showModal();
-    const f = $("input", dlg); if (f && !matchMedia("(pointer: coarse)").matches) f.focus(); else $("h2", dlg).focus();
+    front();
+  }
+  function front() { // on a phone, don't let the keyboard cover the window
+    dlg.scrollTop = 0; const f = $("input", dlg); if (f && !matchMedia("(pointer: coarse)").matches) f.focus(); else $("h2", dlg).focus();
   }
   dlg.addEventListener("close", () => { if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true }); });
 
@@ -132,8 +137,15 @@ function start() {
       $("#acct-sync", dlg).onclick = async e => { e.target.disabled = true; await sync(); e.target.disabled = false; };
       $("#acct-out", dlg).onclick = out; return;
     }
+    if (view === "hello") { // the first visit: one choice, no form yet
+      b.innerHTML = `<h2 id="acct-title" tabindex="-1">Save your progress?</h2><p>With a free account, your scores and answers are on your phone and your laptop.</p>
+        <button class="btn gbtn wide" type="button" id="acct-google">${G}Continue with Google</button>
+        <button class="btn wide" type="button" data-v="signup">Use email</button><button class="btn wide" type="button" id="acct-later">Not now</button>
+        <p class="acct-err" role="alert" id="acct-err"></p><p class="fine">Everything works without an account too. Your progress then stays in this browser. You can sign in later at the top of the page.</p>`;
+      $("#acct-google", dlg).onclick = withGoogle; $("#acct-later", dlg).onclick = () => dlg.close(); $("[data-v]", b).onclick = () => { view = "signup"; render(); front(); }; return;
+    }
     if (view === "reset") {
-      b.innerHTML = `<h2 id="acct-title" tabindex="-1">New password</h2><p>Type the email you signed up with. You'll get a link to choose a new password.</p>
+      b.innerHTML = `<h2 id="acct-title" tabindex="-1">Forgot your password?</h2><p>Type the email you signed up with. You'll get a link to choose a new password.</p>
         <form id="acct-form" novalidate><label>Email<input id="acct-em" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></label>
         <p class="acct-err" role="alert" id="acct-err"></p><button class="btn primary wide" type="submit">Send the link</button></form>
         <p class="alt"><button class="linkbtn" type="button" data-v="signin">Back to sign in</button></p>`;
@@ -146,12 +158,12 @@ function start() {
           <label>Email<input id="acct-em" type="email" autocomplete="${up ? "email" : "username"}" inputmode="email" autocapitalize="off" spellcheck="false" required></label>
           <label>Password${up ? " (6 characters or more)" : ""}<span class="pw"><input id="acct-pw" type="password" autocomplete="${up ? "new-password" : "current-password"}" minlength="6" required><button class="icon-btn pw-eye" type="button" aria-label="Show password" aria-pressed="false">${ico("eye")}</button></span></label>
           <p class="acct-err" role="alert" id="acct-err"></p><button class="btn primary wide" type="submit">${up ? "Create account" : "Sign in"}</button></form>
-        <p class="alt">${up ? `<button class="linkbtn" type="button" data-v="signin">I already have an account</button>` : `<button class="linkbtn" type="button" data-v="signup">Create an account</button><button class="linkbtn" type="button" data-v="reset">Forgot password?</button>`}</p>
-        <button class="btn wide" type="button" id="acct-later">Not now</button><p class="fine">Without an account, progress stays in this browser only. ${first ? "You can sign in later from the top of the page." : ""}</p>`;
-      $("#acct-google", dlg).onclick = withGoogle; $("#acct-later", dlg).onclick = () => dlg.close();
+        ${up ? "" : `<p class="alt"><button class="linkbtn" type="button" data-v="reset">Forgot password?</button></p>`}
+        <p class="swap">${up ? "Already have an account?" : "New here?"}</p><button class="btn wide" type="button" data-v="${up ? "signin" : "signup"}">${up ? "Sign in" : "Create an account"}</button>`;
+      $("#acct-google", dlg).onclick = withGoogle;
       $(".pw-eye", dlg).onclick = e => { const btn = e.currentTarget, pw = $("#acct-pw", dlg), show = pw.type === "password"; pw.type = show ? "text" : "password"; btn.setAttribute("aria-pressed", show); btn.setAttribute("aria-label", show ? "Hide password" : "Show password"); };
     }
-    $$("[data-v]", b).forEach(x => x.onclick = () => { const em = $("#acct-em", dlg).value; view = x.dataset.v; render(); $("#acct-em", dlg).value = em; const f = $("input", dlg); if (f) f.focus(); });
+    $$("[data-v]", b).forEach(x => x.onclick = () => { const em = $("#acct-em", dlg).value; view = x.dataset.v; render(); $("#acct-em", dlg).value = em; front(); });
     $("#acct-form", dlg).onsubmit = submit;
   }
 
@@ -161,7 +173,7 @@ function start() {
     "auth/invalid-email": "That email doesn't look right. Check it for typos.",
     "auth/missing-email": "Type your email first.",
     "auth/missing-password": "Type your password too.",
-    "auth/invalid-credential": "The email or password is wrong. If you made the account with Google, use the Google button.",
+    "auth/invalid-credential": "The email or password is wrong. If you made the account with Google, use the Google button. No account yet? Create one below.",
     "auth/wrong-password": "The email or password is wrong.",
     "auth/user-not-found": "The email or password is wrong.",
     "auth/email-already-in-use": "There's already an account with this email. Sign in, or use \"Forgot password?\".",
