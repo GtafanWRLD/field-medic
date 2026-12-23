@@ -235,7 +235,7 @@ const repaint = meta => { const h = location.hash.split("/"); if (h[2] === meta.
 /* A: notes */
 function notesMode(el, c, meta) {
   const read = i => !!store.get(`n:${c.id}:${i}`), open = () => c.notes.map((_, i) => i).filter(i => !read(i)), from = open()[0];
-  el.innerHTML = `${from ? `<div class="tools"><button class="btn sm" type="button" id="carry"><span>Carry on at: ${esc(c.notes[from].h)}</span></button></div>` : ""}<div class="sheet">${c.notes.map((n, i) => `<article class="note" id="n${i}"><header><h2>${esc(n.h)}</h2>${ref(n.s)}</header>${n.fig || ""}<div class="prose">${n.b}</div>
+  el.innerHTML = `${from ? `<div class="tools"><button class="btn sm" type="button" id="carry">Go to the first unread part</button></div>` : ""}<div class="sheet">${c.notes.map((n, i) => `<article class="note" id="n${i}"><header><h2>${esc(n.h)}</h2>${ref(n.s)}</header>${n.fig || ""}<div class="prose">${n.b}</div>
     <button class="read-btn" type="button" data-i="${i}" aria-pressed="${!!store.get(`n:${c.id}:${i}`)}"></button></article>`).join("")}</div>
     <div class="after"><p id="left"></p><div class="row"><button class="btn" type="button" id="all-read">Mark everything as read</button>${nextBtn(meta, "notes", true)}</div></div>`;
   if (from) $("#carry").onclick = () => { const h = $(`#n${from} h2`); h.tabIndex = -1; h.focus({ preventScroll: true }); $("#n" + from).scrollIntoView(); };
@@ -330,8 +330,8 @@ function drillsMode(el, c, meta) {
   };
   const finish = (i, got, of, misses, order) => {
     delete paused[`d:${c.id}:${i}`]; const p = pct(got, of); store.best(`d:${c.id}:${i}`, p); studied(); repaint(meta);
-    el.innerHTML = `<div class="panel done"><h2>${got} of ${of} right</h2>${tally(got, of - got, of, p + "%")}<div class="row"><button class="btn primary" type="button" id="re">Try again</button><button class="btn" type="button" id="li">All drills</button>${nextBtn(meta, "drills")}</div>${misses.length ? `<h3>Go over these</h3><ul class="review">${misses.map(m => `<li><b>${esc(m[0])}</b><span>${esc(m[1])}</span></li>`).join("")}</ul>` : ""}${order ? `<h3>The right order</h3><ol class="order-done">${order.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}</div>`; window.scrollTo(0, 0);
-    $("#re").onclick = () => play(i); $("#li").onclick = list; $("#re").focus({ preventScroll: true });
+    el.innerHTML = `<div class="panel done"><h2>${got} of ${of} right</h2>${tally(got, of - got, of, p + "%")}<div class="row"><button class="btn${got < of ? " primary" : ""}" type="button" id="re">Try again</button><button class="btn${got < of ? "" : " primary"}" type="button" id="li">All drills</button>${nextBtn(meta, "drills")}</div>${misses.length ? `<h3>Go over these</h3><ul class="review">${misses.map(m => `<li><b>${esc(m[0])}</b><span>${esc(m[1])}</span></li>`).join("")}</ul>` : ""}${order ? `<h3>The right order</h3><ol class="order-done">${order.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}</div>`; window.scrollTo(0, 0);
+    $("#re").onclick = () => play(i); $("#li").onclick = list; $(".done .primary", el).focus({ preventScroll: true });
   };
   function play(i, fresh) {
     const d = c.drills[i], head = `<div class="tools"><button class="linkbtn" type="button" id="li">${ico("back")}All drills</button>${ref(d.s)}</div><h2 class="dt">${esc(d.title)}</h2><p class="dim">${esc(d.how)}</p>`;
