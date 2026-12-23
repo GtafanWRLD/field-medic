@@ -22,7 +22,27 @@ const icon32 = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rec
 const hero = require("./map.js");
 
 /* ---------- diagrams used in the notes ---------- */
+// A life cycle as one loop: down the right side in the human, back up the left side in the insect.
+const cycle = (label, insect, human, bite, meal) => {
+  const top = 92, h = 52, gap = 28, n = Math.max(insect.steps.length, human.steps.length), end = top + n * h + (n - 1) * gap;
+  const y = (i, k) => k === 1 ? top : top + i * (end - top - h) / (k - 1);
+  const col = (x, c, tone) => `<text x="${x + 82}" y="20" text-anchor="middle" font-weight="700" fill="${tone}">${c.name}</text><text x="${x + 82}" y="40" text-anchor="middle" font-size="14.5" opacity=".8">${c.role}</text>` + c.steps.map(([a, b], i, all) => `<g transform="translate(${x} ${y(i, all.length)})"><rect width="164" height="${h}" rx="6" fill="none" stroke="${tone}" stroke-width="2"/><text x="82" y="${b ? 22 : 32}" text-anchor="middle" font-weight="700">${a}</text>${b ? `<text x="82" y="41" text-anchor="middle" font-size="14.5" opacity=".85">${b}</text>` : ""}</g>`).join("");
+  const down = human.steps.slice(1).map((_, i) => `M294 ${y(i, human.steps.length) + h + 3}V${y(i + 1, human.steps.length) - 4}m-6-7 6 7 6-7`).join(""), up = insect.steps.slice(1).map((_, i) => `M86 ${y(i + 1, insect.steps.length) - 3}V${y(i, insect.steps.length) + h + 4}m-6 7 6-7 6 7`).join("");
+  return `<figure class="fig slim"><svg viewBox="0 0 380 ${end + 34}" role="img" aria-label="${label}"><g font-family="inherit" font-size="16.5" fill="currentColor">
+${col(4, insect, "var(--ember)")}${col(212, human, "var(--sky)")}
+<text x="190" y="74" text-anchor="middle" font-size="15.5" font-weight="700">${bite}</text><text x="190" y="${end + 26}" text-anchor="middle" font-size="15.5" font-weight="700">${meal}</text>
+<path d="M172 ${top + h / 2}h34m-7-6 7 6-7 6M208 ${end - h / 2}h-34m7-6-7 6 7 6${down}${up}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg></figure>`;
+};
 const figures = {
+  malaria: cycle("Life cycle of Plasmodium. The mosquito bite brings sporozoites to the liver, merozoites infect red cells, some become gametocytes, the mosquito takes them up, they mate in its gut and new sporozoites reach the salivary glands.",
+    { name: "Female Anopheles", role: "definitive host", steps: [["Salivary glands", "after 10 to 18 days"], ["Oocyst"], ["Ookinete"], ["Mating in the gut"]] },
+    { name: "Human", role: "intermediate host", steps: [["Liver cell", "hypnozoites sleep here"], ["Merozoites", "leave the liver"], ["Red cells burst", "again and again"], ["Gametocytes"]] },
+    "Bite: sporozoites go in", "Next bite: gametocytes go out"),
+  leishmania: cycle("Life cycle of Leishmania. The sandfly injects promastigotes, macrophages take them up, they become amastigotes and multiply, the sandfly takes up infected macrophages and they become promastigotes again in its gut.",
+    { name: "Sandfly", role: "vector", steps: [["Proboscis", "ready to infect"], ["Promastigotes", "divide in the gut"]] },
+    { name: "Human", role: "or animal host", steps: [["Macrophage", "takes them up"], ["Amastigotes", "diagnostic form"], ["Multiply", "infect other cells"]] },
+    "Bite: promastigotes go in", "Next bite: infected macrophages go out"),
   digoxin: `<figure class="fig"><svg viewBox="0 0 680 372" role="img" aria-label="Heart muscle cell. Digoxin blocks the sodium pump, sodium rises inside, the exchanger removes less calcium, and the sarcoplasmic reticulum releases more calcium.">
 <g font-family="inherit" font-size="17" fill="currentColor">
 <rect x="70" y="84" width="540" height="240" rx="26" fill="none" stroke="currentColor" stroke-width="3" opacity=".55"/>

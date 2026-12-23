@@ -36,7 +36,7 @@ module.exports = {
 <p>Note: slide 8 writes "72 hrs" next to benign tertian malaria (<i>P. vivax</i>), but its fever column says 48 h. The fever curve on slide 21 also shows 48 h.</p>`
     },
     {
-      h: "Malaria: life cycle", s: "5 to 7", b: `
+      h: "Malaria: life cycle", s: "5 to 7", fig: "malaria", b: `
 <p><b>Definitive host</b>: female <i>Anopheles</i>. <b>Intermediate host</b>: human.</p>
 <h4>In the human</h4>
 <ol>
@@ -282,7 +282,7 @@ module.exports = {
 </tbody></table></div>`
     },
     {
-      h: "Leishmania: two forms and the cycle", s: "66 to 69", b: `
+      h: "Leishmania: two forms and the cycle", s: "66 to 69", fig: "leishmania", b: `
 <div class="two">
 <div><h4>Promastigote</h4><p>Long, with a free <b>flagellum</b>. In the <b>sandfly</b>. The <b>infective</b> form.</p></div>
 <div><h4>Amastigote</h4><p>Round, inside <b>human macrophages</b>. The <b>diagnostic</b> form.</p></div>

@@ -136,7 +136,7 @@ kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; 
 .key { padding: 15px 19px; background: var(--key); font-weight: 500; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; } .two h4 { margin-top: 0; margin-bottom: 8px; }
 .tbl { overflow-x: auto; background: linear-gradient(to left, var(--sheet) 24px, transparent) right / 48px 100% no-repeat local, linear-gradient(to left, color-mix(in srgb, var(--sky) 32%, transparent), transparent) right / 20px 100% no-repeat scroll; } table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; } th, td { padding: 11px 16px 11px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--gap); } th { color: var(--dim); font-weight: 600; border-bottom-color: var(--line); } td:first-child { font-weight: 600; }
-.fig { margin: 4px 0 20px; overflow-x: auto; } .fig svg { display: block; width: 100%; min-width: 540px; height: auto; font-family: var(--body); }
+.fig { margin: 4px 0 20px; overflow-x: auto; } .fig svg { display: block; width: 100%; min-width: 540px; height: auto; font-family: var(--body); } .fig.slim svg { min-width: 0; max-width: 460px; }
 .read-btn { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; margin-top: 24px; padding: 0 20px; background: none; border: 0; box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; } .read-btn:hover { background: var(--inv); color: var(--on-inv); } .read-btn[aria-pressed=true] { box-shadow: none; padding-left: 0; background: none; color: var(--good); cursor: default; }
 .after { margin-top: 26px; }
 
