@@ -127,7 +127,7 @@ module.exports = {
 </ul>`
     },
     {
-      h: "Choosing the specimen", s: "17, 18, 20, 29", b: `
+      h: "Choosing the specimen", s: "17, 18, 20, 28, 29", b: `
 <p>Link the symptoms and the exposure to a likely site, choose the specimen for the parasite you suspect, and <b>tell the lab your clinical question</b>.</p>
 <div class="tbl"><table>
 <thead><tr><th>Specimen</th><th>For</th></tr></thead>
@@ -149,8 +149,8 @@ module.exports = {
 <thead><tr><th>Method</th><th>What it is good for</th><th>Limit</th></tr></thead>
 <tbody>
 <tr><td>Looking with the eye</td><td>Consistency, blood, mucus, worms or segments</td><td>Rarely gives the cause</td></tr>
-<tr><td>Wet mount, <b>saline</b></td><td><b>Motile</b> organisms</td><td rowspan="2">May miss a low burden</td></tr>
-<tr><td>Wet mount, <b>iodine</b></td><td><b>Internal structures</b></td></tr>
+<tr><td>Wet mount, <b>saline</b></td><td><b>Motile</b> organisms</td><td>May miss a low burden</td></tr>
+<tr><td>Wet mount, <b>iodine</b></td><td><b>Internal structures</b></td><td>May miss a low burden</td></tr>
 <tr><td><b>Concentration</b></td><td>Few organisms</td><td>Works differently for each stage</td></tr>
 <tr><td>Permanent stain</td><td>Shape of protozoa</td><td></td></tr>
 <tr><td><b>Modified acid-fast</b></td><td>Selected <b>coccidia</b></td><td>Must be requested</td></tr>

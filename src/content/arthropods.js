@@ -228,8 +228,8 @@ module.exports = {
 <tr><td><b>Tularemia</b>, <i>Francisella tularensis</i></td><td><i>Dermacentor</i> and others</td><td>Ulceroglandular form after a bite. In Türkiye mostly from <b>water</b>: oropharyngeal form</td></tr>
 <tr><td><b>Tick-borne encephalitis</b>, TBE virus (flavivirus)</td><td><i>Ixodes ricinus</i></td><td><b>Two phases</b>, meningoencephalitis. <b>Vaccine</b> available</td></tr>
 <tr><td><b>Tick-borne relapsing fever</b>, <i>Borrelia</i> spp.</td><td><i>Ornithodoros</i> (<b>soft tick</b>)</td><td>Fever that comes back</td></tr>
-<tr><td><b>Babesiosis</b>, <i>Babesia</i> spp.</td><td rowspan="2"><i>Ixodes</i></td><td><b>Hemolysis</b>, severe after <b>splenectomy</b></td></tr>
-<tr><td><b>Anaplasmosis</b>, <i>Anaplasma phagocytophilum</i></td><td>Low white cells and platelets</td></tr>
+<tr><td><b>Babesiosis</b>, <i>Babesia</i> spp.</td><td><i>Ixodes</i></td><td><b>Hemolysis</b>, severe after <b>splenectomy</b></td></tr>
+<tr><td><b>Anaplasmosis</b>, <i>Anaplasma phagocytophilum</i></td><td><i>Ixodes</i></td><td>Low white cells and platelets</td></tr>
 </tbody></table></div>
 <p class="key">Doxycycline is the drug of choice for most bacterial infections from ticks.</p>`
     },
@@ -274,11 +274,11 @@ module.exports = {
 <thead><tr><th>Vector</th><th>Pathogen</th><th>Disease</th></tr></thead>
 <tbody>
 <tr><td><i>Phlebotomus</i></td><td><i>Leishmania</i>, phleboviruses</td><td>Leishmaniasis, sandfly fever</td></tr>
-<tr><td rowspan="3">Body louse</td><td><i>Rickettsia prowazekii</i></td><td>Epidemic typhus</td></tr>
-<tr><td><i>Bartonella quintana</i></td><td>Trench fever</td></tr>
-<tr><td><i>Borrelia recurrentis</i></td><td>Relapsing fever</td></tr>
-<tr><td rowspan="2">Rat flea</td><td><i>Yersinia pestis</i></td><td>Plague</td></tr>
-<tr><td><i>Rickettsia typhi</i></td><td>Murine typhus</td></tr>
+<tr><td>Body louse</td><td><i>Rickettsia prowazekii</i></td><td>Epidemic typhus</td></tr>
+<tr><td>Body louse</td><td><i>Bartonella quintana</i></td><td>Trench fever</td></tr>
+<tr><td>Body louse</td><td><i>Borrelia recurrentis</i></td><td>Relapsing fever</td></tr>
+<tr><td>Rat flea</td><td><i>Yersinia pestis</i></td><td>Plague</td></tr>
+<tr><td>Rat flea</td><td><i>Rickettsia typhi</i></td><td>Murine typhus</td></tr>
 <tr><td>Triatomine bugs</td><td><i>Trypanosoma cruzi</i></td><td>Chagas disease</td></tr>
 <tr><td>Tsetse fly</td><td><i>Trypanosoma brucei</i></td><td>Sleeping sickness</td></tr>
 <tr><td>Chigger</td><td><i>Orientia tsutsugamushi</i></td><td>Scrub typhus</td></tr>

@@ -24,11 +24,11 @@ module.exports = {
 <thead><tr><th>Family</th><th>Order</th><th>Example</th><th>RNA</th><th>Segments</th></tr></thead>
 <tbody>
 <tr><td><b>Arenaviridae</b></td><td>Hareavirales</td><td>Lassa virus</td><td>Negative / ambisense</td><td><b>2</b></td></tr>
-<tr><td><b>Nairoviridae</b></td><td>Hareavirales</td><td>CCHF virus</td><td rowspan="3">Negative / ambisense</td><td rowspan="3"><b>3</b></td></tr>
-<tr><td><b>Phenuiviridae</b></td><td>Hareavirales</td><td>Rift Valley fever virus</td></tr>
-<tr><td><b>Hantaviridae</b></td><td><b>Elliovirales</b></td><td>Hantaan virus</td></tr>
-<tr><td><b>Filoviridae</b></td><td rowspan="2">Separate groups</td><td>Ebola, Marburg</td><td>Negative</td><td><b>1</b></td></tr>
-<tr><td><b>Flaviviridae</b></td><td>Dengue, yellow fever</td><td><b>Positive</b></td><td><b>1</b></td></tr>
+<tr><td><b>Nairoviridae</b></td><td>Hareavirales</td><td>CCHF virus</td><td>Negative / ambisense</td><td><b>3</b></td></tr>
+<tr><td><b>Phenuiviridae</b></td><td>Hareavirales</td><td>Rift Valley fever virus</td><td>Negative / ambisense</td><td><b>3</b></td></tr>
+<tr><td><b>Hantaviridae</b></td><td><b>Elliovirales</b></td><td>Hantaan virus</td><td>Negative / ambisense</td><td><b>3</b></td></tr>
+<tr><td><b>Filoviridae</b></td><td>Separate group</td><td>Ebola, Marburg</td><td>Negative</td><td><b>1</b></td></tr>
+<tr><td><b>Flaviviridae</b></td><td>Separate group</td><td>Dengue, yellow fever</td><td><b>Positive</b></td><td><b>1</b></td></tr>
 </tbody></table></div>
 <p class="key">All are enveloped RNA viruses. Only the flaviviruses are positive-sense.</p>
 <p>The old order Bunyavirales is now the class <b>Bunyaviricetes</b>. The title slide still says "Bunyaviridae".</p>`
@@ -175,8 +175,8 @@ module.exports = {
 <div class="tbl"><table>
 <thead><tr><th></th><th>Ebola</th><th>Marburg</th></tr></thead>
 <tbody>
-<tr><td>Family</td><td colspan="2">Filoviridae</td></tr>
-<tr><td>Spread between people</td><td colspan="2">Direct contact with infected body fluids</td></tr>
+<tr><td>Family</td><td>Filoviridae</td><td>Filoviridae</td></tr>
+<tr><td>Spread between people</td><td>Direct contact with infected body fluids</td><td>The same</td></tr>
 <tr><td>Animal source</td><td>Infected wildlife</td><td><b>Egyptian fruit bat</b></td></tr>
 <tr><td>Specific treatment and vaccine</td><td>Yes, for Ebola virus disease</td><td>Vaccines may still be investigational</td></tr>
 </tbody></table></div>
@@ -277,7 +277,7 @@ module.exports = {
     ["Transstadial transmission", "The virus stays in the tick from larva to nymph to adult.", "16"],
     ["CCHF: common early blood count", "Thrombocytopenia and leukopenia.", "19"],
     ["Ribavirin in CCHF and Lassa fever", "The benefit is uncertain. Supportive care is central.", "21, 34"],
-    ["Rift Valley fever: two routes", "Mosquitoes, and tissues or fluids of infected animals.", "23"],
+    ["Rift Valley fever: two routes", "Mosquitoes, and tissues or fluids of infected animals.", "23, 24"],
     ["Rift Valley fever: severe forms", "Ocular, neurologic or hemorrhagic disease.", "23"],
     ["How do people catch hantavirus?", "Usually by inhaling particles contaminated by rodents.", "26"],
     ["Four viruses of hemorrhagic fever with renal syndrome", "Hantaan, Seoul, Dobrava, Puumala.", "27"],
