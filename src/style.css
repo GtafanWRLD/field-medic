@@ -199,7 +199,7 @@ dialog.acct { width: min(460px, calc(100% - 24px)); max-height: calc(100dvh - 24
   .head-art { display: none; } .subject .page-head .ring { margin-right: 0; }
   .fcard:focus-visible { outline-offset: -3px; } .fcard { min-height: 300px; padding: 56px 20px 32px; } .fc-n { left: 18px; } .fcard .ref { right: 18px; } .fc-q { font-size: 25px; } .keys { display: none; } .match { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 5px; padding-inline: 5px; } .mi { padding: 9px 11px; font-size: 16px; } .qt { font-size: 20px; } .sort { grid-template-columns: minmax(0, 1fr); }
   .tally { gap: 8px; } .tally b { padding: 0 4px; } .t-of { display: none; } .t-n { font-size: 18px; }
-  .tbl table { min-width: 520px; } .clock { padding: 6px 6px 6px 16px; } .facts div { padding: 14px; } .facts dd { font-size: 26px; } .facts { margin-inline: 16px; } .in-chapter .toast { bottom: 82px; } .type-row { flex-direction: column; } .acct-in { padding: 28px 20px 24px; }
+  .tbl table:has(th:nth-child(4)) { min-width: 520px; } .tbl table:not(:has(th:nth-child(4))) :is(th, td) { padding-right: 10px; font-size: 15px; hyphens: auto; } .clock { padding: 6px 6px 6px 16px; } .facts div { padding: 14px; } .facts dd { font-size: 26px; } .facts { margin-inline: 16px; } .in-chapter .toast { bottom: 82px; } .type-row { flex-direction: column; } .acct-in { padding: 28px 20px 24px; }
 }
 @media (min-width: 560px) and (max-width: 860px) { .hero-svg { width: 126%; left: -13%; top: 120px; } .pins { height: 290px; } }
 @media (max-width: 350px) { .brand { font-size: 15px; letter-spacing: .08em; } .acct-btn { padding: 0 10px; } }
