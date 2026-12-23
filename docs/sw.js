@@ -1,6 +1,6 @@
 // Keeps a copy of the site so it opens without internet.
 // Other sites share this github.io address, so only caches that start with "fieldmedic-" are ever touched.
-const VERSION = "544a754ed6", URLS = ["./","style.css?v=964e47d3ac","app.js?v=93fd145ca1","sync.js?v=503575f953","tutor.js?v=12dac52036","icon.svg","site.webmanifest","data/sympathomimetics.json?v=29cfa2966c","data/sympatholytics.json?v=1a238c647e","data/heartfailure.json?v=9af4baf9fc","data/pharm-hf-mock.json?v=4f6a4cee06"];
+const VERSION = "b95e41da5e", URLS = ["./","style.css?v=a1a3eba618","app.js?v=145ed8ec88","sync.js?v=503575f953","tutor.js?v=b5f6a74710","icon.svg","site.webmanifest","data/sympathomimetics.json?v=29cfa2966c","data/sympatholytics.json?v=1a238c647e","data/heartfailure.json?v=9af4baf9fc","data/pharm-hf-mock.json?v=4f6a4cee06"];
 const SHELL = "fieldmedic-" + VERSION, FONTS = "fieldmedic-fonts";
 
 self.addEventListener("install", e => {
