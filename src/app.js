@@ -136,6 +136,7 @@ function badge() {
 const drawings = {}, chosen = {}, before = {}; let seenMap = "", field = null;
 const drawing = s => drawings[s.id] || (drawings[s.id] = fetch(`maps/${s.id}.svg?v=${s.map.v}`).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).catch(e => { delete drawings[s.id]; throw e; }));
 const nextMode = c => { const last = store.get("last", null), l = last && last.c === c.id && MODES.find(m => m.id === last.m); return l && flagPct(c, l.id) < HELD ? l : MODES.find(m => flagPct(c, m.id) < HELD) || MODES[0]; };
+const allHeld = c => MODES.every(m => flagPct(c, m.id) >= HELD), verb = c => !chapterPct(c) ? "Start" : allHeld(c) ? "Review" : "Continue";
 function homePage(s) {
   const last = store.get("last", null), lc = last && CH[last.c] && CH[last.c].count ? CH[last.c] : null;
   s = s || (lc ? SUBJ[lc.subject] : INDEX.subjects[0]); title(s.title);
@@ -161,13 +162,14 @@ function homePage(s) {
   const stage = $(".field"), dock = $(".dock"), pts = $$(".pt"), go = href => map.dive(at, () => { location.hash = href; });
   const paint = moved => {
     const c = L[at]; chosen[s.id] = at;
-    pts.forEach((b, i) => { const x = L[i], p = x.count ? chapterPct(x) : 0; b.className = `pt ${x.count ? flagState(p) : "shut"}${i === at ? " on" : ""}`; $(".pt-t", b).dataset.t = p ? "Continue" : "Start"; b.setAttribute("aria-pressed", i === at); b.setAttribute("aria-label", `Lecture ${x.n}, ${x.title}, ${x.count ? `${p}% done` : "not written yet"}${i === at && x.count ? `, press again to ${p ? "continue" : "start"}` : ""}`); });
-    const m = c.count && nextMode(c), p = c.count ? chapterPct(c) : 0, refocus = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.step;
+    pts.forEach((b, i) => { const x = L[i], p = x.count ? chapterPct(x) : 0; b.className = `pt ${x.count ? flagState(p) : "shut"}${i === at ? " on" : ""}`; const v = x.count ? verb(x) : ""; $(".pt-t", b).dataset.t = v; b.setAttribute("aria-pressed", i === at); b.setAttribute("aria-label", `Lecture ${x.n}, ${x.title}, ${x.count ? `${p}% done` : "not written yet"}${i === at && x.count ? `, press again to ${v.toLowerCase()}` : ""}`); });
+    const m = c.count && nextMode(c), then = c.count && allHeld(c) ? L.findIndex(x => x.count && chapterPct(x) < HELD) : -1, refocus = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.step;
     dock.innerHTML = `<div class="pick${moved ? " new" : ""}"><div class="step"><button type="button" class="icon-btn" data-step="-1" aria-label="Previous lecture"${at ? "" : " disabled"}>${ico("back")}</button><span>Lecture ${c.n} of ${L.length}</span><button type="button" class="icon-btn flip" data-step="1" aria-label="Next lecture"${at < L.length - 1 ? "" : " disabled"}>${ico("back")}</button></div>
         <h2>${esc(c.title)}</h2></div>
       ${c.count ? `<nav class="modes${moved ? " new" : ""}" aria-label="Ways to study this lecture">${MODES.map(x => { const q = flagPct(c, x.id); return `<a href="#/c/${c.id}/${x.id}" class="${flagState(q)}${x === m ? " on" : ""}" style="--p:${q}%">${ico(x.id)}<span class="full">${x.t}</span><span class="short" aria-hidden="true">${x.s || x.t}</span><small>${q}%</small></a>`; }).join("")}</nav>
-      <div class="deploy"><a class="btn primary big" href="#/c/${c.id}/${m.id}">${p ? "Continue" : "Start"}</a><small>Next: ${m.t}</small></div>` : `<p class="dim">This lecture isn't written yet.</p>`}`;
+      <div class="deploy">${then >= 0 ? `<button class="btn primary big" type="button">Next lecture</button><small>All six parts held</small>` : `<a class="btn primary big" href="#/c/${c.id}/${m.id}">${verb(c)}</a><small>Next: ${m.t}</small>`}</div>` : `<p class="dim">This lecture isn't written yet.</p>`}`;
     $$("[data-step]", dock).forEach(b => { b.onclick = () => pick(at + +b.dataset.step); }); if (refocus) { const b = $(`[data-step="${refocus}"]`, dock); (b.disabled ? $("[data-step]:not(:disabled)", dock) : b).focus(); }
+    if (then >= 0) $(".deploy button", dock).onclick = () => { pick(then); $(".deploy .btn", dock).focus({ preventScroll: true }); };
     $$("a", dock).forEach(l => { l.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go(l.getAttribute("href")); }; });
   };
   const pick = i => { if (i < 0 || i >= L.length || i === at) return; at = i; paint(true); map.select(i); };
