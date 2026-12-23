@@ -22,6 +22,15 @@ function toast(msg) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 4600);
 }
 
+// one question before something that can't be undone. The safe button comes first and has the focus
+function ask(head, text, no, yes, go) {
+  const d = document.createElement("dialog"); d.className = "acct"; d.setAttribute("aria-labelledby", "ask-h");
+  d.innerHTML = `<div class="acct-in"><h2 id="ask-h">${esc(head)}</h2><p>${esc(text)}</p><div class="row two-up"><button class="btn" type="button">${esc(no)}</button><button class="btn primary" type="button">${esc(yes)}</button></div></div>`;
+  document.body.append(d); d.addEventListener("close", () => d.remove());
+  const [a, b] = $$("button", d); a.onclick = () => d.close(); b.onclick = () => { d.close(); go(); };
+  d.showModal(); return d;
+}
+
 /* ---------- saved progress ---------- */
 // This address is shared with other sites, so everything saved here starts with "fieldmedic-v1".
 // Each entry also keeps the time it last changed, so two devices can be merged entry by entry.
@@ -118,8 +127,16 @@ function route() {
   else if (kind === "p" && PAPER[id]) paperPage(PAPER[id], my);
   else homePage();
   topNav(kind === "s" ? id : kind === "c" && CH[id] ? CH[id].subject : kind === "p" && PAPER[id] ? PAPER[id].subject : "");
-  window.scrollTo(0, 0);
+  window.scrollTo(0, 0); examStrip();
 }
+// an exam that is still running shows its clock on every other page
+function examStrip() {
+  const a = $("#exam-on"), here = location.hash.split("/")[2], on = INDEX.papers.map(p => [p, store.get(`run:${p.id}`)]).filter(([p, r]) => r && r.end && !r.done && !(location.hash.startsWith("#/p/") && p.id === here)).sort((x, y) => x[1].end - y[1].end)[0];
+  a.hidden = !on; if (!on) return;
+  const [p, r] = on, s = Math.max(0, Math.round((r.end - Date.now()) / 1000)), t = s ? `${clock(s)} left` : "Time's up";
+  a.href = "#/p/" + p.id; a.innerHTML = `${ico("exam")}<span><b>${t}</b> ${esc(p.title)}</span><u>${s ? "Go back" : "See result"}</u>`;
+}
+const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 function topNav(on) { /* hidden on the home page, where the three flags do the same */ $("#top-nav").innerHTML = INDEX.subjects.map(s => `<a href="#/s/${s.id}"${s.id === on ? ' aria-current="page"' : ""}>${esc(s.title)}</a>`).join(""); }
 const title = t => { document.title = t ? `${t} | Field Medic` : "Field Medic"; };
 
@@ -419,14 +436,14 @@ async function paperPage(meta, my) {
   title(meta.title); const K = `run:${meta.id}`;
   main.innerHTML = `<div class="wrap paper"><a class="back" href="#/s/${meta.subject}">${ico("back")}${esc(SUBJ[meta.subject].title)}</a><div class="stage"><p class="loading">Loading…</p></div></div>`;
   const el = $(".stage"); let p;
-  try { p = await load(meta); } catch (e) { if (my === seq) el.innerHTML = `<p class="note-box">${navigator.onLine ? "This exam didn't load. Reload the page." : "You're offline and this exam isn't saved on this device yet."}</p>`; return; }
+  try { p = await load(meta); } catch (e) { if (my === seq) el.innerHTML = `<p class="note-box">${navigator.onLine ? "This exam didn't load." : "You're offline and this exam isn't saved on this device yet."}</p><button class="btn" type="button" id="again">Try again</button>`, $("#again").onclick = route; return; }
   if (my !== seq) return;
   let tick = null; leave = () => clearInterval(tick);
   const intro = () => {
     const best = store.get(`p:${p.id}`);
     el.innerHTML = `<header class="page-head"><h1>${esc(p.title)}</h1><p>${p.kind === "mock" ? "This is a mock exam, not a real past paper. " : ""}${esc(p.from)}.</p></header>
-    <dl class="facts"><div><dt>Time</dt><dd>${p.minutes} min</dd></div><div><dt>Marks</dt><dd>${meta.marks}</dd></div><div><dt>Best</dt><dd>${best === undefined ? "None" : best + "%"}</dd></div></dl>
-    <p class="dim">The timer keeps running if you leave the page. Your answers save as you go.</p><button class="btn primary big" type="button" id="go">Start the clock</button>`;
+    <dl class="facts"><div><dt>Time</dt><dd>${p.minutes} min</dd></div><div><dt>Marks</dt><dd>${meta.marks}</dd></div><div><dt>Best</dt><dd>${best === undefined ? "None yet" : best + "%"}</dd></div></dl>
+    <p class="dim">The timer keeps running if you leave the page. Your answers save as you go.</p><button class="btn primary big" type="button" id="go">Start the exam</button>`;
     $("#go").onclick = () => {
       p.sections.forEach((s, si) => s.items.forEach((_, i) => { if (s.type === "written") store.set(`a:${p.id}:${si}.${i}`, undefined); }));
       store.set(K, { end: Date.now() + p.minutes * 60000, pick: {}, order: Object.fromEntries(p.sections.flatMap((s, si) => s.type === "mcq" ? s.items.map((_, i) => [`${si}.${i}`, shuffle([0, 1, 2, 3])]) : [])) }); sit();
@@ -434,42 +451,46 @@ async function paperPage(meta, my) {
   };
   const sit = () => {
     const run = store.get(K); window.scrollTo(0, 0); let boxes = [];
-    el.innerHTML = `<div class="clock hud" role="timer"><span>${ico("exam")}<b id="time"></b></span><button class="btn sm" type="button" id="hand">Hand in</button></div><h1 class="ph">${esc(p.title)}</h1>`;
+    el.innerHTML = `<div class="clock hud" role="timer"><small id="done-n"></small><span>${ico("exam")}<b id="time"></b></span><button class="btn sm" type="button" id="hand">Hand in</button></div><h1 class="ph">${esc(p.title)}</h1>`;
     p.sections.forEach((s, si) => {
       const sec = document.createElement("section"); sec.innerHTML = `<h2 class="sec">${esc(s.title)}</h2>`; el.append(sec);
       s.items.forEach((x, i) => {
         const id = `${si}.${i}`;
         if (s.type === "mcq") {
           const f = document.createElement("fieldset"); f.className = "panel q"; f.innerHTML = `<legend class="qt"><span class="qn">${i + 1}</span>${esc(x.q)}</legend>${run.order[id].map((o, j) => `<label class="radio"><input type="radio" name="${p.id}${id}" value="${o}"${run.pick[id] === o ? " checked" : ""}><span>${esc(x.o[o])}</span></label>`).join("")}`;
-          f.onchange = e => { run.pick[id] = +e.target.value; store.set(K, run); }; sec.append(f);
-        } else { const b = writtenBox(x, { draft: `a:${p.id}:${id}`, n: i + 1, hideModel: true, onMark: () => {} }); b.classList.add("sitting"); boxes.push(b); sec.append(b); }
+          f.onchange = e => { run.pick[id] = +e.target.value; store.set(K, run); count(); }; sec.append(f);
+        } else { const b = writtenBox(x, { draft: `a:${p.id}:${id}`, n: i + 1, hideModel: true, onMark: () => {} }); b.classList.add("sitting"); $("textarea", b).addEventListener("input", () => count()); boxes.push(b); sec.append(b); }
       });
     });
+    const all = p.sections.reduce((a, s) => a + s.items.length, 0), answered = () => Object.keys(run.pick).length + boxes.filter(b => $("textarea", b).value.trim()).length;
+    const count = () => { $("#done-n").textContent = `${answered()} of ${all} answered`; }; count();
     const end = document.createElement("p"); end.innerHTML = `<button class="btn primary big" type="button">Hand in</button>`; el.append(end);
-    let armed = false;
-    const hand = late => { boxes.forEach(b => b._keep()); clearInterval(tick); run.done = true; store.set(K, run); if (late) toast("Time's up. Your answers were handed in."); results(run); };
-    const ask = e => { if (armed) return hand(false); armed = true; const b = e.currentTarget; b.textContent = "Tap again to hand in"; setTimeout(() => { armed = false; if (b.isConnected) b.textContent = "Hand in"; }, 4000); };
-    $("#hand").onclick = ask; $("button", end).onclick = ask;
-    const show = () => { const s = Math.max(0, Math.round((run.end - Date.now()) / 1000)), t = $("#time"); if (!t) return clearInterval(tick); t.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; t.parentElement.classList.toggle("low", s < 300); if (!s) hand(true); };
-    clearInterval(tick); tick = setInterval(show, 500); show(); leave = () => { clearInterval(tick); boxes.forEach(b => b._keep()); };
+    let box = null;
+    const hand = late => { if (box) box.close(); boxes.forEach(b => b._keep()); clearInterval(tick); run.done = true; store.set(K, run); if (late) toast("Time's up. Your answers were handed in."); results(run); };
+    const sure = () => { const n = all - answered(); box = ask("Hand in now?", `${n ? `${plural(n, "question")} ${n === 1 ? "has" : "have"} no answer yet. ` : ""}You can't change your answers after this.`, "Keep working", "Hand in", () => hand(false)); };
+    $("#hand").onclick = sure; $("button", end).onclick = sure;
+    const show = () => { const s = Math.max(0, Math.round((run.end - Date.now()) / 1000)), t = $("#time"); if (!t) return clearInterval(tick); t.textContent = clock(s); t.parentElement.classList.toggle("low", s < 300); if (!s) hand(true); };
+    clearInterval(tick); tick = setInterval(show, 500); show(); leave = () => { if (box) box.close(); clearInterval(tick); boxes.forEach(b => b._keep()); };
   };
   const results = run => {
     window.scrollTo(0, 0); run.marks = run.marks || {}; const boxes = [];
-    el.innerHTML = `<header class="page-head"><h1>${esc(p.title)}</h1><p class="total" aria-live="polite"></p></header>`;
+    el.innerHTML = `<header class="page-head"><h1>${esc(p.title)}</h1><p class="total" aria-live="polite"></p><button class="btn primary" type="button" id="to-mark">Mark the next one</button></header>`;
+    const unmarked = () => boxes.find(b => run.marks[b.dataset.id] === undefined);
+    $("#to-mark").onclick = () => { const b = unmarked(), h = $("h2", b); h.tabIndex = -1; h.focus({ preventScroll: true }); b.scrollIntoView(); };
     const total = () => {
       let got = 0, open = 0; p.sections.forEach((s, si) => s.items.forEach((x, i) => { const id = `${si}.${i}`; if (s.type === "mcq") got += run.pick[id] === 0 ? s.each : 0; else if (run.marks[id] === undefined) open++; else got += run.marks[id]; }));
-      const v = pct(got, meta.marks); $(".total", el).innerHTML = `<b>${num(got)} of ${meta.marks}</b> ${open ? `so far. Mark the ${plural(open, "written answer")} below to finish.` : `(${v}%)`}`;
+      const v = pct(got, meta.marks); $(".total", el).innerHTML = `<b>${num(got)} of ${meta.marks}</b> ${open ? `so far. Mark the ${plural(open, "written answer")} below to finish.` : `(${v}%)`}`; $("#to-mark").hidden = !open;
       if (!open) { store.best(`p:${p.id}`, v); studied(); }
     };
     p.sections.forEach((s, si) => {
       const sec = document.createElement("section"); sec.innerHTML = `<h2 class="sec">${esc(s.title)}</h2>`; el.append(sec);
       s.items.forEach((x, i) => {
         const id = `${si}.${i}`;
-        if (s.type === "mcq") { const ok = run.pick[id] === 0, d = document.createElement("div"); d.className = "panel q"; d.innerHTML = `<h3 class="qt"><span class="qn">${i + 1}</span>${esc(x.q)}</h3>${ok ? "" : `<p class="no">${run.pick[id] === undefined ? "Not answered." : `You chose: ${esc(x.o[run.pick[id]])}.`}</p>`}<p class="yes"><b>${esc(x.o[0])}.</b> ${esc(x.why)} ${ref(x.s)}</p>`; sec.append(d); }
-        else { const b = writtenBox(x, { draft: `a:${p.id}:${id}`, n: i + 1, onMark: g => { if ((store.get(K) || {}).end !== run.end) return; run.marks[id] = g; store.set(K, run); say(); total(); } }); const say = () => { let s = $(".best", b); if (!s) { s = document.createElement("span"); s.className = "best"; $(".marks", b).append(" ", s); } s.textContent = run.marks[id] === undefined ? "" : `Marked ${num(run.marks[id])} of ${x.m}`; }; say(); $("textarea", b).readOnly = true; boxes.push(b); sec.append(b); }
+        if (s.type === "mcq") { const ok = run.pick[id] === 0, d = document.createElement("div"); d.className = "panel q"; d.innerHTML = `<h3 class="qt"><span class="qn">${i + 1}</span>${esc(x.q)}</h3><p class="${ok ? "yes" : "no"}"><b>${ok ? "Correct." : run.pick[id] === undefined ? "Not answered." : "Wrong."}</b>${ok || run.pick[id] === undefined ? "" : ` You chose: ${esc(x.o[run.pick[id]])}.`}</p><p class="yes"><b>${esc(x.o[0])}.</b> ${esc(x.why)} ${ref(x.s)}</p>`; sec.append(d); }
+        else { const b = writtenBox(x, { draft: `a:${p.id}:${id}`, n: i + 1, onMark: g => { if ((store.get(K) || {}).end !== run.end) return; run.marks[id] = g; store.set(K, run); say(); total(); } }); const say = () => { let s = $(".best", b); if (!s) { s = document.createElement("span"); s.className = "best"; $(".marks", b).append(" ", s); } s.textContent = run.marks[id] === undefined ? "" : `Marked ${num(run.marks[id])} of ${x.m}`; }; say(); b.dataset.id = id; $("textarea", b).readOnly = true; $("textarea", b).placeholder = "You left this blank."; boxes.push(b); sec.append(b); }
       });
     });
-    const again = document.createElement("p"); again.innerHTML = `<button class="btn" type="button">Start a new attempt</button>`; $("button", again).onclick = () => { store.set(K, undefined); window.scrollTo(0, 0); intro(); }; el.append(again);
+    const again = document.createElement("p"); again.innerHTML = `<button class="btn" type="button">Start a new attempt</button>`; $("button", again).onclick = () => ask("Start again?", "This clears your answers and marks from this attempt. Your best score stays.", "Keep them", "Start again", () => { store.set(K, undefined); window.scrollTo(0, 0); intro(); }); el.append(again);
     leave = null; total();
   };
   const run = store.get(K); !run ? intro() : run.done ? results(run) : sit();
@@ -477,7 +498,7 @@ async function paperPage(meta, my) {
 
 /* ---------- day and night colours ---------- */
 function paintTheme() {
-  const t = document.documentElement.dataset.theme, b = $("#theme"); b.setAttribute("aria-label", t === "night" ? "Switch to day colours" : "Switch to night colours");
+  const t = document.documentElement.dataset.theme, b = $("#theme"); b.setAttribute("aria-label", t === "night" ? "Switch to day colors" : "Switch to night colors");
   b.innerHTML = ico(t === "night" ? "sun" : "moon"); $("meta[name=theme-color]").content = "#0a0e15";
 }
 $("#theme").onclick = () => { const t = document.documentElement.dataset.theme === "night" ? "day" : "night"; document.documentElement.dataset.theme = t; try { localStorage.setItem(PREFIX + ":theme", t); } catch (e) {} paintTheme(); };
@@ -486,8 +507,8 @@ paintTheme();
 window.FieldMedic = { store, merge, canon, esc, ico, toast, num, plural, PREFIX, redraw: () => { // after a sync: refresh numbers, but never pull a question away from someone who is answering
   const h = location.hash; if (/^#\/c\//.test(h)) { const c = CH[h.split("/")[2]]; if (c && c.count) repaint(c); } else if (!/^#\/p\//.test(h)) { const y = scrollY; route(); window.scrollTo(0, y); }
 }, reload: () => { Object.keys(paused).forEach(k => delete paused[k]); route(); } };
-window.addEventListener("hashchange", route);
-route();
+window.addEventListener("hashchange", () => { $$("dialog[open]").forEach(d => d.close()); const t = $(".toast"); if (t) t.classList.remove("show"); route(); });
+route(); setInterval(examStrip, 1000);
 
 if ("serviceWorker" in navigator && (location.protocol === "https:" || /[?&]sw\b/.test(location.search))) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
