@@ -1,7 +1,7 @@
 // Voice typing and a strict marker for written answers.
 // Gemini runs through Firebase AI Logic on the free tier. App Check (reCAPTCHA Enterprise) keeps bots out.
 // Nothing here loads until someone taps Speak or Mark my answer.
-const CONFIG = {"apiKey":"AIzaSyCiJXxsdagA-m27nP88YsOpwLEF2kBDgAA","authDomain":"field-medic-b913f.firebaseapp.com","projectId":"field-medic-b913f","appId":"1:884054742884:web:10a8263e6adca4e5584c71","messagingSenderId":"884054742884"}, SITE_KEY = "6LcqFk8uAAAAAM6s2xIM3TH83wuwHwxoehA0U4f8"; // both are public identifiers, not secrets
+const CONFIG = null, SITE_KEY = null; // both are public identifiers, not secrets
 const CDN = "https://www.gstatic.com/firebasejs/13.5.1/";
 // Both models mark at the same time. Flash is more accurate but can take 25 s or more on the free tier,
 // so its answer is used if it arrives within FLASH_WAIT and Flash-Lite's otherwise.

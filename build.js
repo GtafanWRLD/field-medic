@@ -45,7 +45,8 @@ if (cfg) for (const k of ["apiKey", "authDomain", "projectId", "appId"]) if (!cf
 const fill = (src, slot, val) => { if (!src.includes(slot)) throw new Error("slot missing: " + slot); return src.replace(slot, () => JSON.stringify(val)); };
 const app = fill(read(S("app.js")), "/*INDEX*/null", index);
 const sync = fill(read(S("sync.js")), "/*FIREBASE_CONFIG*/null", cfg && cfg.firebase);
-const tutor = fill(fill(read(S("tutor.js")), "/*FIREBASE_CONFIG*/null", cfg && cfg.recaptcha ? cfg.firebase : null), "/*RECAPTCHA_KEY*/null", (cfg && cfg.recaptcha) || null);
+const TUTOR = !!(cfg && cfg.recaptcha && cfg.tutor); // "tutor": true in site-config.json switches the AI marker and voice typing on
+const tutor = fill(fill(read(S("tutor.js")), "/*FIREBASE_CONFIG*/null", TUTOR ? cfg.firebase : null), "/*RECAPTCHA_KEY*/null", TUTOR ? cfg.recaptcha : null);
 const css = read(S("style.css"));
 out("app.js", app); out("sync.js", sync); out("tutor.js", tutor); out("style.css", css);
 out("icon.svg", ART.icon);
@@ -64,4 +65,4 @@ out("sw.js", fill(fill(sw, "/*VERSION*/null", hash(html + urls.join())), "/*URLS
 fs.writeFileSync(D(".nojekyll"), "");
 
 for (const f of ["app.js"]) new Function(read(D(f))); // syntax check of the classic script
-console.log(`built docs/: ${files.length} files, ${Object.keys(chapters).length} of ${subjects.reduce((a, s) => a + s.chapters.length, 0)} lectures, ${papers.length} papers, sign-in ${cfg ? "on" : "off"}, tutor ${cfg && cfg.recaptcha ? "on" : "off"}`);
+console.log(`built docs/: ${files.length} files, ${Object.keys(chapters).length} of ${subjects.reduce((a, s) => a + s.chapters.length, 0)} lectures, ${papers.length} papers, sign-in ${cfg ? "on" : "off"}, tutor ${TUTOR ? "on" : "off"}`);
