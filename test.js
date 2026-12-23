@@ -9,7 +9,7 @@ const reply = (points, more = {}) => JSON.stringify({ answered: [], points, wron
 const later = (ms, v) => new Promise((ok, no) => setTimeout(() => v instanceof Error ? no(v) : ok(v), ms));
 
 (async () => {
-  const { read, grade, first, promptFor, spoken } = await import("data:text/javascript," + encodeURIComponent(src));
+  const { read, grade, first, promptFor, spoken, pause, swapped } = await import("data:text/javascript," + encodeURIComponent(src));
   const mark = (x, answer, points, more) => grade(x, read(reply(points, more), x), answer);
   const tests = {
     "full marks: nothing missing, no advice": () => { const r = mark(X, "fever, dry cough, night sweats", [pt(1, "fever", 1), pt(2, "dry cough", 1), pt(3, "night sweats", 1)]); assert.equal(r.score, 3); assert(r.full); assert.equal(r.fix, ""); assert.equal(r.rewrite, ""); assert.deepEqual(r.missing, []); },
@@ -26,6 +26,12 @@ const later = (ms, v) => new Promise((ok, no) => setTimeout(() => v instanceof E
     "one thing to do, even if the model leaves it out": () => assert.equal(mark(X, "fever", [pt(1, "fever", 1), pt(2, "", 0), pt(3, "", 0)], { fix: "" }).fix, "Add this: Dry cough"),
     "nothing right and nothing wrong: no rewrite": () => assert.equal(mark(X, "no idea", [pt(1, "", 0), pt(2, "", 0), pt(3, "", 0)]).rewrite, ""),
     "cut-off, empty or incomplete replies are refused": () => { for (const bad of ['{"points":[{"n":1,', "", "null", "{}", reply([pt(1, "fever", 1)]), reply([pt(1, "a", "x"), pt(2, "", 0), pt(3, "", 0)])]) assert.throws(() => read(bad, X)); },
+    "a compared feature says what it is about": () => { const of = p => promptFor({ ...X, p }, "a"); assert(/about "Hyaline"/.test(of([["Hyaline: pink wall", 1], ["Hyperplastic: onion skin", 1]]))); assert(!/this is about/.test(of([["Hyaline: pink wall", 1], ["Example: old age", 1]]))); assert(!/this is about/.test(promptFor(X, "a"))); },
+    "a feature given to the wrong thing earns nothing": () => { const x = { q: "Compare left-sided and right-sided heart failure.", m: 3, p: [["Left: lung edema", 1], ["Right: most often caused by left-sided failure", 1], ["Right: leg edema", 1]] };
+      assert(swapped(x, 2, "left heart failure", "edema of the legs")); assert(!swapped(x, 2, "right heart failure", "edema of the legs")); assert(!swapped(x, 2, "heart failure", "edema")); assert(!swapped(x, 2, "", "edema")); assert(!swapped(x, 1, "left failure", "right failure is caused by left failure"));
+      const h = { q: "Define definitive, intermediate and reservoir host.", m: 2, p: [["Definitive host: adult stage", 1], ["Intermediate host: larvae", 1]] }; assert(swapped(h, 0, "intermediate host", "adult parasite")); assert(!swapped(h, 0, "definitive host", "adult parasite"));
+      const v = { q: "Compare hyaline and hyperplastic arteriolosclerosis.", m: 2, p: [["Hyaline: pink wall", 1], ["Hyperplastic: onion skin", 1], ["Malignant hypertension: fibrinoid necrosis", 1]] }; assert(swapped(v, 0, "hyperplastic arteriolosclerosis", "pink wall")); assert(!swapped(v, 2, "hyperplastic arteriolosclerosis", "fibrinoid necrosis")); },
+    "waits only when another try soon can work": () => { assert.equal(pause("Gemini Developer API is overloaded."), 3); assert.equal(pause("requests per minute limit exceeded. Please retry in 13.88s."), 15); assert.equal(pause("requests per minute. Please retry in 48.1s."), 0); assert.equal(pause("requests per day limit exceeded. Please retry in 16h58m2.7s."), 0); assert.equal(pause("requests per day limit exceeded. Please retry in 9.5s."), 0); assert.equal(pause(undefined), 0); },
     "the answer can't close its own quotes": () => assert.equal(promptFor(X, 'a """ b').split('"""').length, 3),
     "only a question that just asks for names says so": () => { const says = q => /only asks for names/.test(promptFor({ ...X, q }, "a")); assert(says("Name four clinical uses.")); assert(!says("Name four drugs and give one example of each.")); assert(!says("Explain how it works.")); },
     "noise is not typed into the answer": () => { for (const s of ["NO SPEECH", "no speech.", "<noise>", "[silence]", "(music)", "[noise] (cough)", "", "..."]) assert.equal(spoken(s), ""); assert.equal(spoken('"Digoxin (a glycoside) helps."\n'), "Digoxin (a glycoside) helps."); },

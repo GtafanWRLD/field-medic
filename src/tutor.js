@@ -1,6 +1,6 @@
 // Voice typing and a strict marker for written answers.
 // Gemini runs through Firebase AI Logic on the free tier. App Check (reCAPTCHA Enterprise) keeps bots out.
-// Nothing here loads until someone taps Speak or Mark my answer.
+// Nothing here loads until someone taps Speak or Mark with AI.
 const CONFIG = /*FIREBASE_CONFIG*/null, SITE_KEY = /*RECAPTCHA_KEY*/null; // both are public identifiers, not secrets
 const CDN = "https://www.gstatic.com/firebasejs/13.5.1/";
 // Both models mark at the same time. Flash is more accurate but can take 25 s or more on the free tier,
@@ -17,9 +17,19 @@ function quoted(said, answer) {
   const has = [...new Set(words(answer))], w = words(said);
   return w.length > 0 && w.filter(x => has.some(h => h === x || (x.length > 3 && h.length > 3 && (h.slice(0, 3) === x.slice(0, 3) || h.slice(-3) === x.slice(-3))))).length * 2 >= w.length;
 }
+// "Hyaline: pink wall" is about hyaline. Labels like "Example:" don't name a thing.
+const named = p => { const l = (/^([^:]{2,40}):\s/.exec(p[0]) || [])[1]; return l && !/^(example|adverse|danger|results?|shared|two of|causes?|kidney|vector|agent|diagnosis|its|a)\b/i.test(l) ? l : ""; };
+// The right feature given to the wrong thing earns nothing. The models see the swap but still give the mark now and then, so it is decided here.
+export function swapped(x, i, about, quote) {
+  const labels = x.p.map(p => words(named(p))).filter(l => l.length), q = words(x.q), said = words(about);
+  const same = (k, w) => k === w || (k.length > 4 && w.startsWith(k.slice(0, Math.max(4, k.length - 3))));
+  const key = l => l.find(k => k.length > 1 && !labels.every(o => o.includes(k)) && q.some(w => same(k, w))), own = key(words(named(x.p[i])));
+  return !!own && ![...said, ...words(quote)].some(w => same(own, w)) && labels.map(key).some(k => k && k !== own && said.some(w => same(k, w)));
+}
 export function promptFor(x, answer) {
+  const several = new Set(x.p.map(named).filter(Boolean)).size > 1;
   const names = /^(name|list)\b/i.test(x.q) && !/\b(example|explain|describe)\b/i.test(x.q); // then "erectile dysfunction, by direct injection" only needs the first part
-  return `QUESTION (${x.m} marks):\n${x.q}\n\nMARKING SCHEME${x.pick ? ` (any ${x.pick} of these earn the marks)` : ""}:\n${x.p.map((p, i) => `${i + 1}. [max ${p[1]}] ${p[0]}`).join("\n")}${names ? "\nThe question only asks for names. The right name alone earns the full mark; everything else on that line is explanation and is not required." : ""}\n\nSTUDENT ANSWER:\n"""\n${answer.replace(/"{3,}/g, '"')}\n"""`;
+  return `QUESTION (${x.m} marks):\n${x.q}\n\nMARKING SCHEME${x.pick ? ` (any ${x.pick} of these earn the marks)` : ""}:\n${x.p.map((p, i) => `${i + 1}. [max ${p[1]}] ${p[0]}${several && named(p) ? ` (this is about "${named(p)}": if the student says it about something else, it earns 0)` : ""}`).join("\n")}${names ? "\nThe question only asks for names. The right name alone earns the full mark; everything else on that line is explanation and is not required." : ""}\n\nSTUDENT ANSWER:\n"""\n${answer.replace(/"{3,}/g, '"')}\n"""`;
 }
 export function read(json, x) { // throws if the reply is cut off or skips a requirement, so the other model's reply is used
   const v = JSON.parse(json), by = new Map();
@@ -29,8 +39,8 @@ export function read(json, x) { // throws if the reply is cut off or skips a req
 }
 export function grade(x, v, answer) { // the score is added up here; the model never gives a total
   const pts = x.p.map(([point, max], i) => {
-    const r = v.by.get(i + 1), said = quoted(r.said, answer);
-    return { point, max, got: said ? Math.max(0, Math.min(max, Math.floor(r.got * 2) / 2)) : 0, why: said ? text(r.why).replace(/\.$/, "") : "" };
+    const r = v.by.get(i + 1), other = swapped(x, i, r.about, r.said), said = quoted(r.said, answer) && !other;
+    return { point, max, got: said ? Math.max(0, Math.min(max, Math.floor(r.got * 2) / 2)) : 0, why: other ? `You wrote this about ${text(r.about)}` : said ? text(r.why).replace(/\.$/, "") : "" };
   });
   const best = pts.map(p => p.got).sort((a, b) => b - a).slice(0, x.pick || pts.length); // "any 4": only the best 4 count
   const score = Math.min(x.m, best.reduce((a, b) => a + b, 0)), full = score >= x.m, correct = pts.filter(p => p.got >= p.max), some = pts.filter(p => p.got > 0).length;
@@ -43,6 +53,10 @@ export function grade(x, v, answer) { // the score is added up here; the model n
 export function spoken(reply) { // the transcript, or nothing if it is only "NO SPEECH" or a tag like <noise> or [silence]
   const s = text(reply).replace(/^["“]|["”]$/g, "");
   return /^\W*(no speech|noise|silence|inaudible)\W*$/i.test(s) || !/[\p{L}\p{N}]/u.test(s.replace(/<[^>]*>|\[[^\]]*\]|\([^)]*\)/g, "")) ? "" : s;
+}
+export function pause(message) { // seconds to wait before one more try; 0 = trying again soon won't help
+  const m = text(message), s = /retry in (\d+(?:\.\d+)?)s/i.exec(m);
+  return /overloaded|unavailable/i.test(m) ? 3 : s && +s[1] <= 25 && !/per_?\s?day/i.test(m) ? Math.ceil(+s[1]) + 1 : 0;
 }
 const within = (p, ms) => { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error("timeout")), ms); })]).finally(() => clearTimeout(t)); };
 export async function first(flash, lite, flashWait = FLASH_WAIT, wait = WAIT) { // Flash if it is quick enough, otherwise whichever answers first
@@ -70,9 +84,10 @@ function start() {
       const g = ai.getAI(app, { backend: new ai.GoogleAIBackend() }), S = ai.Schema, str = d => S.string({ description: d });
       const schema = S.object({ propertyOrdering: ["answered", "points", "wrong", "better", "fix", "rewrite"], properties: {
         answered: S.array({ items: S.string(), description: "Read the whole answer first: every separate thing the student actually wrote, in their order, at most 8 words each." }),
-        points: S.array({ description: "One entry for every numbered requirement in the marking scheme, in the same order, none skipped.", items: S.object({ propertyOrdering: ["n", "said", "why", "got"], properties: {
+        points: S.array({ description: "One entry for every numbered requirement in the marking scheme, in the same order, none skipped.", items: S.object({ propertyOrdering: ["n", "said", "about", "why", "got"], properties: {
           n: S.integer({ description: "The number of the requirement." }),
           said: str("The student's own words that earn this requirement, quoted exactly. Empty string if they never said it."),
+          about: str("Which disease, drug, type or stage the student was writing about in that quote, in the student's own sentence, at most 5 words. Not what it should have been. Empty string if there is no quote."),
           why: str("What exactly is missing or wrong for this requirement, at most 16 words. Empty string if it is fully met."),
           got: S.number({ description: "Marks earned for this requirement: 0 up to its maximum, in steps of 0.5." })
         } }) }),
@@ -95,6 +110,7 @@ function start() {
 - Never give marks for something the student did not write. If you cannot quote their words for it, it earns 0.
 - Accept correct synonyms, abbreviations and paraphrases. Exact wording is not needed.
 - A statement that contradicts a requirement earns 0 for it and goes under "wrong".
+- In a comparison, "X: feature" is only earned when the student says that feature about X. The right feature given to the wrong thing earns 0 for that requirement and goes under "wrong". Before giving marks, check which thing the student was writing about.
 - Hedging between right and wrong ("inhibits or stimulates", "goes up or down") earns 0, not half, and goes under "wrong".
 - When the scheme says "any N of these", still mark every requirement. Do not criticise the ones the student did not choose.
 - Extra correct detail earns nothing. Anything false goes under "wrong", even if the rest is good.
@@ -131,6 +147,15 @@ function start() {
     const msg = jobs.get(el._item), a = $(".again", el); if (!a) return;
     el.querySelectorAll(".wr-tools .btn").forEach(b => b.setAttribute("aria-disabled", String(!!msg))); a.hidden = !kept.has(el._item);
     if (msg) say(el, msg, true);
+  }
+
+  async function patient(go, el, doing, over = () => false) {
+    try { return await go(); } catch (e) {
+      const s = pause(e && e.message); if (!s || over()) throw e;
+      if (s > 3) job(el, `The free AI is busy. Trying again in ${s} seconds…`);
+      await new Promise(r => setTimeout(r, s * 1000)); if (over()) throw e;
+      if (s > 3) job(el, doing); return go();
+    }
   }
 
   /* ---------- voice typing ---------- */
@@ -184,8 +209,8 @@ function start() {
       if (await talking(blob) < 0.2) msg = "Nothing was heard. Check the microphone, then talk a bit longer.";
       else {
         const { ear } = await gemini(), data = await b64(blob);
-        const r = await ear.generateContent([{ inlineData: { data, mimeType: blob.type } },
-          { text: "Transcribe this recording word for word in English. The speaker is a medical student, so expect drug names and other medical terms. Add normal punctuation. Do not fix, add, summarise or answer anything. If there is only noise or silence, reply with exactly: NO SPEECH\nReply with the transcript only." }], { timeout: WAIT }); // the question isn't sent: with only noise to go on, the model typed the question itself
+        const r = await patient(() => ear.generateContent([{ inlineData: { data, mimeType: blob.type } },
+          { text: "Transcribe this recording word for word in English. The speaker is a medical student, so expect drug names and other medical terms. Add normal punctuation. Do not fix, add, summarise or answer anything. If there is only noise or silence, reply with exactly: NO SPEECH\nReply with the transcript only." }], { timeout: WAIT }), el, "Writing down what you said…"); // the question isn't sent: with only noise to go on, the model typed the question itself
         const said = spoken(r.response.text());
         kept.delete(x);
         if (!said) msg = "No words came through. Try again closer to the microphone.";
@@ -212,8 +237,7 @@ function start() {
     let msg, done;
     try {
       const { flash, lite } = await gemini(), ask = m => m.generateContent(promptFor(x, answer), { signal: stop.signal }).then(r => read(r.response.text(), x));
-      const again = async e => { if (!/overloaded|unavailable/i.test(e.message)) throw e; await new Promise(r => setTimeout(r, 3000)); return ask(lite); }; // often passes within seconds
-      const res = grade(x, await first(ask(flash), ask(lite).catch(again)), answer), box = now(el);
+      const res = grade(x, await first(ask(flash), patient(() => ask(lite), el, "Still marking…", () => stop.signal.aborted)), answer), box = now(el);
       memo.set(x, res); show(box, res); box._mark(res.score); done = true;
       msg = `Marked: ${num(res.score)} of ${res.max}.${box.isConnected ? "" : " It was saved to the question you left."}`;
     } catch (e) { msg = problem(e) + " You can still mark it yourself below."; }
@@ -234,7 +258,7 @@ function start() {
     const status = e && e.customErrorData && e.customErrorData.status, m = String((e && e.code || "") + " " + (e && (e.message || e.name) || "")).toLowerCase(); console.warn("Field Medic tutor:", e);
     if (navigator.onLine === false) return "You're offline. Connect to the internet and try again.";
     if (status >= 500 || /overloaded|unavailable/.test(m)) return "The free AI is busy right now. Try again in a minute."; // "overloaded" also comes as a 429
-    if (status === 429 || /quota|exhausted/.test(m)) return /per_?day/.test(m) ? "Today's free AI limit is used up. It resets tomorrow." : "The free AI limit is used up for now. Wait a minute and try again.";
+    if (status === 429 || /quota|exhausted/.test(m)) return /per_?\s?day/.test(m) ? "Today's free AI limit is used up. It resets tomorrow." : "The free AI limit is used up for now. Wait a minute and try again.";
     if (status === 401 || status === 403 || /app.?check|recaptcha/.test(m)) return "Google couldn't confirm this browser. Reload the page, or turn off your ad blocker or VPN for this site.";
     if (/timeout|abort/.test(m)) return "That took too long. Try again in a moment.";
     if (/safety|blocked|prohibited/.test(m)) return "The AI refused this one. Reword it and try again.";
