@@ -93,7 +93,7 @@ window.FieldMap = (stage, o) => { // o: { kind, map: { pts, mills }, points: [{ 
     const s = base * cam.z; cam = hold({ x: drag.cam.x - dx / s, y: drag.cam.y - dy / s, z: cam.z }); place(); if (still) draw(performance.now());
   });
   const drop = () => { drag = null; stage.classList.remove("dragging"); }; stage.addEventListener("pointerup", drop); stage.addEventListener("pointercancel", drop);
-  pins.forEach((p, i) => { p.onclick = () => { if (moved) return; i === at ? o.open(i) : o.pick(i); }; p.onfocus = () => { if (p.matches(":focus-visible") && cam) { const x = toX(P[i][0]), y = toY(P[i][1]); if (x < 60 || x > W - 60 || y < 30 || y > H - 60) fly(over(i), 400); } }; });
+  pins.forEach((p, i) => { p.onclick = e => { if (moved && e.detail) return; /* the end of a swipe, not a press */ i === at ? o.open(i) : o.pick(i); }; p.onfocus = () => { if (p.matches(":focus-visible") && cam) { const x = toX(P[i][0]), y = toY(P[i][1]); if (x < 60 || x > W - 60 || y < 30 || y > H - 60) fly(over(i), 400); } }; });
 
   /* ---------- start ---------- */
   measure(); const size = new ResizeObserver(() => { if (dead) return; const w = W, h = H; measure(); if (!W || !H || !cam || (w === W && h === H)) return; trip = null; cam = over(at); place(); draw(performance.now()); }); size.observe(stage);
