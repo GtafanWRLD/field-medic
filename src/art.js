@@ -14,9 +14,6 @@ ${icon("i-scan", line("M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7.5 12h2.2l1.6-3.4
 ${icon("i-clock", `<circle cx="12" cy="12" r="8.5"/>${line("M12 7.2V12l3.2 2.2")}`)}
 ${icon("i-eye", `${line("M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z")}<circle cx="12" cy="12" r="2.8"/>`)}
 ${icon("i-back", line("M14.5 5 7.5 12l7 7"))}
-<symbol id="s-pharm" viewBox="0 0 120 56"><path d="M2 14h6v10h13v-9h62v5h8v5h27l-1 3H91v5h-8v5H21v-9H8v10H2z" fill="currentColor"/><path d="M31 20v5M39 20v8M47 20v5M55 20v8M63 20v5M71 20v8" stroke="var(--tile)" stroke-width="2"/></symbol>
-<symbol id="s-path" viewBox="33 0 120 56"><path d="M52 3l10-3 3 8 3 9-10 4-3-9zM59 22l9-3 2 5-9 3zM71 9c14 3 21 14 18 25-1 5-4 9-8 11h13v7H36v-7h30c9-1 15-6 16-14 1-7-3-13-9-15zM44 31h27v5H44z" fill="currentColor"/></symbol>
-<symbol id="s-micro" viewBox="33 0 120 56"><g stroke="currentColor" stroke-width="3.5"><path d="M60 3v50M35 28h50M42.3 10.3l35.4 35.4M77.7 10.3 42.3 45.7M50.5 5l19 46M69.5 5l-19 46M37 18.5l46 19M83 18.5l-46 19"/></g><circle cx="60" cy="28" r="17" fill="currentColor"/><g fill="var(--tile)"><circle cx="54" cy="23" r="3.5"/><circle cx="66" cy="25" r="2.5"/><circle cx="61" cy="35" r="4"/></g></symbol>
 </defs></svg>`;
 
 const icon32 = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#0a0e15"/><path d="M6 5h20v18h-6.5L16 27.5 12.5 23H6z" fill="#fff"/><path d="M8.5 14.2h3.7l1.7-4.7 3.6 9.4 1.9-4.7h4.1" fill="none" stroke="#0a0e15" stroke-width="2.2"/></svg>`;
@@ -47,4 +44,42 @@ const figures = {
 </g></svg></figure>`
 };
 
-module.exports = { defs, icon: icon32, hero, figures };
+/* ---------- icons: solid side views with thin cut-out lines ---------- */
+// "cut" is really removed from the shape, so an icon works on dark and on white tiles
+const solid = (id, shape, cut) => `<symbol id="i-${id}" viewBox="0 0 24 24"><mask id="k-${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="none" stroke="#000" stroke-width="1.1">${cut}</g></mask><g fill="currentColor" mask="url(#k-${id})">${shape}</g></symbol>`;
+const icons = [
+  // field notebook with rings and a strap
+  solid("notes", line("M5 1.5h15.5v21H5zM2.5 4.2H6v2H2.5zM2.5 8.7H6v2H2.5zM2.5 13.2H6v2H2.5zM2.5 17.7H6v2H2.5z"), line("M7.3 1v22M17.6 1v22M9.5 6.5h6M9.5 9.5h6M9.5 12.5h4")),
+  // a stack of cards
+  solid("cards", line("M8.6 1.2 22 4.8l-3.7 13.8-1.8-.5V5.5H7.6z") + line("M2 7h13v15.8H2z"), line("M4.5 11.5h8M4.5 14.5h8M4.5 17.5h5")),
+  // clipboard with ticked lines
+  solid("quiz", line("M3.5 3.5h17v19.3h-17zM9 .8h6v2H9z"), line("M7.5 3v3.2h9V3M6.3 11l1.5 1.6 2.5-3M6.3 17l1.5 1.6 2.5-3M12.5 11.5h5.5M12.5 17.5h5.5")),
+  // dumbbell
+  solid("drills", line("M.5 9.5h2v5h-2zM2.8 6.5h3.4v11H2.8zM6.5 4.5h3v15h-3zM9.5 10.5h5v3h-5zM14.5 4.5h3v15h-3zM17.8 6.5h3.4v11h-3.4zM21.5 9.5h2v5h-2z"), line("M8 4v16M16 4v16")),
+  // jigsaw piece
+  solid("match", line("M2 7.2h5.2a3 3 0 1 1 5.3 0H18v5a3 3 0 1 1 0 5.3v5.3h-5.8a3 3 0 1 0-4.7 0H2v-5.3a3 3 0 1 0 0-5z"), ""),
+  // fountain pen and a written line
+  solid("written", line("M17.3 1.2l5.5 5.5-3 3-5.5-5.5zM13.4 5.1l5.5 5.5-7.3 7.3-7.8 2.7-.4-.4 2.7-7.8zM3 21.5h18V23H3z"), line("M3.5 20.5l6.7-6.7M11 9.3l3.7 3.7")),
+  // stopwatch, for timed exams
+  solid("exam", `<circle cx="12" cy="13.8" r="9.2"/>${line("M9 .6h6v2.2H9zM10.9 2.5h2.2V5h-2.2zM18.7 3.7l2.6 2.6-1.6 1.6-2.6-2.6z")}`, `<circle cx="12" cy="13.8" r="6.7"/>${line("M12 13.8V9.3M12 13.8l3 1.8")}`),
+  // syringe, microscope, virus: the three subjects
+  solid("pharm", `<g transform="rotate(-42 12 12)">${line("M-3.2 7.4h1.7v3.7h4V7h12.5v2h2.2v2.2H27.5v1.6H17.2V15H15v2H2.5v-4.1h-4v3.7h-1.7z")}</g>`, `<g transform="rotate(-42 12 12)">${line("M5 6.5v3.3M7.5 6.5v4.6M10 6.5v3.3M12.5 6.5v4.6M15 6.5v11")}</g>`),
+  solid("path", line("M9.2 1.5l3.6-1 3.6 11.7-3.6 1.1zM12.8 14.8l3.4-1 .6 1.9-3.4 1zM15 3.7c5 1 7.7 5 7.5 9.3-.2 3-1.5 5-3.3 6.5h2.3V23H4v-3.5h10.5c3-1 4.8-3.5 4.8-6.7 0-2.6-1.3-4.6-3.4-5.7zM5 16.5h9v1.7H5z"), line("M9.8 4.3l4.2-1.2M3.5 21.2H22")),
+  solid("micro", `<circle cx="12" cy="12" r="6.8"/>${Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5, c = Math.cos(a), s = Math.sin(a), f = v => v.toFixed(1); return `<circle cx="${f(12 + c * 10.2)}" cy="${f(12 + s * 10.2)}" r="1.4"/><path d="M${f(12 + c * 6)} ${f(12 + s * 6)}L${f(12 + c * 10)} ${f(12 + s * 10)}" stroke="currentColor" stroke-width="1.2"/>`; }).join("")}`, `<circle cx="9.8" cy="10" r="1.7"/><circle cx="14.5" cy="11" r="1"/><circle cx="12.3" cy="15" r="1.5"/>`)
+].join("");
+let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const scene = (id, body) => `<symbol id="s-${id}" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><rect width="400" height="260" fill="url(#p-sky)"/>${body}<rect width="400" height="260" fill="url(#p-heat)"/><path d="${Array.from({ length: 16 }, () => `M${250 + rnd() * 150 | 0} ${20 + rnd() * 220 | 0}l${2 + rnd() * 5 | 0}-2`).join("")}" stroke="#ffd2a0" stroke-width="1.5" stroke-linecap="round"/></symbol>`;
+// bottles and an ampoule on a field table, lit from the left
+const bottle = (x, w, h, neck) => { const y = 214 - h, n = w * .28; return `<path d="M${x} 214V${y + 16}q0-12 ${w / 2 - n}-15v-${neck}h${n * 2}v${neck}q${w / 2 - n} 3 ${w / 2 - n} 15V214z" fill="url(#p-glass)"/><path d="M${x + w / 2 - n - 4} ${y - neck}h${n * 2 + 8}v-13h-${n * 2 + 8}z" fill="#dff1fb"/><path d="M${x} ${y + h * .42}h${w}v${h * .34}h-${w}z" fill="#eef8fd"/><path d="M${x + 7} ${y + h * .52}h${w * .62}m-${w * .62} 9h${w * .4}" stroke="#2f6d9f" stroke-width="3"/><path d="M${x + 5} ${y + 22}V208" stroke="#e8f7ff" stroke-width="3" opacity=".8"/>`; };
+const pharm = scene("pharm", `<path d="M0 214h400v46H0z" fill="#0c2136"/><path d="M0 214h400" stroke="#8fd0f2" stroke-width="2"/>${bottle(62, 72, 128, 16)}${bottle(150, 56, 92, 12)}${bottle(300, 62, 110, 14)}<g transform="translate(222 208)rotate(-58)"><path d="M0-9h84v18H0zM84-4h12v8H84z" fill="url(#p-glass)"/><path d="M34-9h46v18H34z" fill="#ff9a5e" opacity=".85"/><path d="M96 0h46" stroke="#dff1fb" stroke-width="2.5"/><path d="M-22-13v26M-20 0H0M0-14v28" stroke="#dff1fb" stroke-width="5"/><path d="M14-9v8M26-9v8M38-9v8M50-9v8M62-9v8" stroke="#0c2136" stroke-width="2"/></g>`);
+// a tree of blood vessels
+const twig = (x, y, a, l, w, out) => { if (w < .9) return out; const bend = (rnd() - .5) * .5, x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l; out.push([w, `M${x | 0} ${y | 0}Q${x + Math.cos(a + bend) * l * .6 | 0} ${y + Math.sin(a + bend) * l * .6 | 0} ${x2 | 0} ${y2 | 0}`]); twig(x2, y2, a - .28 - rnd() * .35, l * .8, w * .7, out); twig(x2, y2, a + .25 + rnd() * .4, l * .78, w * .66, out); return out; };
+const vessels = (x, y, a, w, c) => { const by = {}; twig(x, y, a, 62, w, []).forEach(([k, d]) => { const s = k.toFixed(1); by[s] = (by[s] || "") + d; }); return `<g fill="none" stroke="${c}" stroke-linecap="round">${Object.entries(by).map(([k, d]) => `<path d="${d}" stroke-width="${k}"/>`).join("")}</g>`; };
+const path = scene("path", `<circle cx="200" cy="130" r="170" fill="url(#p-lens)"/>${vessels(-10, 190, -.35, 15, "#a9dcf5")}${vessels(410, 215, -2.75, 15, "#ff7a55")}`);
+// a virus as big as a planet
+const spikes = Array.from({ length: 30 }, (_, i) => { const a = Math.PI * (1.04 + .92 * i / 29), c = Math.cos(a), s = Math.sin(a), k = i % 2 ? 24 : 15; return `<path d="M${200 + c * 214 | 0} ${330 + s * 214 | 0}l${c * k | 0} ${s * k | 0}" stroke-width="4"/><circle cx="${200 + c * (219 + k) | 0}" cy="${330 + s * (219 + k) | 0}" r="${i % 2 ? 6 : 4.5}"/>`; }).join("");
+const micro = scene("micro", `<g stroke="#a9dcf5" fill="#a9dcf5">${spikes}</g><circle cx="200" cy="330" r="216" fill="url(#p-globe)" stroke="#c9ecfb" stroke-width="2.5"/>${Array.from({ length: 26 }, () => { const a = Math.PI * (1.1 + rnd() * .8), d = 60 + rnd() * 138; return `<circle cx="${200 + Math.cos(a) * d | 0}" cy="${330 + Math.sin(a) * d | 0}" r="${3 + rnd() * 8 | 0}" fill="${rnd() < .3 ? "#ff7a45" : "#6db7dd"}" opacity="${(.25 + rnd() * .5).toFixed(2)}"/>`; }).join("")}`);
+const paint = `<linearGradient id="p-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fb4e2"/><stop offset=".55" stop-color="#235b8d"/><stop offset="1" stop-color="#11243f"/></linearGradient><radialGradient id="p-heat" cx="1.05" cy=".45" r=".75"><stop offset="0" stop-color="#ff5326" stop-opacity=".75"/><stop offset="1" stop-color="#ff5326" stop-opacity="0"/></radialGradient><linearGradient id="p-glass" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#bfe6f8" stop-opacity=".95"/><stop offset=".5" stop-color="#5a9cc6" stop-opacity=".85"/><stop offset="1" stop-color="#c2593c" stop-opacity=".9"/></linearGradient><radialGradient id="p-lens"><stop offset="0" stop-color="#8fd3f5" stop-opacity=".75"/><stop offset="1" stop-color="#8fd3f5" stop-opacity="0"/></radialGradient><radialGradient id="p-globe" cx=".3" cy=".1" r=".95"><stop offset="0" stop-color="#8ed4f5"/><stop offset=".25" stop-color="#2a6ea3"/><stop offset="1" stop-color="#0a1930"/></radialGradient>`;
+const allDefs = defs.replace("</defs></svg>", () => paint + icons + pharm + path + micro + "</defs></svg>");
+
+module.exports = { defs: allDefs, icon: icon32, hero, figures };

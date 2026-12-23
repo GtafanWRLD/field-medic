@@ -89,12 +89,12 @@ const HELD = 80; // a flag counts as captured from 80%
 const chapterPct = c => c.count ? Math.round(MODES.reduce((a, m) => a + flagPct(c, m.id), 0) / MODES.length) : 0;
 const subjectPct = s => { const r = s.chapters.filter(c => c.count); return r.length ? Math.round(r.reduce((a, c) => a + chapterPct(c), 0) / r.length) : 0; };
 const flagState = p => p >= HELD ? "held" : p > 0 ? "part" : "none";
-// a point on the map: grey when empty, filling with blue as you score, all blue when held
+// a point on the map: a dark square when empty, a ring that closes as you score, a blue circle when held
 const flag = (m, p, big) => `<span class="flag ${flagState(p)}${big ? " big" : ""}" style="--p:${p}%"><i></i><b>${m.f}</b></span>`;
 const flags = c => `<span class="flags" aria-hidden="true">${MODES.map(m => flag(m, flagPct(c, m.id))).join("")}</span>`;
 const ring = p => `<span class="ring" style="--p:${p}%"><b>${p}<i>%</i></b></span>`;
 // two bars that meet in the middle, blue for right and red for wrong, like the score at the top of a match
-const tally = (good, bad, of, mid) => `<div class="tally"><span class="t-n">${good}<small> right</small></span><span class="t-bar" aria-hidden="true"><i style="width:${pct(good, of)}%"></i></span><b>${mid}</b><span class="t-bar bad" aria-hidden="true"><i style="width:${pct(bad, of)}%"></i></span><span class="t-n">${bad}<small> wrong</small></span></div>`;
+const tally = (good, bad, of, mid, [a, b] = ["right", "wrong"]) => `<div class="tally"><span class="t-n ${a}">${good}<small> ${a}</small></span><span class="t-bar" aria-hidden="true"><i style="width:${pct(good, of)}%"></i></span><b>${mid}</b><span class="t-bar bad" aria-hidden="true"><i style="width:${pct(bad, of)}%"></i></span><span class="t-n ${b}">${bad}<small> ${b}</small></span></div>`;
 const heldCount = c => MODES.filter(m => flagPct(c, m.id) >= HELD).length;
 
 /* ---------- pages ---------- */
@@ -124,25 +124,36 @@ function week() {
   for (let i = 6; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i), on = days.includes(dayKey(d)); out.push(`<li class="${on ? "on" : ""}${i === 0 ? " today" : ""}"><i></i><span>${d.toLocaleDateString("en", { weekday: "short" })}</span><em class="sr">${on ? "studied" : "not studied"}</em></li>`); }
   return `<ul class="week" aria-label="Days you studied this week">${out.join("")}</ul>`;
 }
+// A badge that counts flags held in every lecture together, so a new lecture can never take it away.
+const STEPS = [0, 1, 3, 6, 12, 24, 48, 90], RING = "M24 6a18 18 0 1 0 .1 0z", BEAT = y => `M10 ${y}h8l6-12 6 12h8`, SMALL = y => `M15 ${y}h4l5-10 5 10h4`, BARS = "M1 18h5M1 24h4M1 30h5M42 18h5M43 24h4M42 30h5";
+const BADGES = ["M10 24h28", BEAT(30), BEAT(27) + "M10 36h28", BEAT(22) + "M10 31h28M10 40h28", RING + SMALL(29), RING + SMALL(26) + "M16 34h16", RING + SMALL(29) + BARS, RING + "M24 13l3.3 7.4 7.7.8-5.8 5.2 1.7 7.6-6.9-4-6.9 4 1.7-7.6-5.8-5.2 7.7-.8z" + BARS];
+function badge() {
+  const n = INDEX.subjects.flatMap(s => s.chapters).reduce((a, c) => a + (c.count ? heldCount(c) : 0), 0), at = STEPS.filter(x => n >= x).length - 1, next = STEPS[at + 1];
+  return `<div class="badge"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="${BADGES[at]}" stroke="#444b54" stroke-width="8"/><path d="${BADGES[at]}" stroke="#fff" stroke-width="3.5"/></svg><p><b>${plural(n, "flag")} held</b><small>${next ? `Next badge at ${next}` : "Last badge reached"}</small></p></div>`;
+}
 let arrived = false; // the map settles into place once, not every time the page is drawn again
 function homePage() {
   title("");
   const last = store.get("last", null), lc = last && CH[last.c] && CH[last.c].count ? CH[last.c] : null, c = lc || INDEX.subjects.flatMap(s => s.chapters).find(x => x.count);
   const mode = MODES.find(m => lc && m.id === last.m) || MODES[0];
-  main.innerHTML = `<section class="hero hud${arrived ? "" : " arrive"}"><div class="map">${$("#hero-art").innerHTML}</div><div class="hero-in wrap">
-    <header class="hero-top"><h1>Field Medic</h1><p>Every lecture has six flags to capture. Score 80% or more to hold one.</p></header>
-    ${c ? `<nav class="pins" aria-label="Study modes for ${esc(c.title)}"><svg class="path p-wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M9 58 27 34 44 64 60 30 77 60 92 28"/></svg><svg class="path p-slim" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M17 20 50 34 83 18 83 66 50 80 17 66"/></svg>
-      ${MODES.map(m => { const p = flagPct(c, m.id); return `<a class="pin" href="#/c/${c.id}/${m.id}">${flag(m, p, true)}<span class="pin-t">${m.t}<small>${p}%</small></span></a>`; }).join("")}</nav>
-    <div class="dock"><div class="dock-t"><small>${lc ? "Last opened" : "Start here"}, ${heldCount(c)} of 6 flags held</small><h2>${esc(c.title)}</h2></div><a class="btn primary big" href="#/c/${c.id}/${mode.id}">${lc ? `Continue: ${mode.t}` : "Start with the notes"}</a></div>` : ""}
+  const held = c ? heldCount(c) : 0;
+  // laid out like a deploy screen: the lecture is the map, the study mode is the class
+  main.innerHTML = `<section class="hero hud${arrived ? "" : " arrive"}"><div class="map">${$("#hero-art").innerHTML}</div><div class="hero-in">
+    <header class="hq"><div class="hq-l"><h1>Field Medic</h1><p>Score 80% or more to hold a flag.</p></div>
+      ${c ? `<div class="hq-m">${tally(held, 6 - held, 6, chapterPct(c) + "%", ["held", "left"])}${flags(c)}</div><div class="hq-r"><h2>${esc(c.title)}</h2><p>${esc(SUBJ[c.subject].title)}</p></div>` : ""}</header>
+    ${c ? `<div class="pins" aria-hidden="true">${MODES.map(m => `<a class="pin" href="#/c/${c.id}/${m.id}" tabindex="-1">${flag(m, flagPct(c, m.id), true)}</a>`).join("")}</div>
+    <div class="dock"><nav class="modes" aria-label="Study modes for ${esc(c.title)}">${MODES.map(m => `<a href="#/c/${c.id}/${m.id}"${m === mode ? ' class="on"' : ""}><span class="mode-i">${ico(m.id)}<span class="full">${m.t}</span><span class="short" aria-hidden="true">${m.s || m.t}</span></span><span class="mode-p">${flag(m, flagPct(c, m.id))}${flagPct(c, m.id)}%</span></a>`).join("")}</nav>
+      <div class="kit"><span class="kit-i">${ico(mode.id)}</span><div><b>${mode.t}</b><small>${lc ? `Last opened, ${flagPct(c, mode.id)}% done` : "Start here"}</small></div></div>
+      <a class="btn primary big" href="#/c/${c.id}/${mode.id}">${lc ? "Continue" : "Start"}</a></div>` : ""}
   </div></section>
-  <div class="wrap">
+  <div class="wrap menu">
+    <section class="days"><h2>This week</h2>${week()}${badge()}</section>
     <section class="fronts" aria-label="Subjects">${INDEX.subjects.map(s => {
       const ready = s.chapters.filter(c => c.count).length;
-      return `<a class="front" href="#/s/${s.id}"><div class="front-head"><svg class="front-art" viewBox="0 0 120 56" aria-hidden="true"><use href="#s-${s.id}"/></svg>${ring(subjectPct(s))}</div><h2>${esc(s.title)}</h2><p>${esc(s.blurb)}</p>
-      <div class="ground" aria-hidden="true">${s.chapters.map(c => `<i class="${c.count ? "" : "shut"}" style="--p:${chapterPct(c)}%"></i>`).join("")}</div>
-      <small>${ready === s.chapters.length ? plural(ready, "lecture") : `${ready} of ${plural(s.chapters.length, "lecture")} ready`}${s.papers.length ? `, ${plural(s.papers.length, "timed exam")}` : ""}</small></a>`;
+      return `<a class="front hud" href="#/s/${s.id}"><svg class="front-art" aria-hidden="true"><use href="#s-${s.id}"/></svg>${ring(subjectPct(s))}${ico(s.id)}
+      <span class="front-l">${ready === s.chapters.length ? plural(ready, "lecture") : `${ready} of ${plural(s.chapters.length, "lecture")} ready`}${s.papers.length ? `, ${plural(s.papers.length, "timed exam")}` : ""}</span><h2>${esc(s.title)}</h2><p>${esc(s.blurb)}</p>
+      <span class="ground" aria-hidden="true">${s.chapters.map(c => `<i class="${c.count ? "" : "shut"}" style="--p:${chapterPct(c)}%"></i>`).join("")}</span></a>`;
     }).join("")}</section>
-    <section class="days"><h2>This week</h2>${week()}</section>
     <p class="save-note"><span class="acct-lede">${store.persistent() ? "Your progress saves in this browser." : "This browser blocks storage, so progress is lost when you close the page."}</span></p>
   </div>`;
   document.body.className = "home"; arrived = true;
@@ -150,11 +161,11 @@ function homePage() {
 
 function subjectPage(s) {
   title(s.title);
-  main.innerHTML = `<div class="wrap subject"><header class="page-head"><a class="back" href="#/">${ico("back")}Home</a><div class="head-row"><div><h1 class="caps">${esc(s.title)}</h1><p>${esc(s.blurb)}</p></div>${ring(subjectPct(s))}</div></header>
+  main.innerHTML = `<div class="wrap subject"><header class="page-head"><svg class="head-art" aria-hidden="true"><use href="#s-${s.id}"/></svg><a class="back" href="#/">${ico("back")}Home</a><div class="head-row"><div><h1 class="caps">${esc(s.title)}</h1><p>${esc(s.blurb)}</p></div>${ring(subjectPct(s))}</div></header>
   <ol class="missions">${s.chapters.map(c => c.count
-    ? `<li><a href="#/c/${c.id}/notes"><span class="mno">${c.n}</span><span class="mt"><b>${esc(c.title)}</b><small>${c.slides} slides, ${heldCount(c)} of 6 flags held</small></span>${flags(c)}${ring(chapterPct(c))}</a></li>`
+    ? `<li${chapterPct(c) ? ' class="begun"' : ""}><a href="#/c/${c.id}/notes"><span class="mno">${c.n}</span><span class="mt"><b>${esc(c.title)}</b><small>${c.slides} slides, ${heldCount(c)} of 6 flags held</small></span>${flags(c)}${ring(chapterPct(c))}</a></li>`
     : `<li class="shut"><div><span class="mno">${c.n}</span><span class="mt"><b>${esc(c.title)}</b></span><small>Not written yet</small></div></li>`).join("")}</ol>
-  <section class="papers"><h2 class="caps">Timed exams</h2>${s.papers.length ? s.papers.map(p => `<a class="paper-row" href="#/p/${p.id}">${ico("clock")}<span class="mt"><b>${esc(p.title)}</b><small>${p.kind === "mock" ? "Mock exam" : "Past paper"}, ${p.minutes} minutes, ${p.marks} marks</small></span><span class="paper-best">${store.get(`p:${p.id}`) !== undefined ? `Best ${store.get(`p:${p.id}`)}%` : "Not tried"}</span></a>`).join("") : `<p class="dim">None yet.</p>`}</section></div>`;
+  <section class="papers"><h2 class="caps">Timed exams</h2>${s.papers.length ? s.papers.map(p => `<a class="paper-row" href="#/p/${p.id}">${ico("exam")}<span class="mt"><b>${esc(p.title)}</b><small>${p.kind === "mock" ? "Mock exam" : "Past paper"}, ${p.minutes} minutes, ${p.marks} marks</small></span><span class="paper-best">${store.get(`p:${p.id}`) !== undefined ? `Best ${store.get(`p:${p.id}`)}%` : "Not tried"}</span></a>`).join("") : `<p class="dim">None yet.</p>`}</section></div>`;
 }
 
 /* ---------- a lecture ---------- */
@@ -177,7 +188,7 @@ function paintModes(meta, mode) {
   const held = MODES.filter(m => flagPct(meta, m.id) >= HELD).map(m => m.id), before = wasHeld[meta.id] || held; wasHeld[meta.id] = held;
   const just = id => held.includes(id) && !before.includes(id) ? ' class="just"' : "", all = $(".ch-sum");
   if (all) all.innerHTML = `<span>${held.length} of 6 flags held</span>${ring(chapterPct(meta))}`;
-  const row = (m, short) => { const p = flagPct(meta, m.id); return `<a href="#/c/${meta.id}/${m.id}"${just(m.id)}${m.id === mode ? ' aria-current="page"' : ""}>${flag(m, p, !short)}<span class="ot">${short ? m.s || m.t : m.t}<small>${p}%</small></span></a>`; };
+  const row = (m, short) => { const p = flagPct(meta, m.id); return `<a href="#/c/${meta.id}/${m.id}"${just(m.id)}${m.id === mode ? ' aria-current="page"' : ""}>${ico(m.id)}<span class="ot">${short ? m.s || m.t : m.t}<small>${p}%</small></span>${flag(m, p)}</a>`; };
   const nav = $(".objectives"); if (nav) nav.innerHTML = MODES.map(m => row(m)).join("");
   const ph = $("#modes-phone"); ph.innerHTML = MODES.map(m => row(m, true)).join(""); ph.hidden = false;
 }
@@ -379,7 +390,7 @@ async function paperPage(meta, my) {
   };
   const sit = () => {
     const run = store.get(K); window.scrollTo(0, 0); let boxes = [];
-    el.innerHTML = `<div class="clock hud" role="timer"><span>${ico("clock")}<b id="time"></b></span><button class="btn sm" type="button" id="hand">Hand in</button></div><h1 class="ph">${esc(p.title)}</h1>`;
+    el.innerHTML = `<div class="clock hud" role="timer"><span>${ico("exam")}<b id="time"></b></span><button class="btn sm" type="button" id="hand">Hand in</button></div><h1 class="ph">${esc(p.title)}</h1>`;
     p.sections.forEach((s, si) => {
       const sec = document.createElement("section"); sec.innerHTML = `<h2 class="sec">${esc(s.title)}</h2>`; el.append(sec);
       s.items.forEach((x, i) => {

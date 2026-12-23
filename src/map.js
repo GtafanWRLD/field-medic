@@ -1,71 +1,66 @@
-// Draws the snow map on the home page: an invented coast, seen from above, made from a height field.
-// Nothing is traced from a real place or a game. The random numbers are seeded, so every build gives the same map.
-const W = 1600, H = 760, C = 20, X = W / C + 1, Y = H / C + 1;
-let seed = 41; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const smooth = t => t * t * (3 - 2 * t), clamp = (t, a = 0, b = 1) => Math.min(b, Math.max(a, t));
-const lattice = Array.from({ length: 64 * 64 }, rnd);
-const noise = (x, y) => {
-  const i = Math.floor(x), j = Math.floor(y), u = smooth(x - i), v = smooth(y - j), at = (a, b) => lattice[((b & 63) << 6) + (a & 63)];
-  return (at(i, j) * (1 - u) + at(i + 1, j) * u) * (1 - v) + (at(i, j + 1) * (1 - u) + at(i + 1, j + 1) * u) * v;
-};
-const coast = x => 560 + 46 * Math.sin(x / 190) - 60 * Math.exp(-(((x - 420) / 130) ** 2)) + 34 * Math.sin(x / 71 + 1);
-const height = (x, y) => {
-  const n = noise(x / 210 + 3, y / 170 + 9) * .62 + noise(x / 90 + 20, y / 80 + 4) * .27 + noise(x / 42, y / 42 + 30) * .11;
-  const inland = clamp((coast(x) - y) / 420, -1, 1), valley = Math.exp(-(((y - 300 - 40 * Math.sin(x / 260)) / 90) ** 2)) * .2;
-  return inland * .5 + (n - .42) * 1.5 * clamp(.3 + inland, .1, 1) - valley + .07 * Math.sign(inland) * Math.min(1, Math.abs(inland) * 14);
-};
+// Draws the town on the home page: an invented place seen from the air, projected from simple 3D boxes.
+// Nothing is traced from a real place or a game. The random numbers are seeded, so every build gives the same town.
+// The colours are CSS variables (--m-*), so the night theme gets icy light and the day theme gets low sun.
+let seed = 77; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, between = (a, b) => a + rnd() * (b - a);
+const W = 1600, H = 800, F = 1500, FAR = 1500, TILT = 47 * Math.PI / 180, SIN = Math.sin(TILT), COS = Math.cos(TILT);
+const see = ([u, v, h = 0]) => { const z = FAR + v * COS - h * SIN; return [Math.round(W / 2 + F * u / z), Math.round(395 - F * (v * SIN + h * COS) / z)]; };
+const poly = pts => { let p = see(pts[0]), d = `M${p}l`; const o = []; for (const q of pts.slice(1)) { const s = see(q); o.push(`${s[0] - p[0]} ${s[1] - p[1]}`); p = s; } return d + o.join(" ") + "z"; };
+const area = d => `<path d="${d}"/>`, inked = (c, d) => d ? `<path class=${c} d="${d}"/>` : "";
+const A = -27 * Math.PI / 180, ca = Math.cos(A), sa = Math.sin(A);
+const at = (x, y) => [x * ca - y * sa, x * sa + y * ca]; // street grid to ground
 
-/* marching squares: closed outlines of everything above a level */
-function bands(level) {
-  const v = (i, j) => i < 0 || j < 0 || i >= X || j >= Y ? -9 : height(i * C, j * C) - level;
-  const next = new Map(), pt = new Map();
-  const edge = (i, j, side) => { // 0 top, 1 right, 2 bottom, 3 left, as points shared by neighbouring cells
-    const [a, b, c, d] = side === 0 ? [i, j, i + 1, j] : side === 1 ? [i + 1, j, i + 1, j + 1] : side === 2 ? [i, j + 1, i + 1, j + 1] : [i, j, i, j + 1];
-    const k = `${a},${b},${c},${d}`;
-    if (!pt.has(k)) { const p = v(a, b), q = v(c, d), t = clamp(p / (p - q), .05, .95); pt.set(k, [Math.round((a + (c - a) * t) * C), Math.round((b + (d - b) * t) * C)]); }
-    return k;
-  };
-  const T = { 1: [[3, 2]], 2: [[2, 1]], 3: [[3, 1]], 4: [[1, 0]], 5: [[3, 0], [1, 2]], 6: [[2, 0]], 7: [[3, 0]], 8: [[0, 3]], 9: [[0, 2]], 10: [[0, 1], [2, 3]], 11: [[0, 1]], 12: [[1, 3]], 13: [[1, 2]], 14: [[2, 3]] };
-  for (let j = -1; j < Y; j++) for (let i = -1; i < X; i++) {
-    const n = (v(i, j) > 0 ? 8 : 0) + (v(i + 1, j) > 0 ? 4 : 0) + (v(i + 1, j + 1) > 0 ? 2 : 0) + (v(i, j + 1) > 0 ? 1 : 0);
-    (T[n] || []).forEach(([a, b]) => next.set(edge(i, j, a), edge(i, j, b)));
+/* one building: x, y in the street grid, w along the ridge, d across it, h to the eaves, r extra to the ridge */
+let shadows = ""; // all shadows lie on the ground, so they are one path under the houses
+function house(x, y, w, d, h, r, ruin, far) {
+  const c = (a, b, z) => [...at(x + a * w / 2, y + b * d / 2), z];
+  shadows += ruin ? poly([c(-1, -1, 0), c(1, -1, 0), c(1, 1, 0), c(-1, 1, 0)]) : poly([c(1, -1, 0), c(1.5, -.4, 0), c(1.5, 1.4, 0), c(0, 1.4, 0)]);
+  if (ruin) { // walls without a roof, broken along the top
+    const wall = (a0, b0, a1, b1) => { const n = 4, top = []; for (let i = n; i >= 0; i--) top.push(c(a0 + (a1 - a0) * i / n, b0 + (b1 - b0) * i / n, h * between(.35, 1.25))); return poly([c(a0, b0, 0), c(a1, b1, 0), ...top]); };
+    return inked("e", wall(-1, 1, 1, 1)) + inked("l", wall(-1, -1, 1, -1)) + inked("e", wall(-1, 1, -1, -1));
   }
-  let d = "";
-  while (next.size) {
-    const loop = []; let k = next.keys().next().value;
-    while (next.has(k)) { loop.push(pt.get(k)); const n = next.get(k); next.delete(k); k = n; }
-    if (loop.length < 6) continue;
-    const mid = i => { const a = loop[i % loop.length], b = loop[(i + 1) % loop.length]; return [Math.round((a[0] + b[0]) / 2), Math.round((a[1] + b[1]) / 2)]; };
-    let p = mid(0); d += `M${p}`;
-    for (let i = 1; i <= loop.length; i++) { const c = loop[i % loop.length], m = mid(i); d += `q${c[0] - p[0]} ${c[1] - p[1]} ${m[0] - p[0]} ${m[1] - p[1]}`; p = m; }
-    d += "z";
-  }
-  return d;
+  const R1 = c(-1, 0, h + r), R2 = c(1, 0, h + r);
+  return (far ? "" : inked("d", poly([c(-1, 1, h), c(1, 1, h), R2, R1]))) + inked("r", poly([c(-1, -1, h), c(1, -1, h), R2, R1]))
+    + inked("l", poly([c(-1, -1, 0), c(1, -1, 0), c(1, -1, h), c(-1, -1, h)])) + inked("e", poly([c(-1, -1, 0), c(-1, -1, h), R1, c(-1, 1, h), c(-1, 1, 0)]));
+}
+/* the landmark: an old hospital, two wings and a clock tower */
+const windows = (x0, x1, y, z0, dz, rows, n, tall) => { let d = ""; for (let k = 0; k < rows; k++) for (let i = 0; i < n; i++) { const x = x0 + (x1 - x0) * (i + .5) / n, z = z0 + k * dz; d += poly([[...at(x - 3, y), z], [...at(x + 3, y), z], [...at(x + 3, y), z + tall], [...at(x - 3, y), z + tall]]); } return inked("w", d); };
+function hospital(x, y) {
+  const wing = s => { const wx = x + s * 142, c = (a, b, z) => [...at(wx + a * 29, y - 20 + b * 72), z]; // ridge runs front to back
+    return inked("s", poly([c(-1, -1, 0), c(1, -1, 0), c(1.9, -.7, 0), c(1.9, 1.2, 0), c(-1, 1, 0)])) + inked("d", poly([c(1, -1, 74), c(1, 1, 74), c(0, 1, 104), c(0, -1, 104)])) + inked("r", poly([c(-1, -1, 74), c(-1, 1, 74), c(0, 1, 104), c(0, -1, 104)]))
+      + inked("e", poly([c(-1, -1, 0), c(-1, 1, 0), c(-1, 1, 74), c(-1, -1, 74)])) + inked("l", poly([c(-1, -1, 0), c(1, -1, 0), c(1, -1, 74), c(0, -1, 104), c(-1, -1, 74)])) + windows(wx - 24, wx + 24, y - 92, 12, 30, 2, 4, 17); };
+  const t = (a, b, z) => [...at(x + a * 25, y - 34 + b * 25), z], face = see([...at(x, y - 59), 176]);
+  return wing(1) + house(x, y, 250, 62, 70, 28) + windows(x - 112, x - 28, y - 31, 12, 28, 2, 6, 16) + windows(x + 28, x + 112, y - 31, 12, 28, 2, 6, 16) + wing(-1)
+    + inked("e", poly([t(-1, -1, 0), t(-1, 1, 0), t(-1, 1, 205), t(-1, -1, 205)])) + inked("l", poly([t(-1, -1, 0), t(1, -1, 0), t(1, -1, 205), t(-1, -1, 205)]))
+    + inked("d", poly([t(1.15, -1.15, 205), t(1.15, 1.15, 205), t(0, 0, 292)])) + inked("e", poly([t(-1.15, -1.15, 205), t(-1.15, 1.15, 205), t(0, 0, 292)])) + inked("r", poly([t(-1.15, -1.15, 205), t(1.15, -1.15, 205), t(0, 0, 292)]))
+    + `<circle class="r" cx="${face[0]}" cy="${face[1]}" r="13"/><path d="M${face[0]} ${face[1] - 8}v8l6 3" fill="none" stroke="var(--m-window)" stroke-width="2.4"/>` + windows(x - 12, x + 12, y - 59, 20, 46, 3, 2, 26);
 }
 
-const tones = [[-.12, "#13283c"], [0, "#5f7b94"], [.07, "#748fa7"], [.16, "#859fb5"], [.26, "#96afc4"], [.37, "#a8bed0"], [.49, "#bbcddc"], [.62, "#d0dde8"], [.76, "#e4edf4"]];
-const terrain = tones.map(([l, c]) => { const d = bands(l); return l < 0 ? `<path d="${d}" fill="${c}"/>` : `<path d="${d}" fill="#2d4760" opacity=".42" transform="translate(5 7)"/><path d="${d}" fill="${c}"/>`; }).join("");
+/* blocks of houses either side of the streets */
+const BW = 190, BH = 132, things = []; let blocks = "";
+const HX = 30, HY = 10;
+for (let i = -7; i <= 7; i++) for (let j = -5; j <= 8; j++) {
+  const x = i * BW, y = j * BH, [u, v] = at(x, y); if (Math.hypot(u / 1.5, v - 60) > 610 || v < -470) continue;
+  blocks += poly([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => at(x + a * (BW / 2 - 13), y + b * (BH / 2 - 12))));
+  if (Math.abs(x - HX) < 215 && Math.abs(y - HY) < 130) { for (let k = 0; k < 9; k++) { const a = between(-85, 85), b = y < 0 ? between(-50, 0) : between(5, 50), p = at(x + a, y + b); if (y !== 0) things.push([p[1], p]); } continue; }
+  const edge = Math.hypot(u / 1.5, v - 60) / 610, gap = .1 + edge * edge * .45;
+  if (rnd() < .07) { for (let k = 0; k < 13; k++) { const [a, b] = at(x + between(-70, 70), y + between(-45, 45)); things.push([b, [a, b]]); } continue; } // a small park
+  for (const side of [-1, 1]) for (let k = 0; k < 4; k++) { if (rnd() < gap) continue; const w = between(29, 38), hx = x + (k - 1.5) * 40, hy = y + side * 31; things.push([at(hx, hy)[1], house(hx, hy, w, between(24, 31), between(18, 38), between(10, 17), rnd() < .26, v > 330)]); }
+}
+things.push([at(HX, HY - 60)[1], hospital(HX, HY)]);
+things.sort((a, b) => b[0] - a[0]);
+let trees = ""; const town = things.map(([, t]) => { if (typeof t === "string") return t; const [x, y] = see(t); trees += `M${x} ${y}l4-11 4 11z`; return ""; }).join("");
 
-/* roads, a small town, woods */
-const roadA = x => 330 + 40 * Math.sin(x / 260) + 26 * Math.sin(x / 97), roadB = x => coast(x) - 62;
-const road = (f, a, b) => { let d = ""; for (let x = a; x <= b; x += 40) d += (d ? "L" : "M") + x + " " + Math.round(f(x)); return d; };
-const town = []; const roofs = [];
-[[600, 330, 50], [830, 352, 90], [1060, 390, 50], [380, 340, 16], [1290, 330, 22]].forEach(([cx, cy, n]) => { for (let i = 0; i < n; i++) town.push([cx + (rnd() - .5) * 270, cy + (rnd() - .5) * 130]); });
-const free = [];
-for (const [x, y] of town) {
-  if (height(x, y) < .03 || Math.abs(y - roadA(x)) < 13 || free.some(([a, b]) => Math.abs(a - x) < 22 && Math.abs(b - y) < 17)) continue;
-  free.push([x, y]); const w = 11 + rnd() * 9, h = 8 + rnd() * 5, a = Math.round((rnd() - .5) * 24);
-  roofs.push(`<g transform="translate(${x | 0} ${y | 0})rotate(${a})"><path d="M${-w / 2 + 3 | 0} ${-h / 2 + 4 | 0}h${w | 0}v${h | 0}h${-w | 0}z" fill="#1c3146" opacity=".55"/><path d="M${-w / 2 | 0} ${-h / 2 | 0}h${w | 0}v${h | 0}h${-w | 0}z" fill="#33424f"/><path d="M${-w / 2 | 0} ${-h / 2 | 0}h${w | 0}v${h / 2 | 0}h${-w | 0}z" fill="#dfe9f1"/></g>`);
-}
-let woods = "";
-for (let i = 0; i < 5200; i++) {
-  const x = rnd() * W | 0, y = rnd() * H | 0; if (noise(x / 120 + 40, y / 95 + 50) < .57 || height(x, y) < .04 || Math.abs(y - roadA(x)) < 14 || free.some(([a, b]) => Math.abs(a - x) < 26 && Math.abs(b - y) < 24)) continue;
-  woods += `M${x} ${y}l3-9 3 9z`;
-}
-// smoke drifts the same way everywhere, up and to the right
-const fire = (x, y, s) => `<g transform="translate(${x} ${y})scale(${s})"><path d="M-8 2c-6-26 14-34 22-58s34-30 52-62 58-30 96-60c-4 36-34 46-46 70s-44 26-54 52-34 24-44 44-18 14-26 14z" fill="url(#m-smoke)"/><circle r="34" fill="url(#m-fire)"/><circle cx="17" cy="9" r="17" fill="url(#m-fire)"/></g>`;
-module.exports = `<svg class="hero-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="m-fire"><stop offset="0" stop-color="#ffd9a0"/><stop offset=".18" stop-color="#ff7a35" stop-opacity=".85"/><stop offset="1" stop-color="#e2461c" stop-opacity="0"/></radialGradient><linearGradient id="m-smoke" x1="0" y1="1" x2=".8" y2="0"><stop offset="0" stop-color="#14202c" stop-opacity=".9"/><stop offset="1" stop-color="#22374a" stop-opacity="0"/></linearGradient></defs>
-<rect width="${W}" height="${H}" fill="#0b1a29"/>${terrain}
-<g fill="none" stroke-linejoin="round"><path d="${road(roadA, 0, W)}" stroke="#4a637b" stroke-width="5"/><path d="${road(roadA, 0, W)}" stroke="#a9bdce" stroke-width="2.4"/><path d="M700 ${roadA(700) | 0}L716 420 690 ${roadB(690) | 0}M1080 ${roadA(1080) | 0}L1066 400 1100 ${roadB(1100) | 0}" stroke="#58718a" stroke-width="4"/></g>
-<path d="${woods}" fill="#1f3a4d"/>${roofs.join("")}
-${fire(1196, 236, 1.15)}${fire(1010, 300, .6)}${fire(318, 410, .75)}</svg>`;
+/* the border of the playing area: red on one side, blue on the other */
+const rim = (a, b) => { let d = ""; const n = 16; for (let i = 0; i <= n; i++) { const t = (a + (b - a) * i / n) * Math.PI / 180, k = 1 + .07 * Math.sin(3 * t + 1) + .05 * Math.sin(5 * t); const [x, y] = see([Math.cos(t) * 655 * k, 40 + Math.sin(t) * 345 * k]); d += `${i ? "L" : "M"}${x} ${y}`; } return d; };
+const fog = (x, y, rx, ry, o) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#m-fog)" opacity="${o}"/>`;
+const stop = (o, c, a) => `<stop offset="${o}" stop-color="${c}"${a === undefined ? "" : ` stop-opacity="${a}"`}/>`;
+let sparks = ""; for (let i = 0; i < 34; i++) { const x = between(1050, 1600) | 0, y = between(120, 700) | 0, l = between(2, 9) | 0; sparks += `M${x} ${y}l${l} ${-l >> 1}`; }
+
+module.exports = `<svg class="hero-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<radialGradient id="m-fog">${stop(0, "var(--m-fog)")}${stop(.45, "var(--m-fog)", .62)}${stop(1, "var(--m-fog)", 0)}</radialGradient>
+<radialGradient id="m-edge" cx=".5" cy=".5" r=".62">${stop(.42, "var(--m-fog)", 0)}${stop(.8, "var(--m-fog)", .75)}${stop(1, "var(--m-fog)")}</radialGradient>
+<radialGradient id="m-glow">${stop(0, "var(--m-glow)", .8)}${stop(1, "var(--m-glow)", 0)}</radialGradient></defs>
+<rect width="${W}" height="${H}" fill="var(--m-street)"/><g fill="var(--m-ground)">${area(blocks)}</g><path d="${shadows}${trees}" fill="var(--m-shade)"/><g class="town">${town}</g>
+<rect width="${W}" height="${H}" fill="url(#m-edge)"/>${fog(230, 250, 420, 170, .8)}${fog(1330, 150, 460, 150, .75)}${fog(330, 640, 420, 130, .75)}${fog(1240, 660, 420, 110, .55)}${fog(820, 110, 520, 110, .7)}
+<g fill="none" stroke-width="2.2" stroke-linejoin="round"><path d="${rim(52, 128)}M${rim(232, 308).slice(1)}" stroke="#fff"/><path d="${rim(128, 232)}" stroke="#ff5a4e"/><path d="${rim(-52, 52)}" stroke="var(--m-ours)"/></g>
+<ellipse cx="1640" cy="430" rx="520" ry="430" fill="url(#m-glow)"/><path d="${sparks}" stroke="#ffd9a8" stroke-width="2" stroke-linecap="round"/></svg>`;
