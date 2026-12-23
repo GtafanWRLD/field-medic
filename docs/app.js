@@ -9,6 +9,9 @@ const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i-
 const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
 const ico = id => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const num = n => String(Math.round(n * 2) / 2);
+// a second tap in the same spot must not press the button that has just appeared there
+const calm = () => { const t = performance.now(); return () => performance.now() - t > 350; };
+const reveal = el => el.scrollIntoView({ block: "nearest" }); // style.css keeps it clear of the bottom bar
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 const ref = s => s ? `<span class="ref">${/ to |,/.test(s) ? "Slides" : "Slide"} ${esc(s)}</span>` : "";
 const main = $("#main");
@@ -225,56 +228,68 @@ function notesMode(el, c, meta) {
 function cardsMode(el, c, meta) {
   const K = i => `c:${c.id}:${i}`, all = c.cards.map((_, i) => i);
   let deck = [], at = 0, open = false, only = false;
-  const start = o => { only = o; deck = shuffle(o ? all.filter(i => store.get(K(i)) !== "k") : all); at = 0; open = false; draw(); };
+  let last = null, ready = calm(); // the card graded just before this one, so a wrong tap can be undone
+  const start = o => { last = null; only = o; deck = shuffle(o ? all.filter(i => store.get(K(i)) !== "k") : all); at = 0; open = false; draw(); };
   function draw() {
     const known = all.filter(i => store.get(K(i)) === "k").length;
-    const bar = `<div class="tools"><span>${known} of ${all.length} known</span><span class="seg" role="group" aria-label="Which cards"><button type="button" data-o="0" aria-pressed="${!only}">All</button><button type="button" data-o="1" aria-pressed="${only}">Still learning</button></span></div>`;
+    const undo = last ? `<p class="undo"><button class="linkbtn" type="button" id="undo">Undo last card</button></p>` : "";
+    const bar = `<div class="tools"><span>${known} of ${all.length} known</span><span class="seg" role="group" aria-label="Which cards"><button type="button" data-o="0" aria-pressed="${!only}">All cards</button><button type="button" data-o="1" aria-pressed="${only}">To learn</button></span></div>`;
     if (at >= deck.length) {
-      el.innerHTML = bar + `<div class="panel done"><h2>${deck.length ? "Deck finished" : "Nothing left to learn here"}</h2><p>You know ${known} of ${all.length} cards.</p><div class="row">${known < all.length ? `<button class="btn primary" type="button" id="rest">Study the ${plural(all.length - known, "card")} left</button>` : ""}<button class="btn" type="button" id="full">Go through all again</button></div></div>`;
+      el.innerHTML = bar + `<div class="panel done"><h2>${deck.length ? "That's all of them" : "You know every card"}</h2><p>You know ${known} of ${all.length} cards.</p><div class="row">${known < all.length ? `<button class="btn primary" type="button" id="rest">Study the ${plural(all.length - known, "card")} left</button>` : ""}<button class="btn" type="button" id="full">Go through all again</button>${nextBtn(meta, "cards")}</div></div>` + undo;
       if ($("#rest")) $("#rest").onclick = () => start(true); $("#full").onclick = () => start(false);
     } else {
       const card = c.cards[deck[at]];
       el.innerHTML = bar + `<button class="fcard${open ? " open" : ""}" type="button" aria-expanded="${open}"><span class="fc-n">${at + 1} / ${deck.length}</span><span class="fc-q">${esc(card[0])}</span>${open ? `<span class="fc-a">${esc(card[1])}</span>${ref(card[2])}` : `<span class="fc-hint">Tap to see the answer</span>`}</button>
-      <div class="row two-up">${open ? `<button class="btn" type="button" data-g="l">Still learning</button><button class="btn primary" type="button" data-g="k">I know it</button>` : `<button class="btn primary wide" type="button" data-flip>Show answer</button>`}</div><p class="hint keys"><kbd>Space</kbd> show the answer <kbd>1</kbd> still learning <kbd>2</kbd> I know it</p>`;
+      <div class="row two-up">${open ? `<button class="btn" type="button" data-g="l">Not yet</button><button class="btn primary" type="button" data-g="k">I know it</button>` : `<button class="btn primary wide" type="button" data-flip>Show answer</button>`}</div><p class="hint keys"><kbd>Space</kbd> show the answer <kbd>1</kbd> not yet <kbd>2</kbd> I know it</p>` + undo;
       $(".fcard").onclick = flip; if ($("[data-flip]")) $("[data-flip]").onclick = flip; $$("[data-g]", el).forEach(b => b.onclick = () => grade(b.dataset.g));
     }
+    if ($("#undo")) $("#undo").onclick = () => { store.set(K(last.i), last.was); at--; open = true; last = null; ready = calm(); draw(); repaint(meta); $(".fcard").focus({ preventScroll: true }); };
     $$("[data-o]", el).forEach(b => b.onclick = () => start(b.dataset.o === "1"));
   }
-  const flip = () => { open = !open; draw(); $(".fcard").focus({ preventScroll: true }); };
-  const grade = g => { store.set(K(deck[at]), g); studied(); at++; open = false; draw(); repaint(meta); const f = $(".fcard") || $(".done .btn"); if (f) f.focus({ preventScroll: true }); };
+  const flip = () => { open = !open; ready = calm(); draw(); $(".fcard").focus({ preventScroll: true }); };
+  const grade = g => { if (!ready()) return; last = { i: deck[at], was: store.get(K(deck[at])) }; store.set(K(deck[at]), g); studied(); at++; open = false; draw(); repaint(meta); const f = $(".fcard") || $(".done .btn"); if (f) f.focus({ preventScroll: true }); };
   keys = e => { if (at >= deck.length) return; if (e.key === " " && !e.target.closest("[data-g],[data-o],a")) { e.preventDefault(); flip(); } else if (open && (e.key === "1" || e.key === "2")) grade(e.key === "2" ? "k" : "l"); };
-  start(false);
+  start(all.some(i => store.get(K(i)) === "k")); // cards you already know stay out of the way when you come back
 }
 
 /* C: quiz */
-function askMcq(el, x, onDone, bars) { // one question with an answer straight away
+function askMcq(el, x, onAnswer, onNext, bars) { // one question with an answer straight away
   const opts = shuffle(x.o.map((t, i) => ({ t, ok: i === 0 })));
   el.innerHTML = `${bars()}<div class="panel q"><h2 class="qt">${esc(x.q)}</h2><div class="opts">${opts.map((o, i) => `<button class="opt" type="button" data-i="${i}"><b>${i + 1}</b><span>${esc(o.t)}</span></button>`).join("")}</div><div class="fb" aria-live="polite"></div></div>`;
-  let done = false;
+  let done = false; const ready = calm();
   const pick = i => {
-    if (done || !opts[i]) return; done = true; const ok = opts[i].ok; $(".tally", el).outerHTML = bars(ok);
+    if (done || !opts[i] || !ready()) return; done = true; const ok = opts[i].ok; onAnswer(ok); $(".tally", el).outerHTML = bars();
     $$(".opt", el).forEach((b, j) => { b.disabled = true; if (opts[j].ok) b.classList.add("right"); else if (j === i) b.classList.add("miss"); });
     $(".fb", el).innerHTML = `<p class="${ok ? "yes" : "no"}"><b>${ok ? "Correct." : "Wrong."}</b> ${esc(x.why)} ${ref(x.s)}</p><button class="btn primary" type="button" id="next">Next</button>`;
-    studied(); $("#next").onclick = () => onDone(ok); $("#next").focus({ preventScroll: true });
-    if ($(".fb", el).getBoundingClientRect().bottom > innerHeight - 90) $(".fb", el).scrollIntoView({ block: "center" });
+    studied(); $("#next").onclick = () => { onNext(); toTop(el); }; $("#next").focus({ preventScroll: true }); reveal($(".fb", el));
   };
   $$(".opt", el).forEach(b => b.onclick = () => pick(+b.dataset.i));
   keys = e => { if (!done && /^[1-4]$/.test(e.key)) pick(+e.key - 1); };
 }
+// the next question starts at its first line, also when the last answer had scrolled the page down
+const toTop = el => { const t = $(".tally", el); if (t && t.getBoundingClientRect().top < 78) t.scrollIntoView(); };
+const paused = {}; // quizzes and drills left halfway, kept while the site is open
+const resumed = "<div class=\"tools resumed\"><span>You're back where you stopped.</span><button class=\"linkbtn\" type=\"button\" id=\"over\">Start over</button></div>";
+const nextBtn = (meta, mode, main) => { const m = MODES[MODES.findIndex(x => x.id === mode) + 1]; return `<a class="btn${main ? " primary" : ""}" href="${m ? `#/c/${meta.id}/${m.id}">Next: ${m.t.toLowerCase()}` : `#/s/${meta.subject}">All lectures`}</a>`; };
 function quizMode(el, c, meta) {
-  const run = (list, full) => {
-    let at = 0, right = 0; const missed = [];
+  const P = `q:${c.id}`;
+  const run = (list, full, old) => {
+    const s = old || (paused[P] = { list, full, at: 0, right: 0, missed: [] }), { missed } = s; let back = !!old;
     const step = () => {
-      if (at < list.length) return askMcq(el, list[at], ok => { ok ? right++ : missed.push(list[at]); at++; step(); }, ok => tally(right + (ok === true), missed.length + (ok === false), list.length, `<span class="t-of">Question </span>${at + 1} of ${list.length}`));
-      keys = null; const p = pct(right, list.length); if (full) { store.best(`q:${c.id}`, p); repaint(meta); }
-      el.innerHTML = `<div class="panel done"><h2>${right} of ${list.length} right</h2>${tally(right, missed.length, list.length, p + "%")}<p>${full ? `Best score: ${store.get(`q:${c.id}`, 0)}%.` : "Practice round: your best score only changes in a full quiz."}</p>
-        ${missed.length ? `<h3>Go over these</h3><ul class="review">${missed.map(x => `<li><b>${esc(x.q)}</b><span>${esc(x.o[0])}. ${esc(x.why)} ${ref(x.s)}</span></li>`).join("")}</ul>` : ""}
-        <div class="row">${missed.length ? `<button class="btn primary" type="button" id="miss">Retry the ${plural(missed.length, "miss").replace("misss", "misses")}</button>` : ""}<button class="btn" type="button" id="all">Full quiz again</button></div></div>`;
+      if (s.at < list.length) {
+        const x = list[s.at], n = s.at + 1;
+        askMcq(el, x, ok => { ok ? s.right++ : missed.push(x); s.at++; }, step, () => tally(s.right, missed.length, list.length, `<span class="t-of">Question </span>${n} of ${list.length}`));
+        if (back) { el.insertAdjacentHTML("afterbegin", resumed); $("#over").onclick = () => run(shuffle(c.quiz), true); back = false; } return;
+      }
+      delete paused[P]; const right = s.right; keys = null; const p = pct(right, list.length); if (full) { store.best(`q:${c.id}`, p); repaint(meta); }
+      el.innerHTML = `<div class="panel done"><h2>${right} of ${list.length} right</h2>${tally(right, missed.length, list.length, p + "%")}<p>${full ? `Your best is ${store.get(`q:${c.id}`, 0)}%. ${store.get(`q:${c.id}`, 0) >= HELD ? "You hold the quiz." : `Get ${HELD}% or more to hold the quiz.`}` : "This was practice. Only the full quiz changes your best score."}</p>
+        <div class="row">${missed.length ? `<button class="btn primary" type="button" id="miss">Redo ${missed.length === 1 ? "the one you missed" : `the ${missed.length} you missed`}</button>` : ""}<button class="btn" type="button" id="all">Full quiz again</button>${nextBtn(meta, "quiz", !missed.length)}</div>
+        ${missed.length ? `<h3>Go over these</h3><ul class="review">${missed.map(x => `<li><b>${esc(x.q)}</b><span>${esc(x.o[0])}. ${esc(x.why)} ${ref(x.s)}</span></li>`).join("")}</ul>` : ""}</div>`; toTop(el);
       if ($("#miss")) $("#miss").onclick = () => run(shuffle(missed), false); $("#all").onclick = () => run(shuffle(c.quiz), true);
     };
     step();
   };
-  run(shuffle(c.quiz), true);
+  const old = paused[P]; old && old.at ? run(old.list, old.full, old) : run(shuffle(c.quiz), true);
 }
 
 /* D: drills */
@@ -289,42 +304,46 @@ function near(a, b) { // one or two slips allowed, depending on length
 function drillsMode(el, c, meta) {
   const list = () => {
     keys = null;
-    el.innerHTML = `<ul class="drills">${c.drills.map((d, i) => { const b = store.get(`d:${c.id}:${i}`); return `<li><button type="button" data-i="${i}"><span class="mt"><b>${esc(d.title)}</b><small>${esc(d.how)}</small></span><span class="paper-best">${b === undefined ? "Not tried" : `Best ${b}%`}</span></button></li>`; }).join("")}</ul>`;
+    el.innerHTML = `<ul class="drills">${c.drills.map((d, i) => { const b = store.get(`d:${c.id}:${i}`), half = paused[`d:${c.id}:${i}`]; return `<li><button type="button" data-i="${i}"><span class="mt"><b>${esc(d.title)}</b><small>${esc(d.how)}</small></span><span class="paper-best">${half && half.at ? `${half.at} of ${half.items.length} done` : b === undefined ? "Not tried" : `Best ${b}%`}</span></button></li>`; }).join("")}</ul>`;
     $$("[data-i]", el).forEach(b => b.onclick = () => play(+b.dataset.i));
   };
-  const finish = (i, got, of, misses) => {
-    const p = pct(got, of); store.best(`d:${c.id}:${i}`, p); studied(); repaint(meta);
-    el.innerHTML = `<div class="panel done"><h2>${got} of ${of} right</h2>${tally(got, of - got, of, p + "%")}${misses.length ? `<ul class="review">${misses.map(m => `<li><b>${esc(m[0])}</b><span>${esc(m[1])}</span></li>`).join("")}</ul>` : ""}<div class="row"><button class="btn primary" type="button" id="re">Try again</button><button class="btn" type="button" id="li">All drills</button></div></div>`;
+  const finish = (i, got, of, misses, order) => {
+    delete paused[`d:${c.id}:${i}`]; const p = pct(got, of); store.best(`d:${c.id}:${i}`, p); studied(); repaint(meta);
+    el.innerHTML = `<div class="panel done"><h2>${got} of ${of} right</h2>${tally(got, of - got, of, p + "%")}<div class="row"><button class="btn primary" type="button" id="re">Try again</button><button class="btn" type="button" id="li">All drills</button>${nextBtn(meta, "drills")}</div>${misses.length ? `<h3>Go over these</h3><ul class="review">${misses.map(m => `<li><b>${esc(m[0])}</b><span>${esc(m[1])}</span></li>`).join("")}</ul>` : ""}${order ? `<h3>The right order</h3><ol class="order-done">${order.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}</div>`; window.scrollTo(0, 0);
     $("#re").onclick = () => play(i); $("#li").onclick = list; $("#re").focus({ preventScroll: true });
   };
-  function play(i) {
+  function play(i, fresh) {
     const d = c.drills[i], head = `<div class="tools"><button class="linkbtn" type="button" id="li">${ico("back")}All drills</button>${ref(d.s)}</div><h2 class="dt">${esc(d.title)}</h2><p class="dim">${esc(d.how)}</p>`;
     window.scrollTo(0, 0);
     if (d.type === "order") {
       const bank = shuffle(d.items); let at = 0, slips = 0;
-      el.innerHTML = `${head}<ol class="order-done"></ol><div class="opts order-bank">${bank.map((t, j) => `<button class="opt" type="button" data-j="${j}"><span>${esc(t)}</span></button>`).join("")}</div><p class="fb" aria-live="polite"></p>`;
+      el.innerHTML = `${head}<p class="ask-now" aria-live="polite">Which step is number 1?</p><div class="opts order-bank">${bank.map((t, j) => `<button class="opt" type="button" data-j="${j}"><b></b><span>${esc(t)}</span></button>`).join("")}</div>`; const say = $(".ask-now", el);
       $$("[data-j]", el).forEach(b => b.onclick = () => {
-        if (bank[b.dataset.j] === d.items[at]) { const li = document.createElement("li"); li.textContent = d.items[at]; $(".order-done", el).append(li); b.remove(); at++; $(".fb", el).textContent = ""; if (at === d.items.length) finish(i, Math.max(0, d.items.length - slips), d.items.length, []); }
-        else { slips++; b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); $(".fb", el).innerHTML = `<span class="no">Not that one yet.</span>`; }
+        if (b.classList.contains("placed")) return;
+        // the steps stay where they are and get their number, so nothing moves under your thumb
+        if (bank[b.dataset.j] === d.items[at]) { at++; b.classList.add("placed"); b.setAttribute("aria-disabled", "true"); $("b", b).textContent = at; if (at === d.items.length) return finish(i, Math.max(0, d.items.length - slips), d.items.length, [], d.items); say.textContent = `Yes. Which step is number ${at + 1}?`; }
+        else { slips++; b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); say.innerHTML = `<span class="no">Not that one.</span> Which step is number ${at + 1}?`; }
       });
     } else {
-      const items = shuffle(d.items); let at = 0, got = 0; const misses = [];
+      const P = `d:${c.id}:${i}`, old = !fresh && paused[P]; let back = !!(old && old.at);
+      const s = back ? old : (paused[P] = { items: shuffle(d.items), at: 0, got: 0, misses: [] }), { items, misses } = s;
       const step = () => {
-        if (at >= items.length) return finish(i, got, items.length, misses);
-        const it = items[at], isType = d.type === "type", bars = () => tally(got, misses.length, items.length, `${n} of ${items.length}`), n = at + 1;
+        if (s.at >= items.length) return finish(i, s.got, items.length, misses);
+        const it = items[s.at], isType = d.type === "type", n = s.at + 1, bars = () => tally(s.got, misses.length, items.length, `${n} of ${items.length}`), ready = calm();
         el.innerHTML = `${head}${bars()}<div class="panel q"><h3 class="qt">${esc(it[0])}</h3>${isType
-          ? `<form class="type-row"><input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer"><button class="btn primary" type="submit">Check</button></form>`
+          ? `<form class="type-row"><input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer"><button class="btn primary" type="submit">Check</button><button class="btn" type="button" id="idk">I don't know</button></form>`
           : `<div class="opts sort">${d.options.map((o, j) => `<button class="opt" type="button" data-o="${j}"><b>${j + 1}</b><span>${esc(o)}</span></button>`).join("")}</div>`}<div class="fb" aria-live="polite"></div></div>`;
         const right = isType ? it[1][0] : it[1]; let done = false;
         const mark = ok => {
-          done = true; ok ? got++ : misses.push([it[0], right[0].toUpperCase() + right.slice(1)]); at++; studied(); $(".tally", el).outerHTML = bars();
+          done = true; ok ? s.got++ : misses.push([it[0], right[0].toUpperCase() + right.slice(1)]); s.at++; studied(); $(".tally", el).outerHTML = bars();
           $(".fb", el).innerHTML = `<p class="${ok ? "yes" : "no"}"><b>${ok ? "Correct." : "Wrong."}</b> ${ok && !isType ? "" : `Answer: ${esc(right)}.`} ${isType ? ref(it[2]) : ""}</p><button class="btn primary" type="button" id="next">Next</button>`;
-          $("#next").onclick = step; $("#next").focus({ preventScroll: true });
+          $("#next").onclick = () => { step(); toTop(el); }; $("#next").focus({ preventScroll: true }); reveal($(".fb", el));
         };
-        $("#li").onclick = list;
-        if (isType) { $("#ans").focus({ preventScroll: true }); $(".type-row").onsubmit = e => { e.preventDefault(); if (done) return; const v = $("#ans").value; if (!v.trim()) return; $("#ans").disabled = true; $(".type-row button").disabled = true; mark(it[1].some(a => near(v, a))); }; keys = null; }
+        $("#li").onclick = list; if (back) { $(".tally", el).insertAdjacentHTML("beforebegin", resumed); $("#over").onclick = () => play(i, true); back = false; }
+        if (isType) { $("#ans").focus({ preventScroll: true }); $(".type-row").onsubmit = e => { e.preventDefault(); if (done) return; const v = $("#ans").value; if (!v.trim()) { $(".fb", el).innerHTML = "<p>Type your answer first, or tap \"I don't know\".</p>"; return $("#ans").focus(); } end(it[1].some(a => near(v, a))); };
+          const end = ok => { $("#ans").disabled = true; $$(".type-row button", el).forEach(b => b.remove()); mark(ok); }; $("#idk").onclick = () => { if (!done && ready()) end(false); }; keys = null; }
         else {
-          const pick = j => { if (done || !d.options[j]) return; $$(".opt", el).forEach((b, k) => { b.disabled = true; if (d.options[k] === right) b.classList.add("right"); else if (k === j) b.classList.add("miss"); }); mark(d.options[j] === right); };
+          const pick = j => { if (done || !d.options[j] || !ready()) return; $$(".opt", el).forEach((b, k) => { b.disabled = true; if (d.options[k] === right) b.classList.add("right"); else if (k === j) b.classList.add("miss"); }); mark(d.options[j] === right); };
           $$("[data-o]", el).forEach(b => b.onclick = () => pick(+b.dataset.o)); keys = e => { if (/^[1-9]$/.test(e.key)) pick(+e.key - 1); };
         }
       };
@@ -459,7 +478,7 @@ paintTheme();
 
 window.FieldMedic = { store, merge, canon, esc, ico, toast, num, plural, PREFIX, redraw: () => { // after a sync: refresh numbers, but never pull a question away from someone who is answering
   const h = location.hash; if (/^#\/c\//.test(h)) { const c = CH[h.split("/")[2]]; if (c && c.count) repaint(c); } else if (!/^#\/p\//.test(h)) { const y = scrollY; route(); window.scrollTo(0, y); }
-}, reload: route };
+}, reload: () => { Object.keys(paused).forEach(k => delete paused[k]); route(); } };
 window.addEventListener("hashchange", route);
 route();
 
