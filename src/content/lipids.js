@@ -11,7 +11,7 @@ module.exports = {
 <div><h4>Mostly LDL</h4><ul><li>Statins</li><li>Ezetimibe</li><li>PCSK9 antibodies, inclisiran</li><li>Bempedoic acid</li><li>Bile acid sequestrants</li></ul></div>
 <div><h4>Mostly triglycerides</h4><ul><li>Fibrates</li><li>Prescription omega-3, icosapent ethyl</li><li>Niacin (limited use)</li></ul></div>
 </div>
-<p class="key">The file has no slides printed 43 and 50. The slide numbers here are the page numbers in your PDF.</p>`
+<p><b>Slide note:</b> Slides printed 43 and 50 are missing from the file, and nothing in the other lectures replaces them. Slide 43 stood between combination therapy and kidney disease, so its topic is unclear. Slide 50 came after the key takeaways, so little is probably lost. The numbers on this site are PDF pages: from page 43 on, the printed number is one higher.</p>`
     },
     {
       h: "How lipids travel", s: "3 to 6", b: `

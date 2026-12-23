@@ -17,7 +17,7 @@ module.exports = {
 <tr><td>Collecting duct</td><td>ENaC</td><td>Amiloride, triamterene; spironolactone, eplerenone through aldosterone</td></tr>
 <tr><td>Collecting duct</td><td>Aquaporin-2 (vasopressin)</td><td>Tolvaptan</td></tr>
 </tbody></table></div>
-<p class="key">The file has no slides printed 29 and 50. The slide numbers here are the page numbers in your PDF.</p>`
+<p><b>Slide note:</b> Slides printed 29 and 50 are missing from the file, and nothing in the other lectures replaces them. Slide 29 stood between drug interactions and fluid assessment, so its topic is unclear. Slide 50 came after the last case, so it was probably the key takeaways. The numbers on this site are PDF pages: from page 29 on, the printed number is one higher.</p>`
     },
     {
       h: "Body water and the kidney", s: "3, 4", b: `
