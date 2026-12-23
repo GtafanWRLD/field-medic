@@ -1,5 +1,5 @@
 // Pharmacology 14: Diuretics and fluid-electrolyte therapy. Everything here comes from the 48 slides in the file.
-// Slide refs are page numbers in the file. Slides printed 29 and 50 are missing, so from page 29 on
+// The file is complete. Slide refs count its pages: from page 29 on
 // the printed number is one higher than the page number.
 module.exports = {
   id: "diuretics",
@@ -17,7 +17,7 @@ module.exports = {
 <tr><td>Collecting duct</td><td>ENaC</td><td>Amiloride, triamterene; spironolactone, eplerenone through aldosterone</td></tr>
 <tr><td>Collecting duct</td><td>Aquaporin-2 (vasopressin)</td><td>Tolvaptan</td></tr>
 </tbody></table></div>
-<p><b>Slide note:</b> Slides printed 29 and 50 are missing from the file, and nothing in the other lectures replaces them. Slide 29 stood between drug interactions and fluid assessment, so its topic is unclear. Slide 50 came after the last case, so it was probably the key takeaways. The numbers on this site are PDF pages: from page 29 on, the printed number is one higher.</p>`
+<p><b>Slide numbers:</b> this site counts the slides in your file. From slide 29 on, the printed number is one higher.</p>`
     },
     {
       h: "Body water and the kidney", s: "3, 4", b: `

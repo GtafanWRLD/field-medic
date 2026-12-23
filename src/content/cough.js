@@ -1,6 +1,5 @@
 // Pharmacology 7: Antitussive and expectorant drugs. Everything here comes from the 15 slides in the file.
-// Slides printed 8, 10 and 18 to 20 are missing from the file, and no other lecture covers them.
-// Slide refs are page numbers: page 8 is printed 9, and from page 9 on the printed number is two higher.
+// The file is complete. Slide refs count its pages: page 8 has 9 printed on it, and from page 9 on the printed number is two higher.
 module.exports = {
   id: "cough",
   notes: [
@@ -15,7 +14,7 @@ module.exports = {
 <tr><td>Expectorant</td><td>Guaifenesin</td><td>Loosen mucus so it can be coughed up</td></tr>
 <tr><td>Mucolytics</td><td>Acetylcysteine, carbocisteine, bromhexine, ambroxol</td><td>Make mucus thinner or easier to move</td></tr>
 </tbody></table></div>
-<p><b>Slide note:</b> Slides printed 8, 10 and 18 to 20 are missing from the file, and no other lecture covers them. Slide 8 was probably more on dextromethorphan, slide 10 more on codeine, and 18 to 20 cases or a summary. The interactions promised on slide 2 are probably among them. The numbers on this site are PDF pages, so page 8 is printed 9.</p>`
+<p><b>Slide numbers:</b> this site counts the slides in your file. The printed numbers skip a few: slide 8 has 9 printed on it, and from slide 9 on the printed number is two higher.</p>`
     },
     {
       h: "Why we cough", s: "3", b: `

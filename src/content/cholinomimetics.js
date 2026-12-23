@@ -1,5 +1,5 @@
 // Pharmacology 9: Cholinoceptor-activating and cholinesterase-inhibiting drugs.
-// Everything here comes from the 46 slides in the file. Slides printed 46 to 48 and 50 are missing from it.
+// Everything here comes from the 46 slides in the file. The last one, page 46, has 49 printed on it.
 module.exports = {
   id: "cholinomimetics",
   notes: [
@@ -11,7 +11,7 @@ module.exports = {
 <div><h4>Indirect</h4><ul><li>Neostigmine, pyridostigmine, physostigmine, edrophonium</li><li>Donepezil, rivastigmine, galantamine</li><li>Organophosphates</li></ul></div>
 </div>
 <p class="key">For every drug ask: which receptor, does it reach the brain, and how long does it last?</p>
-<p><b>Slide note:</b> Slides printed 46 to 48 and 50 are missing from the file, and nothing in the other lectures replaces them. Slides 46 to 48 stood between drug interactions and the key takeaways, so they were probably cases. The key takeaways are page 46 here, printed 49.</p>`
+<p><b>Slide numbers:</b> this site counts the slides in your file. The last one, slide 46 (key takeaways), has 49 printed on it.</p>`
     },
     {
       h: "Acetylcholine from start to finish", s: "3 to 5", b: `

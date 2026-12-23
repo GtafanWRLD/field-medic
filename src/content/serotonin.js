@@ -19,7 +19,8 @@ module.exports = {
 <tr><td>H3</td><td>Gi/o</td><td>Brain, wakefulness</td></tr>
 <tr><td>H4</td><td>Gi/o</td><td>Immune cells</td></tr>
 </tbody></table></div>
-<p class="key">5-HT3 is the only serotonin receptor that is an ion channel.</p>`
+<p class="key">5-HT3 is the only serotonin receptor that is an ion channel.</p>
+<p><b>Slide numbers:</b> this site counts the slides in your file. From slide 24 on, the printed number is higher: slide 24 has 25 printed on it, and slide 42 has 49.</p>`
     },
     {
       h: "How serotonin is made, stored and removed", s: "4 to 6", b: `

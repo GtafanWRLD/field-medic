@@ -1,5 +1,5 @@
 // Pharmacology 2: Sympatholytics. Everything here comes from the 25 lecture slides.
-// The file stops before the effects, uses and toxicity of beta blockers. Those two sections come from
+// This lecture ends with how beta blockers are classified. Two extra sections on what they do come from
 // Pharmacology 4, 11 and 12, and each line names its lecture and slide.
 module.exports = {
   id: "sympatholytics",
@@ -142,7 +142,7 @@ module.exports = {
 <li><b>Nadolol</b>: the longest acting.</li>
 <li><b>Acebutolol, atenolol and nadolol</b> are less lipid soluble, so they probably enter the brain less.</li>
 </ul>
-<p><b>Slide note:</b> This file ends here, at slide 25. The slides on what beta blockers do, what they treat and their side effects are missing. The next two sections fill the gap from Pharmacology 4, 11 and 12. No lecture explains how timolol lowers eye pressure.</p>`
+<p>This lecture ends here. What beta blockers do, what they treat and their side effects come up in Pharmacology 4, 11 and 12. The next two sections bring that together.</p>`
     },
     {
       h: "Beta blockers: effects and uses (from other lectures)", s: "20, 21, 23", b: `

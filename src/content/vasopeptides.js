@@ -29,7 +29,7 @@ module.exports = {
 <p>Renin is made, stored and released by the <b>juxtaglomerular cells</b> of the kidney. How fast it is released is the main thing that sets the activity of the whole renin-angiotensin system.</p>
 <ul>
 <li><b>Active renin</b> leaves by exocytosis right after the juxtaglomerular apparatus is stimulated.</li>
-<li><b>Prorenin</b> is released all the time and makes up 80 to 90% of the total renin in blood. Some of it comes from outside the kidney: adrenal gland, ovaries, testes, placenta and retina.</li>
+<li><b>Prorenin</b> is released all the time and makes up 80 to 90% of the total renin in blood. Some of it comes from outside the kidney: adrenal gland, ovaries, testes, placenta and retina. It acts through its own prorenin receptor.</li>
 </ul>
 <p>Active renin release is controlled by the macula densa, a renal vascular receptor, the sympathetic nervous system and ANG II.</p>
 <div class="two">
@@ -52,6 +52,7 @@ module.exports = {
 <li>It turns ANG I into ANG 1-9 and ANG II into <b>ANG 1-7</b>.</li>
 <li>ANG 1-7 <b>dilates</b> vessels through the Mas receptor, which may balance ANG II.</li>
 <li>It doesn't break down bradykinin and isn't blocked by ACE inhibitors.</li>
+<li>ACE inhibitors and ANG II receptor blockers <b>raise</b> the amount of ACE2 (seen in animal studies).</li>
 <li>It binds SARS-CoV-2 and helps it enter cells.</li>
 </ul>`
     },
@@ -66,7 +67,7 @@ module.exports = {
 <tr><td>Product</td><td><b>Bradykinin</b></td><td><b>Kallidin</b> (Lys-bradykinin)</td></tr>
 <tr><td>Main form in</td><td>Plasma</td><td>Urine</td></tr>
 </tbody></table></div>
-<p>An aminopeptidase can turn kallidin into bradykinin. <b>Kininase I and II</b> break kinins down. Bradykinin is almost completely destroyed in one pass through the lungs.</p>`
+<p>An arginine aminopeptidase can turn kallidin into bradykinin. <b>Kininase I and II</b> break kinins down. Bradykinin is almost completely destroyed in one pass through the lungs.</p>`
     },
     {
       h: "What kinins do", s: "18 to 25", b: `
@@ -75,10 +76,12 @@ module.exports = {
 <li><b>Veins contract</b>, and so does most visceral smooth muscle.</li>
 <li>An IV injection drops blood pressure <b>fast but briefly</b>. Heart rate, contractility and output rise by reflex and undo it.</li>
 <li>Capillary pressure and permeability rise, so fluid leaks out: <b>edema</b>.</li>
-<li>Bradykinin causes the four signs of inflammation: redness, heat, swelling and pain.</li>
+<li>Bradykinin causes the four signs of inflammation: redness, heat, swelling and pain. Kinins are strong pain-producing substances.</li>
+<li>In glands and the gut they may change the tone of the salivary and pancreatic ducts, help regulate motility and control local blood flow. Kallikreins may activate proinsulin and prorenin.</li>
+<li>They may play a part in <b>low blood pressure after exercise</b>, and in <b>septic shock, acute lung injury and respiratory distress syndrome</b>.</li>
 </ul>
 <h4>Hereditary angioedema</h4>
-<p>A rare autosomal dominant disorder. The <b>C1 esterase inhibitor</b> is missing or doesn't work, so kallikrein is active and too much bradykinin forms. The result is repeated swelling of the airways, gut, limbs and genitals.</p>`
+<p>A rare autosomal dominant disorder. The <b>C1 esterase inhibitor</b> normally holds back the proteases of the complement, coagulation and kallikrein-kinin systems. Here it is missing or doesn't work, so kallikrein is active and too much bradykinin forms. The result is repeated swelling of the airways, gut, limbs and genitals.</p>`
     },
     {
       h: "Kinin receptors and drugs", s: "26 to 30", b: `
@@ -91,7 +94,7 @@ module.exports = {
 <div class="tbl"><table>
 <thead><tr><th>Drug</th><th>How it works</th><th>Route</th></tr></thead>
 <tbody>
-<tr><td>Icatibant</td><td>B2 antagonist</td><td>Subcutaneous, can be used at home</td></tr>
+<tr><td>Icatibant</td><td>B2 antagonist. May also help in drug-induced angioedema and pancreatitis</td><td>Subcutaneous, can be used at home</td></tr>
 <tr><td>Cinryze, Berinert</td><td>C1 esterase inhibitor from human plasma</td><td>IV</td></tr>
 <tr><td>Ecallantide</td><td>Recombinant plasma kallikrein inhibitor</td><td>Subcutaneous</td></tr>
 <tr><td>Lanadelumab</td><td>Antibody against plasma kallikrein</td><td>In early trials, according to the slides</td></tr>
@@ -113,6 +116,7 @@ module.exports = {
 <li><b>AVP</b>, often with norepinephrine: septic and other vasodilatory shock. <b>Terlipressin</b> works too.</li>
 <li>Both also stimulate renal V2 receptors, which may be unwanted. <b>Selepressin</b> is a short-acting, selective V1a agonist, so it is of interest in septic shock.</li>
 <li><b>Tolvaptan</b> (V2 antagonist) and <b>conivaptan</b> (V1a and V2 antagonist): approved for <b>hyponatremia</b>.</li>
+<li><b>Vasotocin</b>: named on slide 33 as a specific V1 agonist (vasoconstrictor).</li>
 <li><b>Relcovaptan and SRX251</b>: oral V1a antagonists.</li>
 </ul>`
     },
@@ -137,9 +141,11 @@ module.exports = {
       h: "Drugs based on natriuretic peptides", s: "41 to 44", b: `
 <ul>
 <li><b>Carperitide</b>: recombinant ANP. <b>Nesiritide</b>: recombinant BNP, approved for decompensated acute heart failure. <b>Ularitide</b>: synthetic urodilatin.</li>
-<li><b>Omapatrilat</b>: a vasopeptidase inhibitor. It lowers blood pressure and helps in heart failure, but it causes <b>angioedema and cough</b> because less bradykinin is broken down. Not approved.</li>
+<li><b>M-ANP</b>: as potent as ANP and very resistant to neprilysin. It may be useful in <b>acute hypertension</b>.</li>
+<li><b>Omapatrilat</b>: a vasopeptidase inhibitor. It lowers blood pressure and helps in heart failure, but it causes <b>angioedema and cough</b> because less bradykinin is broken down. Not approved. <b>Sampatrilat and fasidotrilat</b> belong to the same group.</li>
 <li><b>Sacubitril-valsartan</b>: a neprilysin inhibitor prodrug with an ANG II receptor blocker. It reduces death and hospital stays in heart failure better than an ACE inhibitor or an ARB alone.</li>
-<li><b>Vosoritide</b>: a CNP analog given once a day under the skin to children with <b>achondroplasia</b>. It increases growth. It can lower blood pressure for a short time.</li>
+<li><b>Vosoritide</b>: a CNP analog given once a day under the skin to children with <b>achondroplasia</b>. It increases growth. It lasts longer because it resists neprilysin. It can lower blood pressure for a short time.</li>
+<li><b>TransCon CNP</b>: a CNP analog and prodrug in development for achondroplasia.</li>
 </ul>
 <p class="key">Why add an ARB to a neprilysin inhibitor? Neprilysin also breaks down ANG II, so blocking it raises ANG II. The ARB blocks what that ANG II would do.</p>`
     },
@@ -158,25 +164,28 @@ module.exports = {
 <ul>
 <li>It prefers the <b>NK1</b> receptor (Gq). Neurokinins A and B prefer NK2 and NK3.</li>
 <li>Vessels mostly dilate, through nitric oxide from the endothelium. Veins, gut and bronchi contract.</li>
+<li>It stimulates the <b>salivary glands</b>, causes <b>diuresis and natriuresis</b> and takes part in inflammation.</li>
 <li><b>Aprepitant</b> blocks NK1 and prevents vomiting after chemotherapy and surgery. <b>Fosaprepitant</b> is its IV prodrug.</li>
 </ul>
 <h4>Capsaicin</h4>
-<p>It activates <b>TRPV1</b>, an ion channel on C and A-delta pain fibers. Sodium and calcium flow in. At first substance P is released and causes neurogenic inflammation. With repeated use the nerve runs <b>out of substance P</b>, and pain signalling drops.</p>`
+<p>It activates <b>TRPV1</b>, an ion channel on C and A-delta pain fibers. Temperature, physical abrasion and pH changes open it too. Sodium and calcium flow in. At first substance P is released and causes neurogenic inflammation. With repeated use the nerve runs <b>out of substance P</b>, and pain signalling drops.</p>`
     },
     {
       h: "Neurotensin", s: "58 to 64", b: `
 <ul>
 <li>13 amino acids, found in the brain and gut. It is released into the blood after eating.</li>
-<li>In the brain: hypothermia, less pain and changes in dopamine signalling. In rodents it acts like an antipsychotic.</li>
-<li>Given IV: tachycardia, vasodilation and hypotension.</li>
+<li>In the brain it is released together with <b>neuromedin N</b>. It causes hypothermia, less pain and changes in <b>dopamine and glutamate</b> signalling. In rodents it acts like an antipsychotic.</li>
+<li>Given IV: tachycardia, vasodilation and hypotension. It may add to the low pressure in <b>shock</b>.</li>
+<li>It also raises vascular permeability and <b>inhibits gastric acid, pepsin and gastric motility</b>.</li>
 <li><b>NTR1</b> does most of the work. NTR1 and NTR2 are Gq coupled. NTR3 (sortilin) is a different kind of protein.</li>
-<li>Agonists: NT69L, NT79, PD149163. Antagonists: meclinertant (SR48692) and SR142948A.</li>
+<li>Agonists: NT69L, NT79, PD149163. They act like antipsychotics in animals and may be useful for pain.</li>
+<li>Antagonists: meclinertant (SR48692) and SR142948A, which blocks the hypothermia and the pain relief.</li>
 </ul>`
     },
     {
       h: "CGRP and migraine", s: "65 to 72", b: `
-<p>Calcitonin gene-related peptide (CGRP) causes hypotension, tachycardia and a stronger heartbeat. The coronary circulation is especially sensitive to it. It doesn't seem to control blood pressure normally.</p>
-<p><b>Migraine</b>: CGRP released from <b>trigeminal nerves</b> plays a central role.</p>
+<p>Calcitonin gene-related peptide (CGRP) is found in the <b>C cells of the thyroid</b>, in nerves, in the heart and in the gut. It causes hypotension, tachycardia and a stronger heartbeat. The coronary circulation is especially sensitive to it. It doesn't seem to control blood pressure normally.</p>
+<p><b>Migraine</b>: CGRP released from <b>trigeminal nerves</b> plays a central role. CGRP given IV can bring on migraine-like headaches in people with migraine.</p>
 <div class="tbl"><table>
 <thead><tr><th>Drug</th><th>Target</th></tr></thead>
 <tbody>
@@ -192,14 +201,15 @@ module.exports = {
 <li>First found in pheochromocytoma tissue. Highest in the adrenal medulla, kidneys, atria and lungs.</li>
 <li>Dilates resistance vessels, so pressure falls. Heart rate, output, norepinephrine and renin rise to compensate. It also causes diuresis and natriuresis.</li>
 <li>In the endothelium it raises <b>NO</b>. In smooth muscle it raises <b>cAMP</b>.</li>
-<li>Broken down by neprilysin. Half-life about 22 minutes.</li>
+<li>It also has a positive inotropic effect.</li>
+<li>Broken down by neprilysin. Half-life about 22 minutes. The receptor antagonist is AM(22-52).</li>
 <li>Levels rise in sepsis, heart failure, hypertension, infarction and renal failure, where it may be protective.</li>
-<li><b>Adrecizumab</b> is an antibody that binds it without neutralizing it. The net activity in blood goes up. It is being tested in early septic shock.</li>
+<li><b>Adrecizumab</b> is an antibody that binds it without neutralizing it. The net activity in blood goes up. Its half-life is 15 days. According to the slides it improves outcomes in sepsis without causing hypotension. It is being tested in early septic shock.</li>
 </ul>`
     },
     {
       h: "Neuropeptide Y", s: "79 to 87", b: `
-<p>The family has three members: pancreatic polypeptide (PP), peptide YY (PYY) and neuropeptide Y (NPY). PP and PYY <b>reduce</b> appetite. NPY <b>increases</b> it and is one of the strongest hunger signals in the brain.</p>
+<p>The family has three members: pancreatic polypeptide (PP), peptide YY (PYY) and neuropeptide Y (NPY). PP and PYY <b>reduce</b> appetite. PP comes from the islets of the pancreas, PYY from the <b>L cells</b> at the end of the gut. NPY <b>increases</b> appetite and is one of the strongest hunger signals in the brain.</p>
 <ul>
 <li>NPY is released together with <b>norepinephrine</b> from sympathetic nerves and constricts vessels.</li>
 <li>It strongly constricts renal vessels, suppresses renin and can cause diuresis and natriuresis.</li>
@@ -214,9 +224,9 @@ module.exports = {
 <h4>Relaxin</h4>
 <p>A hormone of pregnancy, built like insulin. RLX-2 is the main form in blood. It dilates systemic and renal vessels, raises cardiac output and GFR, and reduces collagen. <b>Serelaxin</b> is the recombinant form. Large trials in acute heart failure were mostly negative.</p>
 <h4>Urocortins</h4>
-<p>UCN1, UCN2 and UCN3 belong to the CRH family. UCN2 raises heart rate and output and lowers resistance and pressure. UCN2 and UCN3 bind only <b>CRHR2</b>. UCN1 binds both receptors but prefers CRHR2. They are studied for heart failure.</p>
+<p>UCN1, UCN2 and UCN3 belong to the CRH family. UCN2 raises heart rate and output and lowers resistance and pressure. UCN2 and UCN3 bind only <b>CRHR2</b>. UCN1 binds both receptors but prefers CRHR2. They seem to protect the endothelium. They are studied for heart failure: <b>stresscopin</b> (RT-400) is UCN3 as an infusion for acute decompensated heart failure.</p>
 <h4>Urotensin II</h4>
-<p>First found in fish. It constricts mainly arteries and depresses the heart, through the <b>UT</b> receptor (Gq). It plays only a small part in health. Levels are higher in hypertension, heart failure, atherosclerosis, diabetes and renal failure. <b>Palosuran</b> is an oral antagonist that didn't help patients with diabetic nephropathy.</p>`
+<p>First found in fish. It constricts mainly arteries and depresses the heart, through the <b>UT</b> receptor (Gq). It plays only a small part in health. Levels are higher in hypertension, heart failure, atherosclerosis, diabetes and renal failure. <b>Urantide</b> ("urotensin antagonist peptide") blocks its receptor. <b>Palosuran</b> is an oral antagonist that didn't help patients with diabetic nephropathy.</p>`
     }
   ],
   cards: [
@@ -258,7 +268,17 @@ module.exports = {
     ["Adrecizumab", "Non-neutralizing antibody that increases adrenomedullin activity in blood. Tested in early septic shock.", "77, 78"],
     ["NPY and appetite", "Increases feeding. Leptin works against it by blocking NPY synthesis and release.", "81, 87"],
     ["Serelaxin", "Recombinant relaxin. Large acute heart failure trials were mostly negative.", "92"],
-    ["Most potent known vasoconstrictor", "Urotensin II.", "100"]
+    ["Most potent known vasoconstrictor", "Urotensin II.", "100"],
+    ["Where does prorenin act?", "On its own prorenin receptor.", "5"],
+    ["What do ACE inhibitors and ARBs do to ACE2?", "They raise the amount of it. They don't block it.", "12"],
+    ["Three vasopeptidase inhibitors", "Omapatrilat, sampatrilat, fasidotrilat.", "42"],
+    ["M-ANP", "As potent as ANP and very resistant to neprilysin. Possible use: acute hypertension.", "41"],
+    ["TransCon CNP", "CNP analog and prodrug in development for achondroplasia.", "44"],
+    ["Neurotensin in the stomach", "Inhibits gastric acid, pepsin and motility.", "61"],
+    ["Which endocrine cells contain CGRP?", "The C cells of the thyroid.", "65"],
+    ["Which cells release peptide YY?", "L cells at the end of the gut, after food.", "79"],
+    ["Stresscopin", "Urocortin 3 as a drug (RT-400), an infusion studied in acute decompensated heart failure.", "98"],
+    ["Urantide", "Peptide antagonist of urotensin II.", "103"]
   ],
   quiz: [
     { q: "Which cells make, store and release renin?", o: ["Juxtaglomerular cells", "Macula densa cells", "Podocytes", "Liver cells"], why: "The macula densa helps control release, but the juxtaglomerular cells hold the renin. The liver makes angiotensinogen.", s: "3, 4, 9" },
@@ -278,7 +298,10 @@ module.exports = {
     { q: "Which migraine antibody binds the CGRP receptor and not CGRP itself?", o: ["Erenumab", "Fremanezumab", "Galcanezumab", "Eptinezumab"], why: "The other three bind the peptide.", s: "72" },
     { q: "Which peptide increases appetite?", o: ["Neuropeptide Y", "Peptide YY", "Pancreatic polypeptide", "Leptin"], why: "PP and PYY reduce appetite, and leptin blocks NPY synthesis and release.", s: "79, 81, 87" },
     { q: "Which peptide is called the most potent known vasoconstrictor?", o: ["Urotensin II", "CGRP", "VIP", "Relaxin"], why: "It can be more potent than ET-1. The other three dilate vessels.", s: "67, 100" },
-    { q: "Serelaxin is a recombinant form of which hormone?", o: ["Relaxin", "Urodilatin", "Urocortin 2", "Adrenomedullin"], why: "It copies the effects of relaxin. Large acute heart failure trials were mostly negative.", s: "92" }
+    { q: "Serelaxin is a recombinant form of which hormone?", o: ["Relaxin", "Urodilatin", "Urocortin 2", "Adrenomedullin"], why: "It copies the effects of relaxin. Large acute heart failure trials were mostly negative.", s: "92" },
+    { q: "Which drug is a vasopeptidase inhibitor like omapatrilat?", o: ["Sampatrilat", "Selepressin", "Vosoritide", "Conivaptan"], why: "Sampatrilat and fasidotrilat belong to the same group. Selepressin is a V1a agonist, vosoritide a CNP analog and conivaptan a V1a and V2 antagonist.", s: "33, 35, 42, 44" },
+    { q: "What does neurotensin do in the stomach?", o: ["Inhibits acid, pepsin and motility", "Increases acid and pepsin", "Only speeds up emptying", "Nothing"], why: "It also raises vascular permeability and may add to the low pressure in shock.", s: "61" },
+    { q: "Which one blocks the effects of urotensin II?", o: ["Urantide", "Stresscopin", "Ularitide", "Adrecizumab"], why: "The name stands for urotensin antagonist peptide. Stresscopin is urocortin 3, ularitide is urodilatin, and adrecizumab binds adrenomedullin.", s: "41, 77, 98, 103" }
   ],
   drills: [
     {

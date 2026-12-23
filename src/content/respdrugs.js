@@ -1,6 +1,5 @@
 // Pharmacology 6: Respiratory system pharmacology. Everything here comes from the 41 slides in the file.
-// Slides printed 40 to 43 and 46 to 50 are missing from the file. Pages 40 and 41 are printed 44 and 45.
-// The section on cough and mucus drugs comes from Pharmacology 7.
+// The file is complete. Pages 40 and 41 have 44 and 45 printed on them. Cough and mucus drugs have their own lecture, Pharmacology 7.
 module.exports = {
   id: "respdrugs",
   notes: [
@@ -15,7 +14,8 @@ module.exports = {
 <tr><td>Biologics</td><td>Antibodies against one inflammatory pathway</td></tr>
 <tr><td>Others</td><td>Cough, mucus and pulmonary vascular drugs</td></tr>
 </tbody></table></div>
-<p><b>Slide note:</b> Slides printed 40 to 43 and 46 to 50 are missing from the file. The first group was probably about cough and mucus drugs, because slide 7 lists them and no other slide covers them. The second was probably cases and a summary. The numbers on this site are PDF pages, so page 40 is printed 44.</p>`
+<p>Drugs for cough and mucus have their own lecture: Pharmacology 7.</p>
+<p><b>Slide numbers:</b> this site counts the slides in your file. The last two, slides 40 and 41, have 44 and 45 printed on them.</p>`
     },
     {
       h: "Asthma and COPD compared", s: "5, 6", b: `
@@ -155,23 +155,6 @@ module.exports = {
 </ul>
 <h4>Idiopathic pulmonary fibrosis</h4>
 <p><b>Pirfenidone and nintedanib</b> slow the loss of lung function. Nintedanib inhibits several tyrosine kinases. Watch the gut and the liver.</p>`
-    },
-    {
-      h: "Cough and mucus drugs (from Pharmacology 7)", s: "7", b: `
-<p>Slide 7 names drugs for cough and mucus as part of this topic, but the file has no slide on them. This is the short version from Pharmacology 7. The full one is in that lecture.</p>
-<div class="tbl"><table>
-<thead><tr><th>Group</th><th>Drugs</th><th>Pharmacology 7</th></tr></thead>
-<tbody>
-<tr><td>Central antitussives</td><td>Dextromethorphan, codeine</td><td>Slides 5 to 8</td></tr>
-<tr><td>Peripheral antitussives</td><td>Benzonatate, levodropropizine</td><td>Slides 5, 9, 10</td></tr>
-<tr><td>Expectorant</td><td>Guaifenesin</td><td>Slides 5, 12</td></tr>
-<tr><td>Mucolytics</td><td>Acetylcysteine, carbocisteine, bromhexine, ambroxol</td><td>Slides 5, 13 to 15</td></tr>
-</tbody></table></div>
-<ul>
-<li>Don't routinely suppress a cough that clears mucus (slide 6).</li>
-<li><b>Inhaled acetylcysteine can cause bronchospasm</b> (slide 13).</li>
-<li>Carbocisteine doesn't relieve acute bronchospasm (slide 14).</li>
-</ul>`
     }
   ],
   cards: [
@@ -208,9 +191,7 @@ module.exports = {
     ["Which blood test helps predict ICS benefit in COPD?", "Blood eosinophils.", "36"],
     ["Roflumilast: mechanism and use", "PDE4 inhibitor. Fewer exacerbations in severe COPD with chronic bronchitis.", "38"],
     ["Ensifentrine", "Inhaled PDE3 and PDE4 inhibitor. Bronchodilator and anti-inflammatory.", "39"],
-    ["Two drugs that slow idiopathic pulmonary fibrosis", "Pirfenidone and nintedanib.", "41"],
-    ["Which mucolytic can cause bronchospasm when inhaled?", "Acetylcysteine (Pharmacology 7, slide 13).", "7"],
-    ["Central and peripheral cough suppressants: two of each", "Central: dextromethorphan, codeine. Peripheral: benzonatate, levodropropizine (Pharmacology 7, slide 5).", "7"]
+    ["Two drugs that slow idiopathic pulmonary fibrosis", "Pirfenidone and nintedanib.", "41"]
   ],
   quiz: [
     { q: "A patient with asthma uses only salmeterol. What is wrong with that?", o: ["A LABA must be combined with an inhaled corticosteroid", "Salmeterol is only for COPD", "Salmeterol blocks β2 receptors", "It must be given with theophylline"], why: "LABAs open the airways but don't control the inflammation.", s: "10, 12" },
@@ -228,8 +209,7 @@ module.exports = {
     { q: "Which drug can be added to a β2 agonist in a severe acute asthma attack?", o: ["Ipratropium", "Roflumilast", "Montelukast", "Nintedanib"], why: "Ipratropium is the add-on bronchodilator. Systemic steroids are given when indicated.", s: "34" },
     { q: "Which statement about ICS in COPD is right?", o: ["They aren't routine monotherapy", "They are the first drug for everyone", "They lower pneumonia risk", "They work best with low eosinophils"], why: "Consider them in triple therapy for patients with exacerbations, and weigh the pneumonia risk.", s: "36" },
     { q: "Which drug is a PDE4 inhibitor for severe COPD with chronic bronchitis?", o: ["Roflumilast", "Sildenafil", "Theophylline", "Zileuton"], why: "It raises cAMP. Diarrhea, weight loss and psychiatric effects need attention.", s: "38" },
-    { q: "Which drug slows idiopathic pulmonary fibrosis by inhibiting several tyrosine kinases?", o: ["Nintedanib", "Pirfenidone", "Riociguat", "Ensifentrine"], why: "Pirfenidone also slows the disease, but the slides name the kinase mechanism for nintedanib.", s: "41" },
-    { q: "Which mucus drug can trigger bronchospasm when it is inhaled?", o: ["Acetylcysteine", "Guaifenesin", "Carbocisteine", "Ambroxol"], why: "This is in Pharmacology 7, slide 13. By mouth it can upset the stomach instead.", s: "7" }
+    { q: "Which drug slows idiopathic pulmonary fibrosis by inhibiting several tyrosine kinases?", o: ["Nintedanib", "Pirfenidone", "Riociguat", "Ensifentrine"], why: "Pirfenidone also slows the disease, but the slides name the kinase mechanism for nintedanib.", s: "41" }
   ],
   drills: [
     {
