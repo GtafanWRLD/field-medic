@@ -3,5 +3,5 @@
   "private": true,
   "version": "1.0.0",
   "description": "Study site for pharmacology, pathology and microbiology.",
-  "scripts": { "build": "node build.js", "check": "node check.js", "serve": "node serve.js" }
+  "scripts": { "build": "node build.js", "check": "node check.js", "test": "node test.js", "serve": "node serve.js" }
 }

@@ -192,7 +192,7 @@ function paintModes(meta, mode) {
   const nav = $(".objectives"); if (nav) nav.innerHTML = MODES.map(m => row(m)).join("");
   const ph = $("#modes-phone"); ph.innerHTML = MODES.map(m => row(m, true)).join(""); ph.hidden = false;
 }
-const repaint = meta => paintModes(meta, (location.hash.split("/")[3]) || "notes");
+const repaint = meta => { const h = location.hash.split("/"); if (h[2] === meta.id) paintModes(meta, h[3] || "notes"); }; // a mark can arrive after they left the chapter
 
 /* A: notes */
 function notesMode(el, c, meta) {
@@ -422,7 +422,7 @@ async function paperPage(meta, my) {
       s.items.forEach((x, i) => {
         const id = `${si}.${i}`;
         if (s.type === "mcq") { const ok = run.pick[id] === 0, d = document.createElement("div"); d.className = "panel q"; d.innerHTML = `<h3 class="qt"><span class="qn">${i + 1}</span>${esc(x.q)}</h3>${ok ? "" : `<p class="no">${run.pick[id] === undefined ? "Not answered." : `You chose: ${esc(x.o[run.pick[id]])}.`}</p>`}<p class="yes"><b>${esc(x.o[0])}.</b> ${esc(x.why)} ${ref(x.s)}</p>`; sec.append(d); }
-        else { const b = writtenBox(x, { draft: `a:${p.id}:${id}`, n: i + 1, onMark: g => { run.marks[id] = g; store.set(K, run); say(); total(); } }); const say = () => { let s = $(".best", b); if (!s) { s = document.createElement("span"); s.className = "best"; $(".marks", b).append(" ", s); } s.textContent = run.marks[id] === undefined ? "" : `Marked ${num(run.marks[id])} of ${x.m}`; }; say(); $("textarea", b).readOnly = true; boxes.push(b); sec.append(b); }
+        else { const b = writtenBox(x, { draft: `a:${p.id}:${id}`, n: i + 1, onMark: g => { if ((store.get(K) || {}).end !== run.end) return; run.marks[id] = g; store.set(K, run); say(); total(); } }); const say = () => { let s = $(".best", b); if (!s) { s = document.createElement("span"); s.className = "best"; $(".marks", b).append(" ", s); } s.textContent = run.marks[id] === undefined ? "" : `Marked ${num(run.marks[id])} of ${x.m}`; }; say(); $("textarea", b).readOnly = true; boxes.push(b); sec.append(b); }
       });
     });
     const again = document.createElement("p"); again.innerHTML = `<button class="btn" type="button">Start a new attempt</button>`; $("button", again).onclick = () => { store.set(K, undefined); window.scrollTo(0, 0); intro(); }; el.append(again);
