@@ -50,7 +50,7 @@ const tutor = fill(fill(read(S("tutor.js")), "/*FIREBASE_CONFIG*/null", TUTOR ? 
 const css = read(S("style.css"));
 out("app.js", app); out("sync.js", sync); out("tutor.js", tutor); out("style.css", css);
 out("icon.svg", ART.icon);
-out("site.webmanifest", JSON.stringify({ name: "Field Medic", short_name: "Field Medic", start_url: "./", scope: "./", display: "standalone", background_color: "#12181d", theme_color: "#12181d", icons: [{ src: "icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }] }));
+out("site.webmanifest", JSON.stringify({ name: "Field Medic", short_name: "Field Medic", start_url: "./", scope: "./", display: "standalone", background_color: "#0a0e15", theme_color: "#0a0e15", icons: [{ src: "icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }] }));
 
 let html = read(S("index.html"));
 for (const [k, v] of Object.entries({ HERO: ART.hero, DEFS: ART.defs, V_CSS: hash(css), V_APP: hash(app), V_SYNC: hash(sync), V_TUTOR: hash(tutor) })) html = html.split(`{{${k}}}`).join(v);
