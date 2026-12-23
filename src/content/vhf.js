@@ -24,7 +24,7 @@ module.exports = {
 <thead><tr><th>Family</th><th>Order</th><th>Example</th><th>RNA</th><th>Segments</th></tr></thead>
 <tbody>
 <tr><td><b>Arenaviridae</b></td><td>Hareavirales</td><td>Lassa virus</td><td>Negative / ambisense</td><td><b>2</b></td></tr>
-<tr><td><b>Nairoviridae</b></td><td>Hareavirales</td><td>CCHF virus</td><td>Negative / ambisense</td><td><b>3</b></td></tr>
+<tr><td><b>Nairoviridae</b></td><td>Hareavirales</td><td>CCHF virus</td><td>Negative</td><td><b>3</b></td></tr>
 <tr><td><b>Phenuiviridae</b></td><td>Hareavirales</td><td>Rift Valley fever virus</td><td>Negative / ambisense</td><td><b>3</b></td></tr>
 <tr><td><b>Hantaviridae</b></td><td><b>Elliovirales</b></td><td>Hantaan virus</td><td>Negative / ambisense</td><td><b>3</b></td></tr>
 <tr><td><b>Filoviridae</b></td><td>Separate group</td><td>Ebola, Marburg</td><td>Negative</td><td><b>1</b></td></tr>
