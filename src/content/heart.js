@@ -273,9 +273,10 @@ module.exports = {
 <li>Always genetic: <b>sarcomere</b> genes, autosomal dominant. Most often <b>β-myosin heavy chain</b>, then myosin-binding protein C and troponin T.</li>
 <li>Thick heart without dilation. The <b>septum</b> is thicker than the free wall, and the cavity looks like a banana.</li>
 <li>Microscope: large myocytes in <b>disarray</b>, fibrosis.</li>
-<li>Harsh systolic murmur, dyspnea on exertion, angina. Outflow obstruction in about a quarter to a third (slides 105 and 108 differ).</li>
+<li>Harsh systolic murmur, dyspnea on exertion, angina. Obstruction of the left ventricular outflow in <b>about a quarter to a third</b>.</li>
 <li>One third of <b>sudden deaths in athletes under 35</b>.</li>
 </ul>
+<p><b>Slide note:</b> Slide 105 says a third have outflow obstruction, slide 108 says 25%. Learn "a quarter to a third". Most patients don't have it.</p>
 <h4>Restrictive</h4>
 <p>Stiff ventricles of normal size, both <b>atria</b> large.</p>
 <ul>
@@ -320,12 +321,12 @@ module.exports = {
       h: "Heart tumors and transplant", s: "127 to 134", b: `
 <ul>
 <li><b>Metastases</b> are the most common malignancy in the heart, above all from <b>lung cancer</b>, then lymphoma and breast cancer.</li>
-<li><b>Myxoma</b>: most common primary tumor in adults. Atrial septum near the fossa ovalis, soft and gelatinous. Can block the valve like a ball, send emboli, and cause fever through <b>IL-6</b>. Echo, then surgery cures it.</li>
+<li><b>Myxoma</b>: most common primary tumor in adults. Atrial septum near the fossa ovalis, soft and gelatinous. On a stalk it can block the mitral or tricuspid valve in <b>diastole</b>. It can also send emboli and cause fever through <b>IL-6</b>. Echo, then surgery cures it.</li>
 <li><b>Rhabdomyoma</b>: most common in infants and children. <b>Tuberous sclerosis</b> (TSC1, TSC2). "Spider cells".</li>
 <li><b>Angiosarcoma</b>: most common primary malignant tumor.</li>
 <li>Papillary fibroelastoma: hairlike tufts on valves, can embolize.</li>
 </ul>
-<p>Slide 129 says a myxoma blocks the mitral valve during systole. The valve is open in <b>diastole</b>, so that is when the tumor can block it. Ask your lecturer which answer they expect.</p>
+<p><b>Slide note:</b> Slide 129 says the myxoma blocks the valve in systole. Learn <b>diastole</b>. That is when the valve is open, and the case in Pathology 4, slide 80, says diastole too.</p>
 <p><b>Transplant</b>: acute rejection (lymphocytes, found by endomyocardial biopsy) and, later, <b>allograft arteriopathy</b>, the most important long-term limit: 50% within 5 years. Immunosuppression brings infections and EBV lymphoma.</p>`
     }
   ],
@@ -381,6 +382,7 @@ module.exports = {
     ["Systemic disorder most often linked to pericarditis", "Uremia.", "121"],
     ["Fast effusion that can cause tamponade", "As little as 250 mL.", "125"],
     ["Most common primary heart tumor: adult and child", "Adult: myxoma. Child: rhabdomyoma.", "128"],
+    ["Myxoma on a stalk: when does it block the mitral valve?", "In diastole, when the valve is open. Slide 129 says systole by mistake.", "129"],
     ["Heart tumor with tuberous sclerosis", "Rhabdomyoma, with spider cells.", "128, 130"],
     ["Main long-term problem after heart transplant", "Allograft arteriopathy.", "134"]
   ],
