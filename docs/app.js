@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const INDEX = {"subjects":[{"id":"pharm","title":"Pharmacology","blurb":"Autonomic, heart, lung and kidney drugs: how they work, what they treat and what goes wrong.","chapters":[{"id":"sympathomimetics","title":"Sympathomimetics","slides":26,"n":1,"v":"29cfa2966c","count":{"notes":14,"cards":33,"quiz":16,"drills":4,"match":12,"exam":6}},{"id":"sympatholytics","title":"Sympatholytics","slides":25,"n":2,"v":"1a238c647e","count":{"notes":11,"cards":33,"quiz":16,"drills":4,"match":12,"exam":6}},{"id":"vasopeptides","title":"Vasoactive peptides","slides":103,"n":3,"v":"c2c2d1ab71","count":{"notes":16,"cards":39,"quiz":18,"drills":4,"match":12,"exam":6}},{"id":"heartfailure","title":"Drugs used in heart failure","slides":23,"n":4,"v":"9af4baf9fc","count":{"notes":11,"cards":32,"quiz":16,"drills":4,"match":12,"exam":6}},{"id":"nitricoxide","title":"Nitric oxide","slides":40,"n":5,"v":"b4ad511cfd","count":{"notes":13,"cards":34,"quiz":16,"drills":4,"match":12,"exam":6}},{"id":"respdrugs","title":"Respiratory system pharmacology","slides":41,"n":6,"v":"b03974d872","count":{"notes":12,"cards":34,"quiz":16,"drills":4,"match":12,"exam":6}},{"id":"cough","title":"Antitussives and expectorants","slides":15,"n":7,"v":"b660ba3fb6","count":{"notes":7,"cards":26,"quiz":12,"drills":3,"match":6,"exam":4}},{"id":"serotonin","title":"Serotonin and histamine drugs","slides":42,"n":8,"v":"84a440a8fa","count":{"notes":14,"cards":37,"quiz":16,"drills":5,"match":12,"exam":6}},{"id":"cholinomimetics","title":"Cholinoceptor activators and cholinesterase inhibitors","slides":46,"n":9,"v":"1d5e08ff07","count":{"notes":13,"cards":34,"quiz":16,"drills":4,"match":12,"exam":6}},{"id":"anticholinergics","title":"Cholinoceptor blockers","slides":46,"n":10,"v":"b509b77aa2","count":{"notes":10,"cards":32,"quiz":16,"drills":4,"match":12,"exam":5}},{"id":"antihypertensives","title":"Antihypertensive drugs","slides":49,"n":11,"v":"8abdbaccdb","count":{"notes":11,"cards":34,"quiz":16,"drills":4,"match":12,"exam":6}},{"id":"antiarrhythmics","title":"Antiarrhythmic and antianginal drugs","slides":48,"n":12,"v":"0d9dc79d4a","count":{"notes":12,"cards":35,"quiz":16,"drills":4,"match":12,"exam":6}},{"id":"lipids","title":"Lipid-lowering drugs","slides":48,"n":13,"v":"0f35514ac8","count":{"notes":12,"cards":32,"quiz":16,"drills":4,"match":12,"exam":5}},{"id":"diuretics","title":"Diuretics, fluids and electrolytes","slides":48,"n":14,"v":"c996d61a03","count":{"notes":13,"cards":34,"quiz":16,"drills":4,"match":12,"exam":5}}]},{"id":"path","title":"Pathology","blurb":"Vessels, heart and lungs: how disease starts, what it looks like and how it shows up in a patient.","chapters":[{"id":"vessels","title":"Blood vessels","slides":200,"n":1,"v":"9a6d8b52d8","count":{"notes":22,"cards":53,"quiz":23,"drills":5,"match":18,"exam":8}},{"id":"heart","title":"The heart","slides":134,"n":2,"v":"b0138e28f3","count":{"notes":22,"cards":53,"quiz":24,"drills":5,"match":18,"exam":8}},{"id":"lungs","title":"Respiratory system","slides":215,"n":3,"v":"89c7aabd6a","count":{"notes":23,"cards":59,"quiz":26,"drills":5,"match":18,"exam":8}},{"id":"labrevision","title":"Lab revision cases","slides":144,"n":4,"v":"5ebc04892b","count":{"notes":13,"cards":43,"quiz":20,"drills":5,"match":18,"exam":5}}]},{"id":"micro","title":"Microbiology","blurb":"Parasites, blood and tissue protozoa, hemorrhagic fever viruses and the arthropods that carry them.","chapters":[{"id":"parasitology","title":"Introduction to medical parasitology","slides":38,"n":1,"v":"a6c71c68c7","count":{"notes":17,"cards":41,"quiz":18,"drills":5,"match":18,"exam":6}},{"id":"protozoa","title":"Blood and tissue protozoa","slides":92,"n":2,"v":"565f20a227","count":{"notes":23,"cards":62,"quiz":31,"drills":5,"match":24,"exam":9}},{"id":"vhf","title":"Viral hemorrhagic fevers","slides":64,"n":3,"v":"76eeffdb1e","count":{"notes":20,"cards":48,"quiz":24,"drills":5,"match":18,"exam":7}},{"id":"arthropods","title":"Arthropods","slides":50,"n":4,"v":"5ba1079d84","count":{"notes":18,"cards":50,"quiz":24,"drills":5,"match":18,"exam":8}}]}],"papers":[{"id":"micro-full-mock","subject":"micro","kind":"mock","title":"Full microbiology mock","minutes":50,"from":"Written from the slides of all 4 Microbiology lectures","marks":45,"v":"a7b5653942"},{"id":"path-circulatory-mock","subject":"path","kind":"mock","title":"Vessels and heart mock","minutes":45,"from":"Written from the slides of Pathology 1 and 2","marks":41,"v":"44e6e9144e"},{"id":"path-respiratory-mock","subject":"path","kind":"mock","title":"Respiratory system mock","minutes":40,"from":"Written from the slides of Pathology 3","marks":39,"v":"6789610be1"},{"id":"pharm-autonomic-mock","subject":"pharm","kind":"mock","title":"Autonomic drugs mock","minutes":35,"from":"Written from the slides of Pharmacology 1, 2, 9 and 10","marks":37,"v":"9158ae0d4b"},{"id":"pharm-full-mock","subject":"pharm","kind":"mock","title":"Full pharmacology mock","minutes":50,"from":"Written from the slides of all 14 Pharmacology lectures","marks":46,"v":"bc267b559f"},{"id":"pharm-hf-mock","subject":"pharm","kind":"mock","title":"Heart failure mock","minutes":25,"from":"Written from the Pharmacology 4 slides","marks":22,"v":"4f6a4cee06"}]};
+const INDEX = {"subjects":[{"id":"pharm","title":"Pharmacology","map":{"v":"38d246b092","pts":[[235,498],[462,550],[706,560],[962,568],[1222,535],[1392,440],[1140,411],[868,436],[578,428],[330,371],[222,248],[486,262],[1078,272],[1318,290]]},"chapters":[{"id":"sympathomimetics","title":"Sympathomimetics","slides":26,"n":1,"v":"29cfa2966c","count":{"notes":14,"cards":33,"quiz":16,"drills":4,"match":12,"exam":6}},{"id":"sympatholytics","title":"Sympatholytics","slides":25,"n":2,"v":"1a238c647e","count":{"notes":11,"cards":33,"quiz":16,"drills":4,"match":12,"exam":6}},{"id":"vasopeptides","title":"Vasoactive peptides","slides":103,"n":3,"v":"c2c2d1ab71","count":{"notes":16,"cards":39,"quiz":18,"drills":4,"match":12,"exam":6}},{"id":"heartfailure","title":"Drugs used in heart failure","short":"Heart failure drugs","slides":23,"n":4,"v":"9af4baf9fc","count":{"notes":11,"cards":32,"quiz":16,"drills":4,"match":12,"exam":6}},{"id":"nitricoxide","title":"Nitric oxide","slides":40,"n":5,"v":"b4ad511cfd","count":{"notes":13,"cards":34,"quiz":16,"drills":4,"match":12,"exam":6}},{"id":"respdrugs","title":"Respiratory system pharmacology","short":"Respiratory drugs","slides":41,"n":6,"v":"b03974d872","count":{"notes":12,"cards":34,"quiz":16,"drills":4,"match":12,"exam":6}},{"id":"cough","title":"Antitussives and expectorants","short":"Cough drugs","slides":15,"n":7,"v":"b660ba3fb6","count":{"notes":7,"cards":26,"quiz":12,"drills":3,"match":6,"exam":4}},{"id":"serotonin","title":"Serotonin and histamine drugs","short":"Serotonin, histamine","slides":42,"n":8,"v":"84a440a8fa","count":{"notes":14,"cards":37,"quiz":16,"drills":5,"match":12,"exam":6}},{"id":"cholinomimetics","title":"Cholinoceptor activators and cholinesterase inhibitors","short":"Cholinoceptor activators","slides":46,"n":9,"v":"1d5e08ff07","count":{"notes":13,"cards":34,"quiz":16,"drills":4,"match":12,"exam":6}},{"id":"anticholinergics","title":"Cholinoceptor blockers","slides":46,"n":10,"v":"b509b77aa2","count":{"notes":10,"cards":32,"quiz":16,"drills":4,"match":12,"exam":5}},{"id":"antihypertensives","title":"Antihypertensive drugs","slides":49,"n":11,"v":"8abdbaccdb","count":{"notes":11,"cards":34,"quiz":16,"drills":4,"match":12,"exam":6}},{"id":"antiarrhythmics","title":"Antiarrhythmic and antianginal drugs","short":"Antiarrhythmics","slides":48,"n":12,"v":"0d9dc79d4a","count":{"notes":12,"cards":35,"quiz":16,"drills":4,"match":12,"exam":6}},{"id":"lipids","title":"Lipid-lowering drugs","short":"Lipid drugs","slides":48,"n":13,"v":"0f35514ac8","count":{"notes":12,"cards":32,"quiz":16,"drills":4,"match":12,"exam":5}},{"id":"diuretics","title":"Diuretics, fluids and electrolytes","short":"Diuretics, fluids","slides":48,"n":14,"v":"c996d61a03","count":{"notes":13,"cards":34,"quiz":16,"drills":4,"match":12,"exam":5}}]},{"id":"path","title":"Pathology","map":{"v":"cc272f1f45","pts":[[509,345],[767,556],[1107,320],[1346,543]],"mills":[[1058,234,36.9],[1128,213,33.4],[1181,254,39.3]]},"chapters":[{"id":"vessels","title":"Blood vessels","slides":200,"n":1,"v":"9a6d8b52d8","count":{"notes":22,"cards":53,"quiz":23,"drills":5,"match":18,"exam":8}},{"id":"heart","title":"The heart","slides":134,"n":2,"v":"b0138e28f3","count":{"notes":22,"cards":53,"quiz":24,"drills":5,"match":18,"exam":8}},{"id":"lungs","title":"Respiratory system","slides":215,"n":3,"v":"89c7aabd6a","count":{"notes":23,"cards":59,"quiz":26,"drills":5,"match":18,"exam":8}},{"id":"labrevision","title":"Lab revision cases","short":"Lab revision","slides":144,"n":4,"v":"5ebc04892b","count":{"notes":13,"cards":43,"quiz":20,"drills":5,"match":18,"exam":5}}]},{"id":"micro","title":"Microbiology","map":{"v":"13ebd8a947","pts":[[324,525],[684,340],[986,549],[1231,363]]},"chapters":[{"id":"parasitology","title":"Introduction to medical parasitology","short":"Parasitology basics","slides":38,"n":1,"v":"a6c71c68c7","count":{"notes":17,"cards":41,"quiz":18,"drills":5,"match":18,"exam":6}},{"id":"protozoa","title":"Blood and tissue protozoa","short":"Blood protozoa","slides":92,"n":2,"v":"565f20a227","count":{"notes":23,"cards":62,"quiz":31,"drills":5,"match":24,"exam":9}},{"id":"vhf","title":"Viral hemorrhagic fevers","short":"Hemorrhagic fevers","slides":64,"n":3,"v":"76eeffdb1e","count":{"notes":20,"cards":48,"quiz":24,"drills":5,"match":18,"exam":7}},{"id":"arthropods","title":"Arthropods","slides":50,"n":4,"v":"5ba1079d84","count":{"notes":18,"cards":50,"quiz":24,"drills":5,"match":18,"exam":8}}]}],"papers":[{"id":"micro-full-mock","subject":"micro","kind":"mock","title":"Full microbiology mock","minutes":50,"from":"Written from the slides of all 4 Microbiology lectures","marks":45,"v":"a7b5653942"},{"id":"path-circulatory-mock","subject":"path","kind":"mock","title":"Vessels and heart mock","minutes":45,"from":"Written from the slides of Pathology 1 and 2","marks":41,"v":"44e6e9144e"},{"id":"path-respiratory-mock","subject":"path","kind":"mock","title":"Respiratory system mock","minutes":40,"from":"Written from the slides of Pathology 3","marks":39,"v":"6789610be1"},{"id":"pharm-autonomic-mock","subject":"pharm","kind":"mock","title":"Autonomic drugs mock","minutes":35,"from":"Written from the slides of Pharmacology 1, 2, 9 and 10","marks":37,"v":"9158ae0d4b"},{"id":"pharm-full-mock","subject":"pharm","kind":"mock","title":"Full pharmacology mock","minutes":50,"from":"Written from the slides of all 14 Pharmacology lectures","marks":46,"v":"bc267b559f"},{"id":"pharm-hf-mock","subject":"pharm","kind":"mock","title":"Heart failure mock","minutes":25,"from":"Written from the Pharmacology 4 slides","marks":22,"v":"4f6a4cee06"}]};
 
 /* ---------- small helpers ---------- */
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -70,8 +70,8 @@ const cache = {};
 const load = meta => cache[meta.id] || (cache[meta.id] = fetch(`data/${meta.id}.json?v=${meta.v}`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete cache[meta.id]; throw e; }));
 
 const MODES = [
-  { id: "notes", f: "A", t: "Notes" }, { id: "cards", f: "B", t: "Flashcards", s: "Cards" }, { id: "quiz", f: "C", t: "Quiz" },
-  { id: "drills", f: "D", t: "Drills" }, { id: "match", f: "E", t: "Matching", s: "Match" }, { id: "written", f: "F", t: "Written" }
+  { id: "notes", t: "Notes" }, { id: "cards", t: "Flashcards", s: "Cards" }, { id: "quiz", t: "Quiz" },
+  { id: "drills", t: "Drills" }, { id: "match", t: "Matching", s: "Match" }, { id: "written", t: "Written" }
 ];
 const sum = (n, f) => { let t = 0; for (let i = 0; i < n; i++) t += f(i) || 0; return t; };
 function flagPct(c, mode) {
@@ -85,17 +85,18 @@ function flagPct(c, mode) {
     case "written": return Math.round(sum(n.exam, i => store.get(`e:${c.id}:${i}`, 0)) / n.exam);
   }
 }
-const HELD = 80; // a flag counts as captured from 80%
+const HELD = 80; // one rule everywhere: a study mode, a lecture or a whole subject is held from 80%
 const chapterPct = c => c.count ? Math.round(MODES.reduce((a, m) => a + flagPct(c, m.id), 0) / MODES.length) : 0;
 const subjectPct = s => { const r = s.chapters.filter(c => c.count); return r.length ? Math.round(r.reduce((a, c) => a + chapterPct(c), 0) / r.length) : 0; };
 const flagState = p => p >= HELD ? "held" : p > 0 ? "part" : "none";
-// a point on the map: a dark square when empty, a ring that closes as you score, a blue circle when held
-const flag = (m, p, big) => `<span class="flag ${flagState(p)}${big ? " big" : ""}" style="--p:${p}%"><i></i><b>${m.f}</b></span>`;
-const flags = c => `<span class="flags" aria-hidden="true">${MODES.map(m => flag(m, flagPct(c, m.id))).join("")}</span>`;
+// how far a study mode is: an empty ring, a ring that closes as you score, a blue circle with a tick when held
+const flag = p => `<span class="flag ${flagState(p)}" style="--p:${p}%"></span>`;
+const parts = c => `<span class="parts" aria-hidden="true">${MODES.map(m => `<i class="${flagState(flagPct(c, m.id))}">${ico(m.id)}</i>`).join("")}</span>`;
 const ring = p => `<span class="ring" style="--p:${p}%"><b>${p}<i>%</i></b></span>`;
 // two bars that meet in the middle, blue for right and red for wrong, like the score at the top of a match
-const tally = (good, bad, of, mid, [a, b] = ["right", "wrong"]) => `<div class="tally"><span class="t-n ${a}">${good}<small> ${a}</small></span><span class="t-bar" aria-hidden="true"><i style="width:${pct(good, of)}%"></i></span><b>${mid}</b><span class="t-bar bad" aria-hidden="true"><i style="width:${pct(bad, of)}%"></i></span><span class="t-n ${b}">${bad}<small> ${b}</small></span></div>`;
+const tally = (good, bad, of, mid) => `<div class="tally"><span class="t-n right">${good}<small> right</small></span><span class="t-bar" aria-hidden="true"><i style="width:${pct(good, of)}%"></i></span><b>${mid}</b><span class="t-bar bad" aria-hidden="true"><i style="width:${pct(bad, of)}%"></i></span><span class="t-n wrong">${bad}<small> wrong</small></span></div>`;
 const heldCount = c => MODES.filter(m => flagPct(c, m.id) >= HELD).length;
+const lecturesHeld = s => s.chapters.filter(c => c.count && chapterPct(c) >= HELD).length;
 
 /* ---------- pages ---------- */
 let leave = null, keys = null, seq = 0;
@@ -109,14 +110,14 @@ function route() {
   if (leave) { leave(); leave = null; } keys = null;
   document.body.className = ""; $("#modes-phone").hidden = true;
   const [kind, id, mode] = h;
-  if (kind === "s" && SUBJ[id]) subjectPage(SUBJ[id]);
+  if (kind === "s" && SUBJ[id]) homePage(SUBJ[id]);
   else if (kind === "c" && CH[id] && CH[id].count) chapterPage(CH[id], MODES.some(m => m.id === mode) ? mode : "notes", my);
   else if (kind === "p" && PAPER[id]) paperPage(PAPER[id], my);
   else homePage();
   topNav(kind === "s" ? id : kind === "c" && CH[id] ? CH[id].subject : kind === "p" && PAPER[id] ? PAPER[id].subject : "");
   window.scrollTo(0, 0);
 }
-function topNav(on) { $("#top-nav").innerHTML = INDEX.subjects.map(s => `<a href="#/s/${s.id}"${s.id === on ? ' aria-current="page"' : ""}>${esc(s.title)}</a>`).join(""); }
+function topNav(on) { /* hidden on the home page, where the three flags do the same */ $("#top-nav").innerHTML = INDEX.subjects.map(s => `<a href="#/s/${s.id}"${s.id === on ? ' aria-current="page"' : ""}>${esc(s.title)}</a>`).join(""); }
 const title = t => { document.title = t ? `${t} | Field Medic` : "Field Medic"; };
 
 function week() {
@@ -124,48 +125,63 @@ function week() {
   for (let i = 6; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i), on = days.includes(dayKey(d)); out.push(`<li class="${on ? "on" : ""}${i === 0 ? " today" : ""}"><i></i><span>${d.toLocaleDateString("en", { weekday: "short" })}</span><em class="sr">${on ? "studied" : "not studied"}</em></li>`); }
   return `<ul class="week" aria-label="Days you studied this week">${out.join("")}</ul>`;
 }
-// A badge that counts flags held in every lecture together, so a new lecture can never take it away.
-const STEPS = [0, 1, 3, 6, 12, 24, 48, 90], RING = "M24 6a18 18 0 1 0 .1 0z", BEAT = y => `M10 ${y}h8l6-12 6 12h8`, SMALL = y => `M15 ${y}h4l5-10 5 10h4`, BARS = "M1 18h5M1 24h4M1 30h5M42 18h5M43 24h4M42 30h5";
+// A badge for the lectures held in all subjects together.
+const STEPS = [0, 1, 2, 4, 7, 11, 16, 22], RING = "M24 6a18 18 0 1 0 .1 0z", BEAT = y => `M10 ${y}h8l6-12 6 12h8`, SMALL = y => `M15 ${y}h4l5-10 5 10h4`, BARS = "M1 18h5M1 24h4M1 30h5M42 18h5M43 24h4M42 30h5";
 const BADGES = ["M10 24h28", BEAT(30), BEAT(27) + "M10 36h28", BEAT(22) + "M10 31h28M10 40h28", RING + SMALL(29), RING + SMALL(26) + "M16 34h16", RING + SMALL(29) + BARS, RING + "M24 13l3.3 7.4 7.7.8-5.8 5.2 1.7 7.6-6.9-4-6.9 4 1.7-7.6-5.8-5.2 7.7-.8z" + BARS];
 function badge() {
-  const n = INDEX.subjects.flatMap(s => s.chapters).reduce((a, c) => a + (c.count ? heldCount(c) : 0), 0), at = STEPS.filter(x => n >= x).length - 1, next = STEPS[at + 1];
-  return `<div class="badge"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="${BADGES[at]}" stroke="#444b54" stroke-width="8"/><path d="${BADGES[at]}" stroke="#fff" stroke-width="3.5"/></svg><p><b>${plural(n, "flag")} held</b><small>${next ? `Next badge at ${next}` : "Last badge reached"}</small></p></div>`;
+  const n = sum(INDEX.subjects.length, i => lecturesHeld(INDEX.subjects[i])), at = STEPS.filter(x => n >= x).length - 1, next = STEPS[at + 1];
+  return `<div class="badge"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="${BADGES[at]}" stroke="#444b54" stroke-width="8"/><path d="${BADGES[at]}" stroke="#fff" stroke-width="3.5"/></svg><p><b>${plural(n, "lecture")} held</b><small>${next ? `Next badge at ${next}` : "Last badge reached"}</small></p></div>`;
 }
-let arrived = false; // the map settles into place once, not every time the page is drawn again
-function homePage() {
-  title("");
-  const last = store.get("last", null), lc = last && CH[last.c] && CH[last.c].count ? CH[last.c] : null, c = lc || INDEX.subjects.flatMap(s => s.chapters).find(x => x.count);
-  const mode = MODES.find(m => lc && m.id === last.m) || MODES[0];
-  const held = c ? heldCount(c) : 0;
-  // laid out like a deploy screen: the lecture is the map, the study mode is the class
-  main.innerHTML = `<section class="hero hud${arrived ? "" : " arrive"}"><div class="map">${$("#hero-art").innerHTML}</div><div class="hero-in">
-    <header class="hq"><div class="hq-l"><h1>Field Medic</h1><p>Score 80% or more to hold a flag.</p></div>
-      ${c ? `<div class="hq-m">${tally(held, 6 - held, 6, chapterPct(c) + "%", ["held", "left"])}${flags(c)}</div><div class="hq-r"><h2>${esc(c.title)}</h2><p>${esc(SUBJ[c.subject].title)}</p></div>` : ""}</header>
-    ${c ? `<div class="pins" aria-hidden="true">${MODES.map(m => `<a class="pin" href="#/c/${c.id}/${m.id}" tabindex="-1">${flag(m, flagPct(c, m.id), true)}</a>`).join("")}</div>
-    <div class="dock"><nav class="modes" aria-label="Study modes for ${esc(c.title)}">${MODES.map(m => `<a href="#/c/${c.id}/${m.id}"${m === mode ? ' class="on"' : ""}><span class="mode-i">${ico(m.id)}<span class="full">${m.t}</span><span class="short" aria-hidden="true">${m.s || m.t}</span></span><span class="mode-p">${flag(m, flagPct(c, m.id))}${flagPct(c, m.id)}%</span></a>`).join("")}</nav>
-      <div class="kit"><span class="kit-i">${ico(mode.id)}</span><div><b>${mode.t}</b><small>${lc ? `Last opened, ${flagPct(c, mode.id)}% done` : "Start here"}</small></div></div>
-      <a class="btn primary big" href="#/c/${c.id}/${mode.id}">${lc ? "Continue" : "Start"}</a></div>` : ""}
-  </div></section>
+/* ---------- home: pick a subject (a map), a lecture (a point on it) and how to study, then start ---------- */
+const drawings = {}, chosen = {}, before = {}; let seenMap = "", field = null;
+const drawing = s => drawings[s.id] || (drawings[s.id] = fetch(`maps/${s.id}.svg?v=${s.map.v}`).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).catch(e => { delete drawings[s.id]; throw e; }));
+const nextMode = c => { const last = store.get("last", null), l = last && last.c === c.id && MODES.find(m => m.id === last.m); return l && flagPct(c, l.id) < HELD ? l : MODES.find(m => flagPct(c, m.id) < HELD) || MODES[0]; };
+function homePage(s) {
+  const last = store.get("last", null), lc = last && CH[last.c] && CH[last.c].count ? CH[last.c] : null;
+  s = s || (lc ? SUBJ[lc.subject] : INDEX.subjects[0]); title(s.title);
+  const L = s.chapters, open = L.filter(c => c.count), first = L.findIndex(c => c.count && chapterPct(c) < HELD);
+  let at = chosen[s.id] !== undefined ? chosen[s.id] : lc && lc.subject === s.id ? L.indexOf(lc) : Math.max(0, first);
+  const from = seenMap === s.id ? "near" : "far", onFlag = document.activeElement && document.activeElement.closest && document.activeElement.closest(".sectors"); seenMap = s.id;
+  const was = c => before[c.id] === undefined ? chapterPct(c) : before[c.id];
+  main.innerHTML = `<section class="hero hud m-${s.id}">
+    <div class="field"><div class="world" aria-hidden="true"></div><canvas aria-hidden="true"></canvas>
+      <div class="points" role="group" aria-label="Lectures on the map">${L.map(c => `<button type="button" class="pt" style="--p:${was(c)}%"><span class="pt-n">${c.n}</span><span class="pt-t">${esc(c.short || c.title)}</span></button>`).join("")}</div><div class="veil"></div></div>
+    <header class="hq"><div class="hq-l"><h1>${esc(s.title)}</h1><p>Pick a lecture. Reach ${HELD}% to hold it.</p></div>
+      <nav class="sectors" aria-label="Subjects">${INDEX.subjects.map((x, i) => { const p = subjectPct(x), n = lecturesHeld(x); return `<a href="#/s/${x.id}"${x === s ? ' aria-current="page"' : ""}><span class="banner ${flagState(p)}" style="--p:${p}%"><b>${"ABC"[i]}</b></span><span class="sec-t"><b>${esc(x.title)}</b><small>${n} of ${x.chapters.length} held</small></span></a>`; }).join("")}</nav></header>
+    <div class="dock"></div></section>
   <div class="wrap menu">
     <section class="days"><h2>This week</h2>${week()}${badge()}</section>
-    <section class="fronts" aria-label="Subjects">${INDEX.subjects.map(s => {
-      const ready = s.chapters.filter(c => c.count).length;
-      return `<a class="front hud" href="#/s/${s.id}"><svg class="front-art" aria-hidden="true"><use href="#s-${s.id}"/></svg>${ring(subjectPct(s))}${ico(s.id)}
-      <span class="front-l">${ready === s.chapters.length ? plural(ready, "lecture") : `${ready} of ${plural(s.chapters.length, "lecture")} ready`}${s.papers.length ? `, ${plural(s.papers.length, "timed exam")}` : ""}</span><h2>${esc(s.title)}</h2><p>${esc(s.blurb)}</p>
-      <span class="ground" aria-hidden="true">${s.chapters.map(c => `<i class="${c.count ? "" : "shut"}" style="--p:${chapterPct(c)}%"></i>`).join("")}</span></a>`;
-    }).join("")}</section>
+    <section class="all"><h2 class="caps">${open.length === L.length ? `All ${plural(L.length, "lecture")}` : `${open.length} of ${plural(L.length, "lecture")} ready`}</h2><ol class="missions">${L.map(c => c.count
+      ? `<li><a href="#/c/${c.id}/${nextMode(c).id}"><span class="mno">${c.n}</span><span class="mt"><b>${esc(c.title)}</b><small>${c.slides} slides</small></span>${parts(c)}${ring(chapterPct(c))}</a></li>`
+      : `<li class="shut"><div><span class="mno">${c.n}</span><span class="mt"><b>${esc(c.title)}</b></span><small>Not written yet</small></div></li>`).join("")}</ol>
+    ${s.papers.length ? `<div class="papers"><h2 class="caps">Timed exams</h2>${s.papers.map(p => `<a class="paper-row" href="#/p/${p.id}">${ico("exam")}<span class="mt"><b>${esc(p.title)}</b><small>${p.kind === "mock" ? "Mock exam" : "Past paper"}, ${p.minutes} minutes, ${p.marks} marks</small></span><span class="paper-best">${store.get(`p:${p.id}`) !== undefined ? `Best ${store.get(`p:${p.id}`)}%` : "Not tried"}</span></a>`).join("")}</div>` : ""}</section>
     <p class="save-note"><span class="acct-lede">${store.persistent() ? "Your progress saves in this browser." : "This browser blocks storage, so progress is lost when you close the page."}</span></p>
   </div>`;
-  document.body.className = "home"; arrived = true;
-}
-
-function subjectPage(s) {
-  title(s.title);
-  main.innerHTML = `<div class="wrap subject"><header class="page-head"><svg class="head-art" aria-hidden="true"><use href="#s-${s.id}"/></svg><a class="back" href="#/">${ico("back")}Home</a><div class="head-row"><div><h1 class="caps">${esc(s.title)}</h1><p>${esc(s.blurb)}</p></div>${ring(subjectPct(s))}</div></header>
-  <ol class="missions">${s.chapters.map(c => c.count
-    ? `<li${chapterPct(c) ? ' class="begun"' : ""}><a href="#/c/${c.id}/notes"><span class="mno">${c.n}</span><span class="mt"><b>${esc(c.title)}</b><small>${c.slides} slides, ${heldCount(c)} of 6 flags held</small></span>${flags(c)}${ring(chapterPct(c))}</a></li>`
-    : `<li class="shut"><div><span class="mno">${c.n}</span><span class="mt"><b>${esc(c.title)}</b></span><small>Not written yet</small></div></li>`).join("")}</ol>
-  <section class="papers"><h2 class="caps">Timed exams</h2>${s.papers.length ? s.papers.map(p => `<a class="paper-row" href="#/p/${p.id}">${ico("exam")}<span class="mt"><b>${esc(p.title)}</b><small>${p.kind === "mock" ? "Mock exam" : "Past paper"}, ${p.minutes} minutes, ${p.marks} marks</small></span><span class="paper-best">${store.get(`p:${p.id}`) !== undefined ? `Best ${store.get(`p:${p.id}`)}%` : "Not tried"}</span></a>`).join("") : `<p class="dim">None yet.</p>`}</section></div>`;
+  document.body.className = "home";
+  const stage = $(".field"), dock = $(".dock"), pts = $$(".pt"), go = href => map.dive(at, () => { location.hash = href; });
+  const paint = moved => {
+    const c = L[at]; chosen[s.id] = at;
+    pts.forEach((b, i) => { const x = L[i], p = x.count ? chapterPct(x) : 0; b.className = `pt ${x.count ? flagState(p) : "shut"}${i === at ? " on" : ""}`; $(".pt-t", b).dataset.t = p ? "Continue" : "Start"; b.setAttribute("aria-pressed", i === at); b.setAttribute("aria-label", `Lecture ${x.n}, ${x.title}, ${x.count ? `${p}% done` : "not written yet"}${i === at && x.count ? `, press again to ${p ? "continue" : "start"}` : ""}`); });
+    const m = c.count && nextMode(c), p = c.count ? chapterPct(c) : 0, refocus = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.step;
+    dock.innerHTML = `<div class="pick${moved ? " new" : ""}"><div class="step"><button type="button" class="icon-btn" data-step="-1" aria-label="Previous lecture"${at ? "" : " disabled"}>${ico("back")}</button><span>Lecture ${c.n} of ${L.length}</span><button type="button" class="icon-btn flip" data-step="1" aria-label="Next lecture"${at < L.length - 1 ? "" : " disabled"}>${ico("back")}</button></div>
+        <h2>${esc(c.title)}</h2></div>
+      ${c.count ? `<nav class="modes${moved ? " new" : ""}" aria-label="Ways to study this lecture">${MODES.map(x => { const q = flagPct(c, x.id); return `<a href="#/c/${c.id}/${x.id}" class="${flagState(q)}${x === m ? " on" : ""}" style="--p:${q}%">${ico(x.id)}<span class="full">${x.t}</span><span class="short" aria-hidden="true">${x.s || x.t}</span><small>${q}%</small></a>`; }).join("")}</nav>
+      <div class="deploy"><a class="btn primary big" href="#/c/${c.id}/${m.id}">${p ? "Continue" : "Start"}</a><small>Next: ${m.t}</small></div>` : `<p class="dim">This lecture isn't written yet.</p>`}`;
+    $$("[data-step]", dock).forEach(b => { b.onclick = () => pick(at + +b.dataset.step); }); if (refocus) { const b = $(`[data-step="${refocus}"]`, dock); (b.disabled ? $("[data-step]:not(:disabled)", dock) : b).focus(); }
+    $$("a", dock).forEach(l => { l.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go(l.getAttribute("href")); }; });
+  };
+  const pick = i => { if (i < 0 || i >= L.length || i === at) return; at = i; paint(true); map.select(i); };
+  const map = field = FieldMap(stage, { kind: s.id, map: s.map, points: L.map(c => ({ held: !!c.count && chapterPct(c) >= HELD })), at, from, pick,
+    open: i => { if (L[i].count) go(`#/c/${L[i].id}/${nextMode(L[i]).id}`); },
+    free: () => { if (getComputedStyle(dock).position !== "absolute") return { top: 8, bottom: 34 }; const r = stage.getBoundingClientRect(); return { top: $(".hq").getBoundingClientRect().bottom - r.top, bottom: r.bottom - dock.getBoundingClientRect().top + 30 }; } });
+  paint(); leave = () => { map.stop(); field = null; };
+  keys = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(at + d); } };
+  if (onFlag) $(".sectors [aria-current]").focus({ preventScroll: true });
+  drawing(s).catch(() => "").then(svg => { map.show(svg); // without the drawing the points still work
+     // rings close while he watches, and a lecture that was just won gets a wave
+    setTimeout(() => L.forEach((c, i) => { const p = c.count ? chapterPct(c) : 0, old = was(c); before[c.id] = p; if (!pts[i].isConnected) return; pts[i].style.setProperty("--p", p + "%"); if (p >= HELD && old < HELD) { pts[i].classList.add("won"); map.ping(i, true); toast(`${c.title} is yours. ${lecturesHeld(s)} of ${L.length} lectures held.`); } }), from === "far" ? 1300 : 350);
+    INDEX.subjects.forEach(x => { if (x !== s) drawing(x).catch(() => {}); });
+  });
 }
 
 /* ---------- a lecture ---------- */
@@ -187,8 +203,8 @@ const wasHeld = {}; // so a flag can flash once, at the moment it is captured
 function paintModes(meta, mode) {
   const held = MODES.filter(m => flagPct(meta, m.id) >= HELD).map(m => m.id), before = wasHeld[meta.id] || held; wasHeld[meta.id] = held;
   const just = id => held.includes(id) && !before.includes(id) ? ' class="just"' : "", all = $(".ch-sum");
-  if (all) all.innerHTML = `<span>${held.length} of 6 flags held</span>${ring(chapterPct(meta))}`;
-  const row = (m, short) => { const p = flagPct(meta, m.id); return `<a href="#/c/${meta.id}/${m.id}"${just(m.id)}${m.id === mode ? ' aria-current="page"' : ""}>${ico(m.id)}<span class="ot">${short ? m.s || m.t : m.t}<small>${p}%</small></span>${flag(m, p)}</a>`; };
+  if (all) all.innerHTML = `<span>${held.length} of 6 parts held</span>${ring(chapterPct(meta))}`;
+  const row = (m, short) => { const p = flagPct(meta, m.id); return `<a href="#/c/${meta.id}/${m.id}"${just(m.id)}${m.id === mode ? ' aria-current="page"' : ""}>${ico(m.id)}<span class="ot">${short ? m.s || m.t : m.t}<small>${p}%</small></span>${flag(p)}</a>`; };
   const nav = $(".objectives"); if (nav) nav.innerHTML = MODES.map(m => row(m)).join("");
   const ph = $("#modes-phone"); ph.innerHTML = MODES.map(m => row(m, true)).join(""); ph.hidden = false;
 }

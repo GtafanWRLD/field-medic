@@ -18,9 +18,6 @@ ${icon("i-back", line("M14.5 5 7.5 12l7 7"))}
 
 const icon32 = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#0a0e15"/><path d="M6 5h20v18h-6.5L16 27.5 12.5 23H6z" fill="#fff"/><path d="M8.5 14.2h3.7l1.7-4.7 3.6 9.4 1.9-4.7h4.1" fill="none" stroke="#0a0e15" stroke-width="2.2"/></svg>`;
 
-/* ---------- the map on the home page ---------- */
-const hero = require("./map.js");
-
 /* ---------- diagrams used in the notes ---------- */
 // A life cycle as one loop: down the right side in the human, back up the left side in the insect.
 const cycle = (label, insect, human, bite, meal) => {
@@ -87,19 +84,6 @@ const icons = [
   solid("path", line("M9.2 1.5l3.6-1 3.6 11.7-3.6 1.1zM12.8 14.8l3.4-1 .6 1.9-3.4 1zM15 3.7c5 1 7.7 5 7.5 9.3-.2 3-1.5 5-3.3 6.5h2.3V23H4v-3.5h10.5c3-1 4.8-3.5 4.8-6.7 0-2.6-1.3-4.6-3.4-5.7zM5 16.5h9v1.7H5z"), line("M9.8 4.3l4.2-1.2M3.5 21.2H22")),
   solid("micro", `<circle cx="12" cy="12" r="6.8"/>${Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5, c = Math.cos(a), s = Math.sin(a), f = v => v.toFixed(1); return `<circle cx="${f(12 + c * 10.2)}" cy="${f(12 + s * 10.2)}" r="1.4"/><path d="M${f(12 + c * 6)} ${f(12 + s * 6)}L${f(12 + c * 10)} ${f(12 + s * 10)}" stroke="currentColor" stroke-width="1.2"/>`; }).join("")}`, `<circle cx="9.8" cy="10" r="1.7"/><circle cx="14.5" cy="11" r="1"/><circle cx="12.3" cy="15" r="1.5"/>`)
 ].join("");
-let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const scene = (id, body) => `<symbol id="s-${id}" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><rect width="400" height="260" fill="url(#p-sky)"/>${body}<rect width="400" height="260" fill="url(#p-heat)"/><path d="${Array.from({ length: 16 }, () => `M${250 + rnd() * 150 | 0} ${20 + rnd() * 220 | 0}l${2 + rnd() * 5 | 0}-2`).join("")}" stroke="#ffd2a0" stroke-width="1.5" stroke-linecap="round"/></symbol>`;
-// bottles and an ampoule on a field table, lit from the left
-const bottle = (x, w, h, neck) => { const y = 214 - h, n = w * .28; return `<path d="M${x} 214V${y + 16}q0-12 ${w / 2 - n}-15v-${neck}h${n * 2}v${neck}q${w / 2 - n} 3 ${w / 2 - n} 15V214z" fill="url(#p-glass)"/><path d="M${x + w / 2 - n - 4} ${y - neck}h${n * 2 + 8}v-13h-${n * 2 + 8}z" fill="#dff1fb"/><path d="M${x} ${y + h * .42}h${w}v${h * .34}h-${w}z" fill="#eef8fd"/><path d="M${x + 7} ${y + h * .52}h${w * .62}m-${w * .62} 9h${w * .4}" stroke="#2f6d9f" stroke-width="3"/><path d="M${x + 5} ${y + 22}V208" stroke="#e8f7ff" stroke-width="3" opacity=".8"/>`; };
-const pharm = scene("pharm", `<path d="M0 214h400v46H0z" fill="#0c2136"/><path d="M0 214h400" stroke="#8fd0f2" stroke-width="2"/>${bottle(62, 72, 128, 16)}${bottle(150, 56, 92, 12)}${bottle(300, 62, 110, 14)}<g transform="translate(222 208)rotate(-58)"><path d="M0-9h84v18H0zM84-4h12v8H84z" fill="url(#p-glass)"/><path d="M34-9h46v18H34z" fill="#ff9a5e" opacity=".85"/><path d="M96 0h46" stroke="#dff1fb" stroke-width="2.5"/><path d="M-22-13v26M-20 0H0M0-14v28" stroke="#dff1fb" stroke-width="5"/><path d="M14-9v8M26-9v8M38-9v8M50-9v8M62-9v8" stroke="#0c2136" stroke-width="2"/></g>`);
-// a tree of blood vessels
-const twig = (x, y, a, l, w, out) => { if (w < .9) return out; const bend = (rnd() - .5) * .5, x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l; out.push([w, `M${x | 0} ${y | 0}Q${x + Math.cos(a + bend) * l * .6 | 0} ${y + Math.sin(a + bend) * l * .6 | 0} ${x2 | 0} ${y2 | 0}`]); twig(x2, y2, a - .28 - rnd() * .35, l * .8, w * .7, out); twig(x2, y2, a + .25 + rnd() * .4, l * .78, w * .66, out); return out; };
-const vessels = (x, y, a, w, c) => { const by = {}; twig(x, y, a, 62, w, []).forEach(([k, d]) => { const s = k.toFixed(1); by[s] = (by[s] || "") + d; }); return `<g fill="none" stroke="${c}" stroke-linecap="round">${Object.entries(by).map(([k, d]) => `<path d="${d}" stroke-width="${k}"/>`).join("")}</g>`; };
-const path = scene("path", `<circle cx="200" cy="130" r="170" fill="url(#p-lens)"/>${vessels(-10, 190, -.35, 15, "#a9dcf5")}${vessels(410, 215, -2.75, 15, "#ff7a55")}`);
-// a virus as big as a planet
-const spikes = Array.from({ length: 30 }, (_, i) => { const a = Math.PI * (1.04 + .92 * i / 29), c = Math.cos(a), s = Math.sin(a), k = i % 2 ? 24 : 15; return `<path d="M${200 + c * 214 | 0} ${330 + s * 214 | 0}l${c * k | 0} ${s * k | 0}" stroke-width="4"/><circle cx="${200 + c * (219 + k) | 0}" cy="${330 + s * (219 + k) | 0}" r="${i % 2 ? 6 : 4.5}"/>`; }).join("");
-const micro = scene("micro", `<g stroke="#a9dcf5" fill="#a9dcf5">${spikes}</g><circle cx="200" cy="330" r="216" fill="url(#p-globe)" stroke="#c9ecfb" stroke-width="2.5"/>${Array.from({ length: 26 }, () => { const a = Math.PI * (1.1 + rnd() * .8), d = 60 + rnd() * 138; return `<circle cx="${200 + Math.cos(a) * d | 0}" cy="${330 + Math.sin(a) * d | 0}" r="${3 + rnd() * 8 | 0}" fill="${rnd() < .3 ? "#ff7a45" : "#6db7dd"}" opacity="${(.25 + rnd() * .5).toFixed(2)}"/>`; }).join("")}`);
-const paint = `<linearGradient id="p-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fb4e2"/><stop offset=".55" stop-color="#235b8d"/><stop offset="1" stop-color="#11243f"/></linearGradient><radialGradient id="p-heat" cx="1.05" cy=".45" r=".75"><stop offset="0" stop-color="#ff5326" stop-opacity=".75"/><stop offset="1" stop-color="#ff5326" stop-opacity="0"/></radialGradient><linearGradient id="p-glass" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#bfe6f8" stop-opacity=".95"/><stop offset=".5" stop-color="#5a9cc6" stop-opacity=".85"/><stop offset="1" stop-color="#c2593c" stop-opacity=".9"/></linearGradient><radialGradient id="p-lens"><stop offset="0" stop-color="#8fd3f5" stop-opacity=".75"/><stop offset="1" stop-color="#8fd3f5" stop-opacity="0"/></radialGradient><radialGradient id="p-globe" cx=".3" cy=".1" r=".95"><stop offset="0" stop-color="#8ed4f5"/><stop offset=".25" stop-color="#2a6ea3"/><stop offset="1" stop-color="#0a1930"/></radialGradient>`;
-const allDefs = defs.replace("</defs></svg>", () => paint + icons + pharm + path + micro + "</defs></svg>");
+const allDefs = defs.replace("</defs></svg>", () => icons + "</defs></svg>");
 
-module.exports = { defs: allDefs, icon: icon32, hero, figures };
+module.exports = { defs: allDefs, icon: icon32, figures };
