@@ -356,18 +356,18 @@ function drillsMode(el, c, meta) {
 
 /* E: matching */
 function matchMode(el, c, meta) {
-  const sets = c.match.length / 6;
+  const sets = c.match.length / 6, TASK = "Tap one on the left, then its match on the right.";
   const play = s => {
     const pairs = c.match.slice(s * 6, s * 6 + 6), L = shuffle(pairs.map((_, i) => i)), R = shuffle(pairs.map((_, i) => i)); let sel = null, left = 6, slips = 0;
-    el.innerHTML = `<div class="tools"><span class="seg" role="group" aria-label="Set">${Array.from({ length: sets }, (_, i) => `<button type="button" data-s="${i}" aria-pressed="${i === s}">Set ${i + 1}${store.get(`m:${c.id}:${i}`) ? " ✓" : ""}</button>`).join("")}</span></div><p class="dim">Tap a name, then what belongs to it.</p>
+    el.innerHTML = `<div class="tools"><span class="seg" role="group" aria-label="Set">${Array.from({ length: sets }, (_, i) => `<button type="button" data-s="${i}" aria-pressed="${i === s}">Set ${i + 1}${store.get(`m:${c.id}:${i}`) ? " ✓" : ""}</button>`).join("")}</span></div><p class="ask-now" aria-live="polite">${TASK}</p>
       <div class="match"><div>${L.map(i => `<button class="mi" type="button" data-l="${i}">${esc(pairs[i][0])}</button>`).join("")}</div><div>${R.map(i => `<button class="mi def" type="button" data-r="${i}">${esc(pairs[i][1])}</button>`).join("")}</div></div><div class="fb" aria-live="polite"></div>`;
     $$("[data-s]", el).forEach(b => b.onclick = () => play(+b.dataset.s));
-    const fb = $(".fb", el);
+    const fb = $(".fb", el), say = $(".ask-now", el);
     const tryPair = (l, r) => {
       if (l.dataset.l === r.dataset.r) {
-        [l, r].forEach(b => { b.disabled = true; b.classList.remove("sel"); b.classList.add("ok"); }); left--; fb.textContent = "";
-        if (!left) { store.best(`m:${c.id}:${s}`, true); studied(); repaint(meta); fb.innerHTML = `<p class="yes"><b>Set done</b> with ${plural(slips, "slip")}.</p><div class="row">${s + 1 < sets ? `<button class="btn primary" type="button" id="ns">Next set</button>` : ""}<button class="btn" type="button" id="rs">Play this set again</button></div>`; if ($("#ns")) $("#ns").onclick = () => play(s + 1); $("#rs").onclick = () => play(s); fb.scrollIntoView({ block: "nearest" }); }
-      } else { slips++; [l, r].forEach(b => { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); }); fb.innerHTML = `<p class="no">Not a pair.</p>`; l.classList.remove("sel"); r.classList.remove("sel"); }
+        [l, r].forEach(b => { b.disabled = true; b.classList.remove("sel"); b.classList.add("ok"); }); left--; say.textContent = left ? `Yes. ${plural(left, "pair")} left.` : "All six matched.";
+        if (!left) { store.best(`m:${c.id}:${s}`, true); studied(); repaint(meta); $(`[data-s="${s}"]`, el).textContent = `Set ${s + 1} ✓`; fb.innerHTML = `<p class="yes"><b>Set done</b> with ${slips ? plural(slips, "mistake") : "no mistakes"}.</p><div class="row">${s + 1 < sets ? `<button class="btn primary" type="button" id="ns">Next set</button>` : ""}<button class="btn" type="button" id="rs">Play this set again</button>${nextBtn(meta, "match", s + 1 >= sets)}</div>`; if ($("#ns")) $("#ns").onclick = () => play(s + 1); $("#rs").onclick = () => play(s); reveal(fb); }
+      } else { slips++; [l, r].forEach(b => { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); }); say.innerHTML = `<span class="no">Not a pair.</span> Try again.`; l.classList.remove("sel"); r.classList.remove("sel"); }
       sel = null;
     };
     $$(".mi", el).forEach(b => b.onclick = () => {
