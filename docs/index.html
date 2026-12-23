@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12181d">
+<title>Field Medic</title>
+<meta name="description" content="Notes, flashcards, quizzes, drills and timed exams for pharmacology, pathology and microbiology.">
+<meta property="og:title" content="Field Medic">
+<meta property="og:description" content="Notes, flashcards, quizzes, drills and timed exams for pharmacology, pathology and microbiology.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=abae790805">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("fieldmedic-v1:theme") || "night"; } catch (e) {}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mark" viewBox="0 0 32 32"><path d="M16 1.5 30.5 16 16 30.5 1.5 16z" fill="var(--ember)"/><path d="M5.5 16h5.2l2.3-6 4.4 12 2.6-6h6.5" fill="none" stroke="#12181d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></g></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.8"/><path d="M4.6 20c1.2-3.9 4-5.8 7.4-5.8s6.2 1.9 7.4 5.8"/></g></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.8 9.6 18 19.5 7"/></g></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></g></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7.5 12h2.2l1.6-3.4 2.4 6.8 1.5-3.4h1.8"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2.2"/></g></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></g></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5 7.5 12l7 7"/></g></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span>Field Medic</span></a>
+  <nav class="top-nav" aria-label="Subjects" id="top-nav"></nav>
+  <div class="top-end">
+    <button class="icon-btn" type="button" id="theme" aria-label="Switch to day colours"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg></button>
+    <span id="acct-slot"></span>
+  </div>
+</header>
+<template id="hero-art"><svg class="hero-svg" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="h-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2831"/><stop offset=".45" stop-color="#3d4b52"/><stop offset=".7" stop-color="#a3603a"/><stop offset=".84" stop-color="#ff8a2b"/></linearGradient>
+<radialGradient id="h-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".22" stop-color="#ffb14d" stop-opacity=".9"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+<linearGradient id="h-smoke" x1="0" y1="1" x2=".5" y2="0"><stop offset="0" stop-color="#141b20" stop-opacity=".95"/><stop offset="1" stop-color="#141b20" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1600" height="640" fill="url(#h-sky)"/>
+<circle cx="1130" cy="430" r="330" fill="url(#h-sun)"/>
+<path d="M1322 420c-30-60 20-96-14-150s34-90 6-140 60-84 130-122l150 0v90c-70 16-116 44-118 92s-46 66-40 118-44 60-52 112z" fill="url(#h-smoke)"/>
+<path d="M262 430c-16-40 18-64-4-104s30-66 14-104 40-62 92-92l120-46-22 78c-54 22-78 40-82 78s-36 48-34 88-30 60-34 102z" fill="url(#h-smoke)" opacity=".8"/>
+<path d="M0 436l120-42 96 22 130-52 118 40 160-30 126 34 150-46 148 40 132-26 140 36 130-32 150 30V640H0z" fill="#6b4a3a" opacity=".75"/>
+<path d="M0 476l150-26 130 18 170-34 160 30 190-22 150 24 200-28 170 26 280-24V640H0z" fill="#36332f"/>
+<g fill="#12181d"><path d="M930 470l58-62h118l58 62z"/><path d="M1040 408v-26" stroke="#12181d" stroke-width="5"/><path d="M1042 382h34l-8 9 8 9h-34z" fill="#ff7a1a"/></g>
+<path d="M1034 470l12-42 14 42z" fill="#ffb14d"/>
+<path d="M0 512c180-22 330 12 520 0s330-22 520 0 380-14 560 2V640H0z" fill="#1a2126"/>
+<g stroke="#0c1115" fill="none"><g transform="translate(560 566) scale(1)" stroke-linecap="butt"><path d="M-46 0 34-92" stroke-width="11"/><path d="M44 2-30-88" stroke-width="11"/><path d="M-58-34 60-52" stroke-width="10"/></g><g transform="translate(720 548) scale(0.62)" stroke-linecap="butt"><path d="M-46 0 34-92" stroke-width="11"/><path d="M44 2-30-88" stroke-width="11"/><path d="M-58-34 60-52" stroke-width="10"/></g><g transform="translate(1400 574) scale(1.15)" stroke-linecap="butt"><path d="M-46 0 34-92" stroke-width="11"/><path d="M44 2-30-88" stroke-width="11"/><path d="M-58-34 60-52" stroke-width="10"/></g><g transform="translate(1240 548) scale(0.55)" stroke-linecap="butt"><path d="M-46 0 34-92" stroke-width="11"/><path d="M44 2-30-88" stroke-width="11"/><path d="M-58-34 60-52" stroke-width="10"/></g><path d="M70 566l-6-84" stroke-width="8"/><path d="M392 574l7-84" stroke-width="8"/><path d="M730 566l-6-84" stroke-width="8"/><path d="M1010 574l7-84" stroke-width="8"/><path d="M1330 566l-6-84" stroke-width="8"/><path d="M1580 574l7-84" stroke-width="8"/><path d="M0 520.0L38 529.9L76 529.3L114 522.6L152 521.8L190 528.8L228 532.4L266 524.9L304 513.7L342 511.1L380 516.9L418 519.3L456 512.8L494 506.4L532 510.7L570 522.0L608 527.4L646 523.2L684 519.4L722 524.8L760 533.3L798 532.6L836 522.4L874 514.8L912 517.1L950 521.8L988 518.2L1026 508.5L1064 505.4L1102 513.4L1140 522.5L1178 522.3L1216 517.0L1254 518.6L1292 528.4L1330 534.9L1368 530.0L1406 520.5L1444 518.6L1482 523.8L1520 524.6L1558 515.6L1596 506.4L1634 507.8L1672 516.7" stroke-width="2.2"/><path d="M-6 513.0l12 14m0-14l-12 14M32 522.9l12 14m0-14l-12 14M70 522.3l12 14m0-14l-12 14M108 515.6l12 14m0-14l-12 14M146 514.8l12 14m0-14l-12 14M184 521.8l12 14m0-14l-12 14M222 525.4l12 14m0-14l-12 14M260 517.9l12 14m0-14l-12 14M298 506.7l12 14m0-14l-12 14M336 504.1l12 14m0-14l-12 14M374 509.9l12 14m0-14l-12 14M412 512.3l12 14m0-14l-12 14M450 505.8l12 14m0-14l-12 14M488 499.4l12 14m0-14l-12 14M526 503.7l12 14m0-14l-12 14M564 515.0l12 14m0-14l-12 14M602 520.4l12 14m0-14l-12 14M640 516.2l12 14m0-14l-12 14M678 512.4l12 14m0-14l-12 14M716 517.8l12 14m0-14l-12 14M754 526.3l12 14m0-14l-12 14M792 525.6l12 14m0-14l-12 14M830 515.4l12 14m0-14l-12 14M868 507.8l12 14m0-14l-12 14M906 510.1l12 14m0-14l-12 14M944 514.8l12 14m0-14l-12 14M982 511.2l12 14m0-14l-12 14M1020 501.5l12 14m0-14l-12 14M1058 498.4l12 14m0-14l-12 14M1096 506.4l12 14m0-14l-12 14M1134 515.5l12 14m0-14l-12 14M1172 515.3l12 14m0-14l-12 14M1210 510.0l12 14m0-14l-12 14M1248 511.6l12 14m0-14l-12 14M1286 521.4l12 14m0-14l-12 14M1324 527.9l12 14m0-14l-12 14M1362 523.0l12 14m0-14l-12 14M1400 513.5l12 14m0-14l-12 14M1438 511.6l12 14m0-14l-12 14M1476 516.8l12 14m0-14l-12 14M1514 517.6l12 14m0-14l-12 14M1552 508.6l12 14m0-14l-12 14M1590 499.4l12 14m0-14l-12 14M1628 500.8l12 14m0-14l-12 14M1666 509.7l12 14m0-14l-12 14" stroke-width="2"/></g>
+<path d="M0 566c260-14 420 10 700 2s540-14 900 2V640H0z" fill="#12181d"/>
+</svg></template>
+<main id="main" tabindex="-1"></main>
+<nav class="modes-phone" id="modes-phone" aria-label="Study modes" hidden></nav>
+<noscript><p class="wrap">Field Medic needs JavaScript to run.</p></noscript>
+<script src="app.js?v=d4bdef7c77"></script>
+<script type="module" src="sync.js?v=503575f953"></script>
+<script type="module" src="tutor.js?v=dce66f6ac8"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "firebase": {
+    "apiKey": "AIzaSyCiJXxsdagA-m27nP88YsOpwLEF2kBDgAA",
+    "authDomain": "field-medic-b913f.firebaseapp.com",
+    "projectId": "field-medic-b913f",
+    "appId": "1:884054742884:web:10a8263e6adca4e5584c71",
+    "messagingSenderId": "884054742884"
+  },
+  "recaptcha": "6LcqFk8uAAAAAM6s2xIM3TH83wuwHwxoehA0U4f8"
+}

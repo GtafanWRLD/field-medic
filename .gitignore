@@ -1,0 +1,9 @@
+node_modules/
+.firebase/
+*.log
+*.pdf
+*.pptx
+*.zip
+.env*
+.private-words
+.claude/
