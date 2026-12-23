@@ -129,7 +129,7 @@ kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; 
 .missions { display: grid; gap: 3px; list-style: none; } .missions li > * { display: flex; align-items: center; gap: 20px; min-height: 80px; padding: 12px 20px; background: var(--tile); text-decoration: none; transition: background .12s, color .12s; }
 .mno { width: 30px; flex: none; font: 400 25px/1 var(--head); font-variant-numeric: tabular-nums; } .mt { flex: 1; min-width: 0; } .mt b { display: block; font-size: 19px; font-weight: 600; line-height: 1.25; } .missions .ring { width: 50px; height: 50px; } .missions .ring b { font-size: 16px; }
 .missions .shut > * { min-height: 54px; padding-block: 8px; background: color-mix(in srgb, var(--tile) 45%, transparent); color: var(--dim); } .shut .mt b { font-size: 17px; font-weight: 500; }
-.papers { padding: 40px 0 0; } .papers h2 { margin-bottom: 16px; font-size: 23px; }
+.papers { padding: 0 0 40px; } .papers h2 { margin-bottom: 16px; font-size: 23px; }
 .paper-row, .drills button { display: flex; align-items: center; gap: 18px; width: 100%; min-height: 76px; padding: 14px 20px; background: var(--tile); border: 0; text-align: left; text-decoration: none; transition: background .12s, color .12s; } .papers a + a { margin-top: 3px; } .paper-row .ico { width: 30px; height: 30px; } .paper-best { color: var(--dim); white-space: nowrap; }
 
 /* lecture */

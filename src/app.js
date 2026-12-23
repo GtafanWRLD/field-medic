@@ -157,6 +157,7 @@ const drawings = {}, chosen = {}, before = {}; let seenMap = "", field = null;
 const drawing = s => drawings[s.id] || (drawings[s.id] = fetch(`maps/${s.id}.svg?v=${s.map.v}`).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).catch(e => { delete drawings[s.id]; throw e; }));
 const nextMode = c => { const last = store.get("last", null), l = last && last.c === c.id && MODES.find(m => m.id === last.m); return l && flagPct(c, l.id) < HELD ? l : MODES.find(m => flagPct(c, m.id) < HELD) || MODES[0]; };
 const allHeld = c => MODES.every(m => flagPct(c, m.id) >= HELD), verb = c => !chapterPct(c) ? "Start" : allHeld(c) ? "Review" : "Continue";
+const examState = p => { const r = store.get(`run:${p.id}`), b = store.get(`p:${p.id}`); return r && r.end && !r.done ? (r.end > Date.now() ? "Started" : "Time's up") : b !== undefined ? `Best ${b}%` : r ? "Not marked yet" : "Not tried"; };
 function homePage(s) {
   const last = store.get("last", null), lc = last && CH[last.c] && CH[last.c].count ? CH[last.c] : null;
   s = s || (lc ? SUBJ[lc.subject] : INDEX.subjects[0]); title(s.title);
@@ -172,10 +173,10 @@ function homePage(s) {
     <div class="dock"></div></section>
   <div class="wrap menu">
     <section class="days"><h2>This week</h2>${week()}${badge()}</section>
-    <section class="all"><h2 class="caps">${open.length === L.length ? `All ${plural(L.length, "lecture")}` : `${open.length} of ${plural(L.length, "lecture")} ready`}</h2><ol class="missions">${L.map(c => c.count
+    <section class="all">${s.papers.length ? `<div class="papers"><h2 class="caps">Timed exams</h2>${s.papers.map(p => `<a class="paper-row" href="#/p/${p.id}">${ico("exam")}<span class="mt"><b>${esc(p.title)}</b><small>${p.kind === "mock" ? "Mock exam" : "Past paper"}, ${p.minutes} minutes, ${p.marks} marks</small></span><span class="paper-best">${examState(p)}</span></a>`).join("")}</div>` : ""}
+    <h2 class="caps">${open.length === L.length ? `All ${plural(L.length, "lecture")}` : `${open.length} of ${plural(L.length, "lecture")} ready`}</h2><ol class="missions">${L.map(c => c.count
       ? `<li><a href="#/c/${c.id}/${nextMode(c).id}"><span class="mno">${c.n}</span><span class="mt"><b>${esc(c.title)}</b><small>${c.slides} slides</small></span>${parts(c)}${ring(chapterPct(c))}</a></li>`
-      : `<li class="shut"><div><span class="mno">${c.n}</span><span class="mt"><b>${esc(c.title)}</b></span><small>Not written yet</small></div></li>`).join("")}</ol>
-    ${s.papers.length ? `<div class="papers"><h2 class="caps">Timed exams</h2>${s.papers.map(p => `<a class="paper-row" href="#/p/${p.id}">${ico("exam")}<span class="mt"><b>${esc(p.title)}</b><small>${p.kind === "mock" ? "Mock exam" : "Past paper"}, ${p.minutes} minutes, ${p.marks} marks</small></span><span class="paper-best">${store.get(`p:${p.id}`) !== undefined ? `Best ${store.get(`p:${p.id}`)}%` : "Not tried"}</span></a>`).join("")}</div>` : ""}</section>
+      : `<li class="shut"><div><span class="mno">${c.n}</span><span class="mt"><b>${esc(c.title)}</b></span><small>Not written yet</small></div></li>`).join("")}</ol></section>
     <p class="save-note"><span class="acct-lede">${store.persistent() ? "Your progress saves in this browser." : "This browser blocks storage, so progress is lost when you close the page."}</span></p>
   </div>`;
   document.body.className = "home";
