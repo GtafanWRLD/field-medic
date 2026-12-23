@@ -48,7 +48,10 @@ for (const c of list("content")) {
 for (const p of list("papers")) {
   n.papers++;
   if (!["mock", "past"].includes(p.kind)) say(p.id, "kind must be mock or past");
-  p.sections.forEach(s => s.items.forEach(x => s.type === "mcq" ? mcq(p.id, x, 999) : written(p.id, x, 999)));
+  const sub = subjects.find(s => s.id === p.subject); if (!sub) { say(p.id, "unknown subject " + p.subject); continue; }
+  // "12 in lecture 3" points into one lecture, otherwise the paper covers the single lecture named in "from"
+  const last = x => { const n = (/ in lecture (\d+)$/.exec(x.s) || /(\d+)(?= slides|$)/.exec(p.from) || [])[1], c = sub.chapters[n - 1]; if (!c) say(p.id, "which lecture is slide " + x.s + "?"); return c ? c.slides : 0; };
+  p.sections.forEach(s => s.items.forEach(x => (s.type === "mcq" ? mcq : written)(p.id, { ...x, s: String(x.s).replace(/ in lecture \d+$/, "") }, last(x))));
 }
 
 /* nothing personal, no secret keys, no lecture files */
