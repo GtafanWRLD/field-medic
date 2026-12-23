@@ -89,8 +89,12 @@ const HELD = 80; // a flag counts as captured from 80%
 const chapterPct = c => c.count ? Math.round(MODES.reduce((a, m) => a + flagPct(c, m.id), 0) / MODES.length) : 0;
 const subjectPct = s => { const r = s.chapters.filter(c => c.count); return r.length ? Math.round(r.reduce((a, c) => a + chapterPct(c), 0) / r.length) : 0; };
 const flagState = p => p >= HELD ? "held" : p > 0 ? "part" : "none";
+// a point on the map: grey when empty, filling with blue as you score, all blue when held
 const flag = (m, p, big) => `<span class="flag ${flagState(p)}${big ? " big" : ""}" style="--p:${p}%"><i></i><b>${m.f}</b></span>`;
 const flags = c => `<span class="flags" aria-hidden="true">${MODES.map(m => flag(m, flagPct(c, m.id))).join("")}</span>`;
+const ring = p => `<span class="ring" style="--p:${p}%"><b>${p}<i>%</i></b></span>`;
+// two bars that meet in the middle, blue for right and red for wrong, like the score at the top of a match
+const tally = (good, bad, of, mid) => `<div class="tally"><span class="t-n">${good}<small> right</small></span><span class="t-bar" aria-hidden="true"><i style="width:${pct(good, of)}%"></i></span><b>${mid}</b><span class="t-bar bad" aria-hidden="true"><i style="width:${pct(bad, of)}%"></i></span><span class="t-n">${bad}<small> wrong</small></span></div>`;
 const heldCount = c => MODES.filter(m => flagPct(c, m.id) >= HELD).length;
 
 /* ---------- pages ---------- */
@@ -120,38 +124,44 @@ function week() {
   for (let i = 6; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i), on = days.includes(dayKey(d)); out.push(`<li class="${on ? "on" : ""}${i === 0 ? " today" : ""}"><i></i><span>${d.toLocaleDateString("en", { weekday: "short" })}</span><em class="sr">${on ? "studied" : "not studied"}</em></li>`); }
   return `<ul class="week" aria-label="Days you studied this week">${out.join("")}</ul>`;
 }
+let arrived = false; // the map settles into place once, not every time the page is drawn again
 function homePage() {
   title("");
-  const last = store.get("last", null), lc = last && CH[last.c] && CH[last.c].count ? CH[last.c] : null, first = INDEX.subjects.flatMap(s => s.chapters).find(c => c.count);
-  const go = lc ? `<a class="btn primary big" href="#/c/${lc.id}/${last.m}">Continue: ${esc(lc.title)}</a>` : first ? `<a class="btn primary big" href="#/c/${first.id}/notes">Start with ${esc(first.title.toLowerCase())}</a>` : "";
-  main.innerHTML = `<section class="hero">${$("#hero-art").innerHTML}<div class="hero-in wrap"><h1>Field<br>Medic</h1><p>Every lecture has six flags to capture. Score 80% or more to hold one.</p>${go}</div></section>
+  const last = store.get("last", null), lc = last && CH[last.c] && CH[last.c].count ? CH[last.c] : null, c = lc || INDEX.subjects.flatMap(s => s.chapters).find(x => x.count);
+  const mode = MODES.find(m => lc && m.id === last.m) || MODES[0];
+  main.innerHTML = `<section class="hero hud${arrived ? "" : " arrive"}"><div class="map">${$("#hero-art").innerHTML}</div><div class="hero-in wrap">
+    <header class="hero-top"><h1>Field Medic</h1><p>Every lecture has six flags to capture. Score 80% or more to hold one.</p></header>
+    ${c ? `<nav class="pins" aria-label="Study modes for ${esc(c.title)}"><svg class="path p-wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M9 58 27 34 44 64 60 30 77 60 92 28"/></svg><svg class="path p-slim" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M17 20 50 34 83 18 83 66 50 80 17 66"/></svg>
+      ${MODES.map(m => { const p = flagPct(c, m.id); return `<a class="pin" href="#/c/${c.id}/${m.id}">${flag(m, p, true)}<span class="pin-t">${m.t}<small>${p}%</small></span></a>`; }).join("")}</nav>
+    <div class="dock"><div class="dock-t"><small>${lc ? "Last opened" : "Start here"}, ${heldCount(c)} of 6 flags held</small><h2>${esc(c.title)}</h2></div><a class="btn primary big" href="#/c/${c.id}/${mode.id}">${lc ? `Continue: ${mode.t}` : "Start with the notes"}</a></div>` : ""}
+  </div></section>
   <div class="wrap">
     <section class="fronts" aria-label="Subjects">${INDEX.subjects.map(s => {
       const ready = s.chapters.filter(c => c.count).length;
-      return `<a class="front" href="#/s/${s.id}"><div class="front-head"><h2>${esc(s.title)}</h2><span class="front-pct">${subjectPct(s)}%</span></div><p>${esc(s.blurb)}</p>
+      return `<a class="front" href="#/s/${s.id}"><div class="front-head"><svg class="front-art" viewBox="0 0 120 56" aria-hidden="true"><use href="#s-${s.id}"/></svg>${ring(subjectPct(s))}</div><h2>${esc(s.title)}</h2><p>${esc(s.blurb)}</p>
       <div class="ground" aria-hidden="true">${s.chapters.map(c => `<i class="${c.count ? "" : "shut"}" style="--p:${chapterPct(c)}%"></i>`).join("")}</div>
       <small>${ready === s.chapters.length ? plural(ready, "lecture") : `${ready} of ${plural(s.chapters.length, "lecture")} ready`}${s.papers.length ? `, ${plural(s.papers.length, "timed exam")}` : ""}</small></a>`;
     }).join("")}</section>
     <section class="days"><h2>This week</h2>${week()}</section>
     <p class="save-note"><span class="acct-lede">${store.persistent() ? "Your progress saves in this browser." : "This browser blocks storage, so progress is lost when you close the page."}</span></p>
   </div>`;
-  document.body.className = "home";
+  document.body.className = "home"; arrived = true;
 }
 
 function subjectPage(s) {
   title(s.title);
-  main.innerHTML = `<div class="wrap subject"><header class="page-head"><h1>${esc(s.title)}</h1><p>${esc(s.blurb)}</p></header>
+  main.innerHTML = `<div class="wrap subject"><header class="page-head"><a class="back" href="#/">${ico("back")}Home</a><div class="head-row"><div><h1 class="caps">${esc(s.title)}</h1><p>${esc(s.blurb)}</p></div>${ring(subjectPct(s))}</div></header>
   <ol class="missions">${s.chapters.map(c => c.count
-    ? `<li><a href="#/c/${c.id}/notes"><span class="mno">${String(c.n).padStart(2, "0")}</span><span class="mt"><b>${esc(c.title)}</b><small>${c.slides} slides, ${heldCount(c)} of 6 flags held</small></span>${flags(c)}</a></li>`
-    : `<li class="shut"><div><span class="mno">${String(c.n).padStart(2, "0")}</span><span class="mt"><b>${esc(c.title)}</b><small>Not written yet</small></span></div></li>`).join("")}</ol>
-  <section class="papers"><h2>Timed exams</h2>${s.papers.length ? s.papers.map(p => `<a class="paper-row" href="#/p/${p.id}">${ico("clock")}<span class="mt"><b>${esc(p.title)}</b><small>${p.kind === "mock" ? "Mock exam" : "Past paper"}, ${p.minutes} minutes, ${p.marks} marks</small></span><span class="paper-best">${store.get(`p:${p.id}`) !== undefined ? `Best ${store.get(`p:${p.id}`)}%` : "Not tried"}</span></a>`).join("") : `<p class="dim">None yet.</p>`}</section></div>`;
+    ? `<li><a href="#/c/${c.id}/notes"><span class="mno">${c.n}</span><span class="mt"><b>${esc(c.title)}</b><small>${c.slides} slides, ${heldCount(c)} of 6 flags held</small></span>${flags(c)}${ring(chapterPct(c))}</a></li>`
+    : `<li class="shut"><div><span class="mno">${c.n}</span><span class="mt"><b>${esc(c.title)}</b></span><small>Not written yet</small></div></li>`).join("")}</ol>
+  <section class="papers"><h2 class="caps">Timed exams</h2>${s.papers.length ? s.papers.map(p => `<a class="paper-row" href="#/p/${p.id}">${ico("clock")}<span class="mt"><b>${esc(p.title)}</b><small>${p.kind === "mock" ? "Mock exam" : "Past paper"}, ${p.minutes} minutes, ${p.marks} marks</small></span><span class="paper-best">${store.get(`p:${p.id}`) !== undefined ? `Best ${store.get(`p:${p.id}`)}%` : "Not tried"}</span></a>`).join("") : `<p class="dim">None yet.</p>`}</section></div>`;
 }
 
 /* ---------- a lecture ---------- */
 async function chapterPage(meta, mode, my) {
   const m = MODES.find(x => x.id === mode); title(`${m.t}: ${meta.title}`);
-  main.innerHTML = `<div class="wrap chapter"><header class="ch-head"><a class="back" href="#/s/${meta.subject}">${ico("back")}${esc(SUBJ[meta.subject].title)}</a><h1>${esc(meta.title)}</h1></header>
-    <nav class="objectives" aria-label="Study modes"></nav><section class="stage" aria-live="off"><p class="dim">Loading…</p></section></div>`;
+  main.innerHTML = `<div class="wrap chapter"><header class="ch-head"><a class="back" href="#/s/${meta.subject}">${ico("back")}${esc(SUBJ[meta.subject].title)}</a><div class="head-row"><h1>${esc(meta.title)}</h1><span class="ch-sum"></span></div></header>
+    <nav class="objectives" aria-label="Study modes"></nav><section class="stage" aria-live="off"><p class="loading">Loading…</p></section></div>`;
   paintModes(meta, mode); document.body.className = "in-chapter";
   store.set("last", { c: meta.id, m: mode });
   let c; try { c = await load(meta); } catch (e) {
@@ -162,8 +172,12 @@ async function chapterPage(meta, mode, my) {
   if (my !== seq) return;
   ({ notes: notesMode, cards: cardsMode, quiz: quizMode, drills: drillsMode, match: matchMode, written: writtenMode })[mode]($(".stage"), c, meta);
 }
+const wasHeld = {}; // so a flag can flash once, at the moment it is captured
 function paintModes(meta, mode) {
-  const row = (m, short) => { const p = flagPct(meta, m.id); return `<a href="#/c/${meta.id}/${m.id}"${m.id === mode ? ' aria-current="page"' : ""}>${flag(m, p, !short)}<span class="ot">${short ? m.s || m.t : m.t}<small>${p}%</small></span></a>`; };
+  const held = MODES.filter(m => flagPct(meta, m.id) >= HELD).map(m => m.id), before = wasHeld[meta.id] || held; wasHeld[meta.id] = held;
+  const just = id => held.includes(id) && !before.includes(id) ? ' class="just"' : "", all = $(".ch-sum");
+  if (all) all.innerHTML = `<span>${held.length} of 6 flags held</span>${ring(chapterPct(meta))}`;
+  const row = (m, short) => { const p = flagPct(meta, m.id); return `<a href="#/c/${meta.id}/${m.id}"${just(m.id)}${m.id === mode ? ' aria-current="page"' : ""}>${flag(m, p, !short)}<span class="ot">${short ? m.s || m.t : m.t}<small>${p}%</small></span></a>`; };
   const nav = $(".objectives"); if (nav) nav.innerHTML = MODES.map(m => row(m)).join("");
   const ph = $("#modes-phone"); ph.innerHTML = MODES.map(m => row(m, true)).join(""); ph.hidden = false;
 }
@@ -192,7 +206,7 @@ function cardsMode(el, c, meta) {
     } else {
       const card = c.cards[deck[at]];
       el.innerHTML = bar + `<button class="fcard${open ? " open" : ""}" type="button" aria-expanded="${open}"><span class="fc-n">${at + 1} / ${deck.length}</span><span class="fc-q">${esc(card[0])}</span>${open ? `<span class="fc-a">${esc(card[1])}</span>${ref(card[2])}` : `<span class="fc-hint">Tap to see the answer</span>`}</button>
-      <div class="row two-up">${open ? `<button class="btn" type="button" data-g="l">Still learning</button><button class="btn primary" type="button" data-g="k">I know it</button>` : `<button class="btn wide" type="button" data-flip>Show answer</button>`}</div><p class="hint keys">Keyboard: space shows the answer, 1 is still learning, 2 is known.</p>`;
+      <div class="row two-up">${open ? `<button class="btn" type="button" data-g="l">Still learning</button><button class="btn primary" type="button" data-g="k">I know it</button>` : `<button class="btn primary wide" type="button" data-flip>Show answer</button>`}</div><p class="hint keys"><kbd>Space</kbd> show the answer <kbd>1</kbd> still learning <kbd>2</kbd> I know it</p>`;
       $(".fcard").onclick = flip; if ($("[data-flip]")) $("[data-flip]").onclick = flip; $$("[data-g]", el).forEach(b => b.onclick = () => grade(b.dataset.g));
     }
     $$("[data-o]", el).forEach(b => b.onclick = () => start(b.dataset.o === "1"));
@@ -222,9 +236,9 @@ function quizMode(el, c, meta) {
   const run = (list, full) => {
     let at = 0, right = 0; const missed = [];
     const step = () => {
-      if (at < list.length) return askMcq(el, list[at], ok => { ok ? right++ : missed.push(list[at]); at++; step(); }, `<div class="tools"><span>Question ${at + 1} of ${list.length}</span><span>${right} right</span></div><div class="meter"><i style="width:${pct(at, list.length)}%"></i></div>`);
+      if (at < list.length) return askMcq(el, list[at], ok => { ok ? right++ : missed.push(list[at]); at++; step(); }, tally(right, missed.length, list.length, `<span class="t-of">Question </span>${at + 1} of ${list.length}`));
       keys = null; const p = pct(right, list.length); if (full) { store.best(`q:${c.id}`, p); repaint(meta); }
-      el.innerHTML = `<div class="panel done"><h2>${right} of ${list.length} right</h2><p>${full ? `Best score: ${store.get(`q:${c.id}`, 0)}%.` : "Practice round: your best score only changes in a full quiz."}</p>
+      el.innerHTML = `<div class="panel done"><h2>${right} of ${list.length} right</h2>${tally(right, missed.length, list.length, p + "%")}<p>${full ? `Best score: ${store.get(`q:${c.id}`, 0)}%.` : "Practice round: your best score only changes in a full quiz."}</p>
         ${missed.length ? `<h3>Go over these</h3><ul class="review">${missed.map(x => `<li><b>${esc(x.q)}</b><span>${esc(x.o[0])}. ${esc(x.why)} ${ref(x.s)}</span></li>`).join("")}</ul>` : ""}
         <div class="row">${missed.length ? `<button class="btn primary" type="button" id="miss">Retry the ${plural(missed.length, "miss").replace("misss", "misses")}</button>` : ""}<button class="btn" type="button" id="all">Full quiz again</button></div></div>`;
       if ($("#miss")) $("#miss").onclick = () => run(shuffle(missed), false); $("#all").onclick = () => run(shuffle(c.quiz), true);
@@ -251,7 +265,7 @@ function drillsMode(el, c, meta) {
   };
   const finish = (i, got, of, misses) => {
     const p = pct(got, of); store.best(`d:${c.id}:${i}`, p); studied(); repaint(meta);
-    el.innerHTML = `<div class="panel done"><h2>${got} of ${of} right</h2>${misses.length ? `<ul class="review">${misses.map(m => `<li><b>${esc(m[0])}</b><span>${esc(m[1])}</span></li>`).join("")}</ul>` : ""}<div class="row"><button class="btn primary" type="button" id="re">Try again</button><button class="btn" type="button" id="li">All drills</button></div></div>`;
+    el.innerHTML = `<div class="panel done"><h2>${got} of ${of} right</h2>${tally(got, of - got, of, p + "%")}${misses.length ? `<ul class="review">${misses.map(m => `<li><b>${esc(m[0])}</b><span>${esc(m[1])}</span></li>`).join("")}</ul>` : ""}<div class="row"><button class="btn primary" type="button" id="re">Try again</button><button class="btn" type="button" id="li">All drills</button></div></div>`;
     $("#re").onclick = () => play(i); $("#li").onclick = list; $("#re").focus({ preventScroll: true });
   };
   function play(i) {
@@ -269,7 +283,7 @@ function drillsMode(el, c, meta) {
       const step = () => {
         if (at >= items.length) return finish(i, got, items.length, misses);
         const it = items[at], isType = d.type === "type";
-        el.innerHTML = `${head}<div class="meter"><i style="width:${pct(at, items.length)}%"></i></div><div class="panel q"><h3 class="qt">${esc(it[0])}</h3>${isType
+        el.innerHTML = `${head}${tally(got, misses.length, items.length, `${at + 1} of ${items.length}`)}<div class="panel q"><h3 class="qt">${esc(it[0])}</h3>${isType
           ? `<form class="type-row"><input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer"><button class="btn primary" type="submit">Check</button></form>`
           : `<div class="opts sort">${d.options.map((o, j) => `<button class="opt" type="button" data-o="${j}"><b>${j + 1}</b><span>${esc(o)}</span></button>`).join("")}</div>`}<div class="fb" aria-live="polite"></div></div>`;
         const right = isType ? it[1][0] : it[1]; let done = false;
@@ -348,7 +362,7 @@ function writtenMode(el, c, meta) {
 /* ---------- timed exams ---------- */
 async function paperPage(meta, my) {
   title(meta.title); const K = `run:${meta.id}`;
-  main.innerHTML = `<div class="wrap paper"><a class="back" href="#/s/${meta.subject}">${ico("back")}${esc(SUBJ[meta.subject].title)}</a><div class="stage"><p class="dim">Loading…</p></div></div>`;
+  main.innerHTML = `<div class="wrap paper"><a class="back" href="#/s/${meta.subject}">${ico("back")}${esc(SUBJ[meta.subject].title)}</a><div class="stage"><p class="loading">Loading…</p></div></div>`;
   const el = $(".stage"); let p;
   try { p = await load(meta); } catch (e) { if (my === seq) el.innerHTML = `<p class="note-box">${navigator.onLine ? "This exam didn't load. Reload the page." : "You're offline and this exam isn't saved on this device yet."}</p>`; return; }
   if (my !== seq) return;
@@ -365,7 +379,7 @@ async function paperPage(meta, my) {
   };
   const sit = () => {
     const run = store.get(K); window.scrollTo(0, 0); let boxes = [];
-    el.innerHTML = `<div class="clock" role="timer"><span>${ico("clock")}<b id="time"></b></span><button class="btn sm" type="button" id="hand">Hand in</button></div><h1 class="ph">${esc(p.title)}</h1>`;
+    el.innerHTML = `<div class="clock hud" role="timer"><span>${ico("clock")}<b id="time"></b></span><button class="btn sm" type="button" id="hand">Hand in</button></div><h1 class="ph">${esc(p.title)}</h1>`;
     p.sections.forEach((s, si) => {
       const sec = document.createElement("section"); sec.innerHTML = `<h2 class="sec">${esc(s.title)}</h2>`; el.append(sec);
       s.items.forEach((x, i) => {
@@ -409,7 +423,7 @@ async function paperPage(meta, my) {
 /* ---------- day and night colours ---------- */
 function paintTheme() {
   const t = document.documentElement.dataset.theme, b = $("#theme"); b.setAttribute("aria-label", t === "night" ? "Switch to day colours" : "Switch to night colours");
-  b.innerHTML = ico(t === "night" ? "sun" : "moon"); $("meta[name=theme-color]").content = t === "night" ? "#12181d" : "#dfe3dc";
+  b.innerHTML = ico(t === "night" ? "sun" : "moon"); $("meta[name=theme-color]").content = "#0a0e15";
 }
 $("#theme").onclick = () => { const t = document.documentElement.dataset.theme === "night" ? "day" : "night"; document.documentElement.dataset.theme = t; try { localStorage.setItem(PREFIX + ":theme", t); } catch (e) {} paintTheme(); };
 paintTheme();
