@@ -109,7 +109,7 @@ function start() {
   function enhance(el) {
     if (el.dataset.tutor) return; el.dataset.tutor = "1";
     const x = el._item, bar = $(".wr-tools", el), t = $("textarea", el), sitting = el.classList.contains("sitting"), handedIn = t.readOnly;
-    bar.innerHTML = `${handedIn ? "" : `<button type="button" class="btn sm mic">${ico("mic")}<span>Speak</span></button>`}${sitting ? "" : `<button type="button" class="btn sm check">${ico("scan")}<span>Mark my answer</span></button>`}<button type="button" class="btn sm again" hidden>Send recording again</button><p class="wr-note" role="status"></p>`;
+    bar.innerHTML = `${handedIn ? "" : `<button type="button" class="btn sm mic">${ico("mic")}<span>Speak</span></button>`}${sitting ? "" : `<button type="button" class="btn sm check">${ico("scan")}<span>Mark with AI</span></button>`}<button type="button" class="btn sm again" hidden>Send recording again</button><p class="wr-note" role="status"></p>`;
     if ($(".mic", bar)) $(".mic", bar).onclick = () => toggleRec(el);
     if ($(".check", bar)) $(".check", bar).onclick = () => check(el);
     $(".again", bar).onclick = () => { if (!jobs.has(x) && kept.has(x)) transcribe(el, kept.get(x)); };

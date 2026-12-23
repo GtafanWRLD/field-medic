@@ -392,22 +392,25 @@ function writtenBox(x, { draft, onMark, hideModel, n }) { // draft: storage key,
   el.innerHTML = `<h2 class="qt"><span class="qn">${n}</span>${esc(x.q)}</h2><p class="marks">${plural(x.m, "mark")}${x.s && !hideModel ? `, ${ref(x.s).replace(">S", ">s")}` : ""}</p>
     <label class="sr" for="${id}">Your answer</label><textarea id="${id}" rows="6" placeholder="Write your answer"></textarea>
     <div class="wr-tools"></div><div class="wr-out" aria-live="polite"></div>
-    <details class="model"${hideModel ? " hidden" : ""}><summary>Model answer and self-marking</summary><p class="dim">${x.pick ? `Any ${x.pick} of these. ` : ""}Tick each point your answer really has.</p>
-    <ul>${x.p.map((p, i) => `<li><label><input type="checkbox" data-p="${i}"><span>${esc(p[0])}</span><em>${p[1]}</em></label></li>`).join("")}</ul><button class="btn sm" type="button" data-self>Save my mark</button></details>`;
+    <details class="model"${hideModel ? " hidden" : ""}><summary>See the model answer and mark it yourself</summary><p class="dim">${x.pick ? `Any ${x.pick} of these. ` : ""}Tick each point your answer really has.</p>
+    <ul>${x.p.map((p, i) => `<li><label><input type="checkbox" data-p="${i}"><span>${esc(p[0])}</span><em>${p[1]}</em></label></li>`).join("")}</ul><button class="btn sm" type="button" data-self></button></details>`;
   const ta = $("textarea", el); ta.value = store.get(draft, "");
   let t = null; const keep = () => { clearTimeout(t); t = null; if (ta.value !== store.get(draft, "")) store.set(draft, ta.value); };
   ta.addEventListener("input", () => { clearTimeout(t); t = setTimeout(keep, 600); }); ta.addEventListener("blur", keep);
-  $("[data-self]", el).onclick = () => { const got = Math.min(x.m, $$("[data-p]", el).reduce((a, b) => a + (b.checked ? x.p[b.dataset.p][1] : 0), 0)); studied(); onMark(got); toast(`Saved: ${num(got)} of ${x.m}.`); };
+  const ticked = () => Math.min(x.m, $$("[data-p]", el).reduce((a, b) => a + (b.checked ? x.p[b.dataset.p][1] : 0), 0));
+  const label = () => { $("[data-self]", el).textContent = `Save my mark: ${num(ticked())} of ${x.m}`; }; label(); $(".model", el).addEventListener("change", label);
+  $("[data-self]", el).onclick = () => { const got = ticked(); studied(); onMark(got); toast(`Saved: ${num(got)} of ${x.m}.`); };
   el._item = x; el._mark = got => { studied(); onMark(got); }; el._keep = keep;
   return el;
 }
 function writtenMode(el, c, meta) {
-  el.innerHTML = `<p class="lead">Write like it's the real exam, then check it.</p>`;
+  el.innerHTML = `<p class="lead">Write your answer first, then mark it.</p>`;
   const boxes = c.exam.map((x, i) => {
     const b = writtenBox(x, { draft: `a:${c.id}:${i}`, n: i + 1, onMark: got => { store.best(`e:${c.id}:${i}`, pct(got, x.m)); best(); repaint(meta); } });
     const best = () => { let s = $(".best", b); if (!s) { s = document.createElement("span"); s.className = "best"; $(".marks", b).append(" ", s); } const v = store.get(`e:${c.id}:${i}`); s.textContent = v === undefined ? "" : `Best ${v}%`; };
     best(); el.append(b); return b;
   });
+  el.insertAdjacentHTML("beforeend", `<div class="after"><div class="row">${nextBtn(meta, "written")}</div></div>`);
   leave = () => boxes.forEach(b => b._keep());
 }
 
