@@ -167,7 +167,7 @@ function homePage(s) {
   main.innerHTML = `<section class="hero hud m-${s.id}">
     <div class="field"><div class="world" aria-hidden="true"></div><canvas aria-hidden="true"></canvas>
       <div class="points" role="group" aria-label="Lectures on the map">${L.map(c => `<button type="button" class="pt" style="--p:${was(c)}%"><span class="pt-n">${c.n}</span><span class="pt-t">${esc(c.short || c.title)}</span></button>`).join("")}</div><div class="veil"></div></div>
-    <header class="hq"><div class="hq-l"><h1>${esc(s.title)}</h1><p>Pick a lecture. Reach ${HELD}% to hold it.</p></div>
+    <header class="hq"><div class="hq-l"><h1>${esc(s.title)}</h1><p>Pick a lecture. At ${HELD}% it turns blue: held.</p></div>
       <nav class="sectors" aria-label="Subjects">${INDEX.subjects.map((x, i) => { const p = subjectPct(x), n = lecturesHeld(x); return `<a href="#/s/${x.id}"${x === s ? ' aria-current="page"' : ""}><span class="banner ${flagState(p)}" style="--p:${p}%"><b>${"ABC"[i]}</b></span><span class="sec-t"><b>${esc(x.title)}</b><small>${n} of ${x.chapters.length} held</small></span></a>`; }).join("")}</nav></header>
     <div class="dock"></div></section>
   <div class="wrap menu">
