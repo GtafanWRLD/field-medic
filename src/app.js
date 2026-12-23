@@ -217,11 +217,15 @@ const repaint = meta => { const h = location.hash.split("/"); if (h[2] === meta.
 
 /* A: notes */
 function notesMode(el, c, meta) {
-  el.innerHTML = `<div class="sheet">${c.notes.map((n, i) => `<article class="note" id="n${i}"><header><h2>${esc(n.h)}</h2>${ref(n.s)}</header>${n.fig || ""}<div class="prose">${n.b}</div>
+  const read = i => !!store.get(`n:${c.id}:${i}`), open = () => c.notes.map((_, i) => i).filter(i => !read(i)), from = open()[0];
+  el.innerHTML = `${from ? `<div class="tools"><button class="btn sm" type="button" id="carry"><span>Carry on at: ${esc(c.notes[from].h)}</span></button></div>` : ""}<div class="sheet">${c.notes.map((n, i) => `<article class="note" id="n${i}"><header><h2>${esc(n.h)}</h2>${ref(n.s)}</header>${n.fig || ""}<div class="prose">${n.b}</div>
     <button class="read-btn" type="button" data-i="${i}" aria-pressed="${!!store.get(`n:${c.id}:${i}`)}"></button></article>`).join("")}</div>
-    <p class="after"><a class="btn primary" href="#/c/${c.id}/cards">Next: flashcards</a></p>`;
+    <div class="after"><p id="left"></p><div class="row"><button class="btn" type="button" id="all-read">Mark everything as read</button>${nextBtn(meta, "notes", true)}</div></div>`;
+  if (from) $("#carry").onclick = () => { const h = $(`#n${from} h2`); h.tabIndex = -1; h.focus({ preventScroll: true }); $("#n" + from).scrollIntoView(); };
+  const count = () => { const n = open().length; $("#left").textContent = n ? `You marked ${c.notes.length - n} of ${c.notes.length} parts as read.` : "You read all of this lecture."; $("#all-read").hidden = !n; }; count();
+  $("#all-read").onclick = () => { open().forEach(i => store.best(`n:${c.id}:${i}`, true)); studied(); $$(".read-btn", el).forEach(paint); count(); repaint(meta); $(".after .primary").focus({ preventScroll: true }); };
   const paint = b => { const on = !!store.get(`n:${c.id}:${b.dataset.i}`); b.setAttribute("aria-pressed", on); b.innerHTML = on ? `${ico("check")}Read` : "Mark as read"; };
-  $$(".read-btn", el).forEach(b => { paint(b); b.onclick = () => { if (store.get(`n:${c.id}:${b.dataset.i}`)) return; store.best(`n:${c.id}:${b.dataset.i}`, true); studied(); paint(b); repaint(meta); }; });
+  $$(".read-btn", el).forEach(b => { paint(b); b.onclick = () => { if (store.get(`n:${c.id}:${b.dataset.i}`)) return; store.best(`n:${c.id}:${b.dataset.i}`, true); studied(); paint(b); count(); repaint(meta); }; });
 }
 
 /* B: flashcards */
