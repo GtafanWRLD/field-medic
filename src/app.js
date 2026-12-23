@@ -377,7 +377,7 @@ function drillsMode(el, c, meta) {
 
 /* E: matching */
 function matchMode(el, c, meta) {
-  const sets = c.match.length / 6, TASK = "Tap one on the left, then its match on the right.";
+  const sets = c.match.length / 6, TASK = "Tap one on the left, then its match.";
   const play = s => {
     const pairs = c.match.slice(s * 6, s * 6 + 6), L = shuffle(pairs.map((_, i) => i)), R = shuffle(pairs.map((_, i) => i)); let sel = null, left = 6, slips = 0;
     el.innerHTML = `<div class="tools"><span class="seg" role="group" aria-label="Set">${Array.from({ length: sets }, (_, i) => `<button type="button" data-s="${i}" aria-pressed="${i === s}">Set ${i + 1}${store.get(`m:${c.id}:${i}`) ? " ✓" : ""}</button>`).join("")}</span></div><p class="ask-now" aria-live="polite">${TASK}</p>
@@ -386,7 +386,7 @@ function matchMode(el, c, meta) {
     const fb = $(".fb", el), say = $(".ask-now", el);
     const tryPair = (l, r) => {
       if (l.dataset.l === r.dataset.r) {
-        [l, r].forEach(b => { b.disabled = true; b.classList.remove("sel"); b.classList.add("ok"); }); left--; say.textContent = left ? `Yes. ${plural(left, "pair")} left.` : "All six matched.";
+        [l, r].forEach(b => { b.disabled = true; b.classList.remove("sel", "shake"); b.classList.add("ok"); }); left--; say.textContent = left ? `Yes. ${plural(left, "pair")} left.` : "All six matched.";
         if (!left) { store.best(`m:${c.id}:${s}`, true); studied(); repaint(meta); $(`[data-s="${s}"]`, el).textContent = `Set ${s + 1} ✓`; fb.innerHTML = `<p class="yes"><b>Set done</b> with ${slips ? plural(slips, "mistake") : "no mistakes"}.</p><div class="row">${s + 1 < sets ? `<button class="btn primary" type="button" id="ns">Next set</button>` : ""}<button class="btn" type="button" id="rs">Play this set again</button>${nextBtn(meta, "match", s + 1 >= sets)}</div>`; if ($("#ns")) $("#ns").onclick = () => play(s + 1); $("#rs").onclick = () => play(s); reveal(fb); }
       } else { slips++; [l, r].forEach(b => { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); }); say.innerHTML = `<span class="no">Not a pair.</span> Try again.`; l.classList.remove("sel"); r.classList.remove("sel"); }
       sel = null;
@@ -442,7 +442,7 @@ async function paperPage(meta, my) {
   const intro = () => {
     const best = store.get(`p:${p.id}`);
     el.innerHTML = `<header class="page-head"><h1>${esc(p.title)}</h1><p>${p.kind === "mock" ? "This is a mock exam, not a real past paper. " : ""}${esc(p.from)}.</p></header>
-    <dl class="facts"><div><dt>Time</dt><dd>${p.minutes} min</dd></div><div><dt>Marks</dt><dd>${meta.marks}</dd></div><div><dt>Best</dt><dd>${best === undefined ? "None yet" : best + "%"}</dd></div></dl>
+    <dl class="facts"><div><dt>Time</dt><dd>${p.minutes} min</dd></div><div><dt>Marks</dt><dd>${meta.marks}</dd></div><div><dt>Best</dt><dd>${best === undefined ? "None" : best + "%"}</dd></div></dl>
     <p class="dim">The timer keeps running if you leave the page. Your answers save as you go.</p><button class="btn primary big" type="button" id="go">Start the exam</button>`;
     $("#go").onclick = () => {
       p.sections.forEach((s, si) => s.items.forEach((_, i) => { if (s.type === "written") store.set(`a:${p.id}:${si}.${i}`, undefined); }));
@@ -467,14 +467,14 @@ async function paperPage(meta, my) {
     const end = document.createElement("p"); end.innerHTML = `<button class="btn primary big" type="button">Hand in</button>`; el.append(end);
     let box = null;
     const hand = late => { if (box) box.close(); boxes.forEach(b => b._keep()); clearInterval(tick); run.done = true; store.set(K, run); if (late) toast("Time's up. Your answers were handed in."); results(run); };
-    const sure = () => { const n = all - answered(); box = ask("Hand in now?", `${n ? `${plural(n, "question")} ${n === 1 ? "has" : "have"} no answer yet. ` : ""}You can't change your answers after this.`, "Keep working", "Hand in", () => hand(false)); };
+    const sure = () => { const n = all - answered(); box = ask("Hand in now?", `${n ? `${plural(n, "question")} ${n === 1 ? "has" : "have"} no answer yet. ` : ""}You can't change your answers after this.`, "Go back", "Hand in", () => hand(false)); };
     $("#hand").onclick = sure; $("button", end).onclick = sure;
     const show = () => { const s = Math.max(0, Math.round((run.end - Date.now()) / 1000)), t = $("#time"); if (!t) return clearInterval(tick); t.textContent = clock(s); t.parentElement.classList.toggle("low", s < 300); if (!s) hand(true); };
     clearInterval(tick); tick = setInterval(show, 500); show(); leave = () => { if (box) box.close(); clearInterval(tick); boxes.forEach(b => b._keep()); };
   };
   const results = run => {
     window.scrollTo(0, 0); run.marks = run.marks || {}; const boxes = [];
-    el.innerHTML = `<header class="page-head"><h1>${esc(p.title)}</h1><p class="total" aria-live="polite"></p><button class="btn primary" type="button" id="to-mark">Mark the next one</button></header>`;
+    el.innerHTML = `<header class="page-head"><h1>${esc(p.title)}</h1><p class="total" aria-live="polite"></p><button class="btn primary" type="button" id="to-mark">Mark written answers</button></header>`;
     const unmarked = () => boxes.find(b => run.marks[b.dataset.id] === undefined);
     $("#to-mark").onclick = () => { const b = unmarked(), h = $("h2", b); h.tabIndex = -1; h.focus({ preventScroll: true }); b.scrollIntoView(); };
     const total = () => {
@@ -487,10 +487,10 @@ async function paperPage(meta, my) {
       s.items.forEach((x, i) => {
         const id = `${si}.${i}`;
         if (s.type === "mcq") { const ok = run.pick[id] === 0, d = document.createElement("div"); d.className = "panel q"; d.innerHTML = `<h3 class="qt"><span class="qn">${i + 1}</span>${esc(x.q)}</h3><p class="${ok ? "yes" : "no"}"><b>${ok ? "Correct." : run.pick[id] === undefined ? "Not answered." : "Wrong."}</b>${ok || run.pick[id] === undefined ? "" : ` You chose: ${esc(x.o[run.pick[id]])}.`}</p><p class="yes"><b>${esc(x.o[0])}.</b> ${esc(x.why)} ${ref(x.s)}</p>`; sec.append(d); }
-        else { const b = writtenBox(x, { draft: `a:${p.id}:${id}`, n: i + 1, onMark: g => { if ((store.get(K) || {}).end !== run.end) return; run.marks[id] = g; store.set(K, run); say(); total(); } }); const say = () => { let s = $(".best", b); if (!s) { s = document.createElement("span"); s.className = "best"; $(".marks", b).append(" ", s); } s.textContent = run.marks[id] === undefined ? "" : `Marked ${num(run.marks[id])} of ${x.m}`; }; say(); b.dataset.id = id; $("textarea", b).readOnly = true; $("textarea", b).placeholder = "You left this blank."; boxes.push(b); sec.append(b); }
+        else { const b = writtenBox(x, { draft: `a:${p.id}:${id}`, n: i + 1, onMark: g => { if ((store.get(K) || {}).end !== run.end) return; run.marks[id] = g; store.set(K, run); say(); total(); } }); const say = () => { let s = $(".best", b); if (!s) { s = document.createElement("span"); s.className = "best"; $(".marks", b).append(" ", s); } s.textContent = run.marks[id] === undefined ? "" : `Marked ${num(run.marks[id])} of ${x.m}`; }; say(); b.dataset.id = id; $("textarea", b).readOnly = true; $("textarea", b).placeholder = "You left this blank."; if (!$("textarea", b).value.trim()) $("textarea", b).rows = 2; boxes.push(b); sec.append(b); }
       });
     });
-    const again = document.createElement("p"); again.innerHTML = `<button class="btn" type="button">Start a new attempt</button>`; $("button", again).onclick = () => ask("Start again?", "This clears your answers and marks from this attempt. Your best score stays.", "Keep them", "Start again", () => { store.set(K, undefined); window.scrollTo(0, 0); intro(); }); el.append(again);
+    const again = document.createElement("p"); again.innerHTML = `<button class="btn" type="button">Start a new attempt</button>`; $("button", again).onclick = () => ask("Start again?", "This clears your answers and marks from this attempt. Your best score stays.", "Go back", "Start again", () => { store.set(K, undefined); window.scrollTo(0, 0); intro(); }); el.append(again);
     leave = null; total();
   };
   const run = store.get(K); !run ? intro() : run.done ? results(run) : sit();
